@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>Home Intranet DNS Is Not Access Control | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="A local DNS answer tells you one thing: which resolver you asked, and what it said back. It doesn’t tell you whether a client can reach the service. It also doesn’t tell you whether the client is allowed to. This post separates those three questions. One troubleshooting session on my...">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="Home Intranet DNS Is Not Access Control | Praveen K Palaniswamy">
+  <meta property="og:description" content="A local DNS answer tells you one thing: which resolver you asked, and what it said back. It doesn’t tell you whether a client can reach the service. It also doesn’t tell you whether the client is allowed to. This post separates those three questions. One troubleshooting session on my...">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2025/12/19/home-intranet-dns-is-not-access-control-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2025-12-19T00:00:00-05:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2025-12-19-home-intranet-dns-is-not-access-control/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2025-12-19-home-intranet-dns-is-not-access-control/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Home Intranet DNS Is Not Access Control | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="A local DNS answer tells you one thing: which resolver you asked, and what it said back. It doesn’t tell you whether a client can reach the service. It also doesn’t tell you whether the client is allowed to. This post separates those three questions. One troubleshooting session on my...">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2025/12/19/home-intranet-dns-is-not-access-control-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>Home Intranet DNS Is Not Access Control</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> December 19, 2025
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 10 min read
+          </span>
+        
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>A local DNS answer tells you one thing: which resolver you asked, and what it said back. It doesn’t tell you whether a client can reach the service. It also doesn’t tell you whether the client is allowed to.</p>
+
+<p>This post separates those three questions. One troubleshooting session on my home network ran them together and lost hours to it. I’m writing it looking back, so treat it as a reconstruction of one incident. It doesn’t describe how the network looks today.</p>
+
+<h2 id="the-symptom">The symptom</h2>
+
+<p>This is a reconstruction, not a transcript. A phone on the home Wi-Fi looks up <code class="language-plaintext highlighter-rouge">nas.example.test</code> and gets the right LAN address. Then the browser on that phone shows a connection error. The wording is generic, and sometimes it reads like a DNS failure. A laptop on the same network loads the same page without trouble.</p>
+
+<p>Everyone’s first move is to check DNS. DNS looks fine, so the next step is the network: client isolation, guest policy, VLANs, firewall zones, MAC randomization. That is what happened here, and it went on for hours.</p>
+
+<p>The network was never the cause.</p>
+
+<h2 id="three-questions-three-layers">Three questions, three layers</h2>
+
+<p>When a device “can’t reach” something, three separate questions are hiding in that phrase.</p>
+
+<ul>
+  <li><strong>Naming.</strong> Which resolver answered, and what did it say?</li>
+  <li><strong>Reachability.</strong> Is there a working path from this client to this address and port?</li>
+  <li><strong>Permission.</strong> Does this app, on this operating system, have the right to open a connection to the local network?</li>
+</ul>
+
+<p>Each layer has its own check, and each can fool you in its own way. A good answer at one layer tells you nothing about the next one.</p>
+
+<p><img src="/assets/img/blog/2025/12/19/home-intranet-dns-is-not-access-control-1.png" alt="Two panels: a phone gets a correct local DNS answer, then its browser is stopped by an app-permission gate on the phone." /></p>
+
+<p>In this incident, two separate faults sat on two different layers. Neither one was in the network.</p>
+
+<h2 id="fault-a-the-resolver-you-didnt-ask">Fault A: the resolver you didn’t ask</h2>
+
+<p>The first symptom reported was a plain <code class="language-plaintext highlighter-rouge">NXDOMAIN</code>, meaning “no such name”.</p>
+
+<p>The local names on this network existed only in the local resolver, and nothing published them in public DNS. That was on purpose. But the phone’s browser was using encrypted DNS, so its lookups never reached the local resolver. They went to an outside resolver. That resolver correctly had no record for a local-only name, so it said the name didn’t exist.</p>
+
+<p>Nothing was broken. The query went somewhere that couldn’t know the answer.</p>
+
+<p><img src="/assets/img/blog/2025/12/19/home-intranet-dns-is-not-access-control-2.png" alt="A phone using encrypted DNS skips the local resolver and gets no such name; without it, the local resolver answers." /></p>
+
+<p>The usual advice is “turn off encrypted DNS”. That is too blunt, because encrypted DNS protects your lookups on every network that isn’t yours. Pick one of these instead:</p>
+
+<ul>
+  <li><strong>Keep local names resolvable only by the local resolver, and make sure local clients ask it.</strong> On Android, Private DNS in “automatic” mode is described as opportunistic. It tries encrypted DNS to the resolver the network gives you and falls back to plain DNS if that resolver doesn’t offer it, so local names keep working. A Private DNS hostname that points at an outside provider bypasses the local resolver.</li>
+  <li><strong>Check encrypted-DNS settings per device and per browser</strong> on the devices that need local-only names. Chrome documents its default secure DNS mode as automatic: if a secure lookup has problems, it falls back to an unencrypted one. A custom provider doesn’t fall back. Note that an <code class="language-plaintext highlighter-rouge">NXDOMAIN</code> from an outside resolver is a valid answer, not a failure, so I wouldn’t count on any fallback to fix a local-only name.</li>
+</ul>
+
+<p>Browsers and OS versions differ here, and their menus move. Check the actual setting on the actual device. Don’t assume.</p>
+
+<h2 id="fault-b-the-permission-that-looks-like-a-network-fault">Fault B: the permission that looks like a network fault</h2>
+
+<p>Fixing the resolver path didn’t fix the phone. The second fault was the one that cost the time.</p>
+
+<p>Android now puts local-network access behind a per-app runtime permission. According to Android’s developer documentation, this is enforced by default for apps that target Android 17 (API level 37) or higher. Android 16 had an earlier opt-in version, which used the existing Nearby Devices permission group. In the enforced version, an app that hasn’t been granted the permission can’t open TCP connections or send UDP to local addresses. The block sits deep in the networking stack, so it applies to every networking library.</p>
+
+<p>The documentation also lists an exception: <strong>if the device’s DNS server is on the local network, traffic to it on port 53 doesn’t need the permission.</strong></p>
+
+<p>That exception explains the whole misdiagnosis. Here is what a blocked device looked like on this network:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Check</th>
+      <th>Result on the blocked phone</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>IP address, gateway, DNS servers</td>
+      <td>All correct</td>
+    </tr>
+    <tr>
+      <td>Looking up local names</td>
+      <td>Worked (port 53 is exempt)</td>
+    </tr>
+    <tr>
+      <td>Public websites</td>
+      <td>Worked</td>
+    </tr>
+    <tr>
+      <td>TCP to any private address</td>
+      <td>Failed</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Every check an admin usually runs came back healthy. The only failure was TCP to private addresses, and the phone showed no permission prompt and no permission error. The browser only got a socket error and reported a generic connection problem, sometimes worded like a DNS problem.</p>
+
+<p>The fix was a per-app permission toggle in the phone’s settings. On this phone it was labelled <strong>Nearby devices</strong>. Android’s documentation calls the permission <code class="language-plaintext highlighter-rouge">ACCESS_LOCAL_NETWORK</code>, and newer builds may label it <strong>Local network</strong> or something similar. I can’t promise the label you’ll see. I also don’t claim that every Android version or every app behaves this way. The default block depends on what API level the app targets.</p>
+
+<p>The two faults were independent. Fixing only the resolver left the phone broken by the permission. Granting only the permission would have left the original <code class="language-plaintext highlighter-rouge">NXDOMAIN</code>. You need to clear both.</p>
+
+<p>There is one more gate that is easy to mix up with this one. Chrome has its own Local Network Access permission. Chrome’s documentation describes it as a per-site prompt for web pages that make requests into the local network, and it says this prompt launched in Chrome 142. That is a browser-level gate, decided per site, and it shows a prompt. The Android permission is an OS-level gate, decided per app, and in this incident it showed nothing. A browser on Android can be stopped by either one.</p>
+
+<h2 id="the-30-second-bisection-same-device-two-apps">The 30-second bisection: same device, two apps</h2>
+
+<p>The cheapest check in this whole story needs no access to the network gear. Install a second browser on the same phone and open the same raw local address in it.</p>
+
+<ul>
+  <li><strong>The second browser connects and the first one doesn’t:</strong> this strongly suggests an app permission problem. Leave the network alone.</li>
+  <li><strong>Both fail:</strong> now the network is worth investigating.</li>
+</ul>
+
+<p>That is what happened here: a second browser on the same phone reached the address the first one couldn’t. This check only works while the two apps differ in permission state or target API level. I couldn’t confirm how every browser handles the permission today, and that will change as more apps target the newer API level. The method doesn’t change, though: keep the device and the network fixed, and change only the app.</p>
+
+<p>The pattern isn’t limited to Android. On a Mac on this network, <code class="language-plaintext highlighter-rouge">curl</code> reached a LAN host while git’s HTTPS helper and Python’s <code class="language-plaintext highlighter-rouge">urllib</code>, running in the same shell, failed against the same host. That is a privacy boundary applied per process, not DNS or routing.</p>
+
+<h2 id="check-the-instrument-first">Check the instrument first</h2>
+
+<p>The incident also produced a false alarm, and its lesson applies more broadly than DNS.</p>
+
+<p>To check what the public could see, someone ran a lookup aimed at a well-known public resolver’s IP address from inside the LAN. The reply contained the internal addresses, and the conclusion was “internal addresses are exposed in public DNS”. That conclusion was wrong.</p>
+
+<p>On this network, at the time, outbound DNS on UDP port 53 was being intercepted. A query addressed to the public resolver’s IP was answered locally, so it returned the local answer. The probe couldn’t show the public view at all.</p>
+
+<p><strong>The tell:</strong> ask the “public resolver” a question that only the real one can answer. Some public resolvers answer a resolver-identity query, a special name that returns details about the resolver itself. When that query came back empty, the reply hadn’t come from the resolver it was addressed to.</p>
+
+<p><strong>The fix:</strong> get the public answer some other way. One option is DNS over HTTPS on port 443, which the port-53 interception doesn’t touch. Another is to run the query from a device off the network entirely.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code># schematic, not observed output
+query public-resolver  nas.example.test   -&gt; [LAN address]   (suspicious)
+query public-resolver  &lt;identity-name&gt;    -&gt; (empty)          (it wasn't the public resolver)
+DoH over 443           nas.example.test   -&gt; no such name     (the real public view)
+</code></pre></div></div>
+
+<p>The general rule is: a probe that can’t return the answer you’re testing for isn’t a test. When a measurement contradicts something you know is true, such as “I never published those records”, suspect the probe before the system.</p>
+
+<h2 id="what-actually-controls-access">What actually controls access</h2>
+
+<p>This is the part that matters for security. <strong>A local-only record is not isolation, and neither is a missing public A record.</strong> DNS only maps names to addresses. Anyone who knows or guesses an address can skip the name and connect to the address directly. Hiding the name only hides the label.</p>
+
+<p>Access is controlled by:</p>
+
+<ul>
+  <li><strong>Firewall and segmentation policy</strong> on the network: which source zones can open which ports on which destinations.</li>
+  <li><strong>Authentication in the app</strong> on the service itself.</li>
+  <li>On the client, <strong>OS and browser permissions</strong>. These protect the user’s device more than your server, but they decide whether a given app gets through.</li>
+</ul>
+
+<p>You can’t confirm firewall policy by reading the rules. You confirm it by testing both what should be allowed and what should be denied, then comparing what you expected with what you observed. Here is the shape of that test.</p>
+
+<p><strong>Illustrative only.</strong> This matrix was not collected from my network, and it doesn’t describe its layout.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Source zone</th>
+      <th>Destination</th>
+      <th>Port</th>
+      <th>Expected</th>
+      <th>Observed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Trusted</td>
+      <td>Gateway admin UI</td>
+      <td>admin</td>
+      <td>Allow</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Trusted</td>
+      <td>NAS</td>
+      <td>web UI</td>
+      <td>Allow</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Trusted</td>
+      <td>Reverse proxy</td>
+      <td>HTTPS</td>
+      <td>Allow</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Guest</td>
+      <td>Gateway admin UI</td>
+      <td>admin</td>
+      <td>Deny</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Guest</td>
+      <td>NAS</td>
+      <td>web UI</td>
+      <td>Deny</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Guest</td>
+      <td>Reverse proxy</td>
+      <td>HTTPS</td>
+      <td>Deny (or allow, by choice)</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Test from a real device in each zone, and use raw addresses so DNS stays out of the result. Fill in the last column from what actually happens. A denied row that connects anyway is the finding that matters. If you only run the allowed tests, you’ve confirmed that things work, not that anything is controlled.</p>
+
+<h2 id="a-diagnostic-ladder">A diagnostic ladder</h2>
+
+<p>When a device can’t reach something on the LAN, work through these steps in order.</p>
+
+<p><img src="/assets/img/blog/2025/12/19/home-intranet-dns-is-not-access-control-3.png" alt="A four-rung ladder: resolver answer, raw address reachability, two-app permission check, then network gear last." /></p>
+
+<ol>
+  <li><strong>Name → resolver answer.</strong> Which resolver answered, and what did it say? Compare it with a public answer you got independently, not with a probe the gateway can intercept. An <code class="language-plaintext highlighter-rouge">NXDOMAIN</code> for a local-only name usually means the query went to the wrong resolver.</li>
+  <li><strong>Raw, approved test address → reachable?</strong> Leave DNS out entirely. If the raw address fails while public sites work, the cause is on the device or in policy, not in naming.</li>
+  <li><strong>Same device, second app → permission clue.</strong> If one app connects and another doesn’t, look at app permissions.</li>
+  <li><strong>Only then, the network gear.</strong> Client isolation, guest policy, VLANs and firewall zones come last, after the cheaper checks have ruled out the device.</li>
+</ol>
+
+<p>One extra warning: reaching a public hostname proves the device can reach the internet, not the LAN. A name that resolves to your WAN address and loads fine is not a LAN test.</p>
+
+<h2 id="close">Close</h2>
+
+<p>Local DNS gives your services convenient names, and that is all it should be trusted to do. Firewall policy and app permissions decide who gets in, and you check them with tests that are supposed to fail as well as tests that are supposed to pass.</p>
+
+<p>In this incident, the one check that kept working was the DNS lookup, because it was exempt from the block, and it pointed everyone at the wrong layer. When a measurement contradicts what you know is true, suspect the probe before the system.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+            <a href="/tags#dns">dns</a>
+          
+            <a href="/tags#networking">networking</a>
+          
+            <a href="/tags#security">security</a>
+          
+            <a href="/tags#android">android</a>
+          
+            <a href="/tags#troubleshooting">troubleshooting</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2025-12-05-welcome-to-my-blog/" data-toggle="tooltip" data-placement="top" title="Welcome to My Blog: A Journey into Technology and Innovation">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-11-11-a-green-build-is-not-a-published-post/" data-toggle="tooltip" data-placement="top" title="A Green Build Is Not a Published Post">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>
