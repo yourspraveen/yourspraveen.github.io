@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>A Front Door for Internal Services: Traefik and DNS-01 | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="Open https://&amp;lt;proxy-address&amp;gt;:&amp;lt;port&amp;gt; in a browser, using the proxy’s raw address, and you get a certificate warning. Click through to the details and the certificate is self-signed, issued to TRAEFIK DEFAULT CERT. That warning is correct. It is also the shortest explanation I know of how a reverse proxy works. The...">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="A Front Door for Internal Services: Traefik and DNS-01 | Praveen K Palaniswamy">
+  <meta property="og:description" content="Open https://&amp;lt;proxy-address&amp;gt;:&amp;lt;port&amp;gt; in a browser, using the proxy’s raw address, and you get a certificate warning. Click through to the details and the certificate is self-signed, issued to TRAEFIK DEFAULT CERT. That warning is correct. It is also the shortest explanation I know of how a reverse proxy works. The...">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/01/20/a-front-door-for-internal-services-traefik-and-dns-01-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-01-20T00:00:00-05:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-01-20-a-front-door-for-internal-services-traefik-and-dns-01/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-01-20-a-front-door-for-internal-services-traefik-and-dns-01/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="A Front Door for Internal Services: Traefik and DNS-01 | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="Open https://&amp;lt;proxy-address&amp;gt;:&amp;lt;port&amp;gt; in a browser, using the proxy’s raw address, and you get a certificate warning. Click through to the details and the certificate is self-signed, issued to TRAEFIK DEFAULT CERT. That warning is correct. It is also the shortest explanation I know of how a reverse proxy works. The...">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/01/20/a-front-door-for-internal-services-traefik-and-dns-01-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>A Front Door for Internal Services: Traefik and DNS-01</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> January 20, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 11 min read
+          </span>
+        
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>Open <code class="language-plaintext highlighter-rouge">https://&lt;proxy-address&gt;:&lt;port&gt;</code> in a browser, using the proxy’s raw address, and you get a certificate warning. Click through to the details and the certificate is self-signed, issued to <code class="language-plaintext highlighter-rouge">TRAEFIK DEFAULT CERT</code>.</p>
+
+<p>That warning is correct. It is also the shortest explanation I know of how a reverse proxy works. The proxy picks a certificate by the name the client asks for. A bare address carries no name, so no real certificate matches and the proxy falls back to its default. Everything a front door does depends on names.</p>
+
+<p>This post follows one request through my front door from start to finish, then one certificate. It describes the configuration as I found it in a later snapshot, not the history of how it was set up. All names are fictional (<code class="language-plaintext highlighter-rouge">example.test</code>), and every port, label and diagram is illustrative.</p>
+
+<p>The argument fits in one line. <strong>A front door gives you names and certificates, and nothing more.</strong></p>
+
+<h2 id="four-questions-and-two-it-doesnt-answer">Four questions, and two it doesn’t answer</h2>
+
+<p>A single reverse proxy answers four questions for every connection:</p>
+
+<ol>
+  <li><strong>Which entrypoint?</strong> The listening socket the connection arrived on.</li>
+  <li><strong>Which router?</strong> The rule that matches the requested name.</li>
+  <li><strong>Which backend?</strong> The service and container port the router forwards to.</li>
+  <li><strong>Which certificate?</strong> The one presented during the TLS handshake.</li>
+</ol>
+
+<p>People tend to assume it also answers two more: <strong>who the user is</strong>, and <strong>whether the service is private</strong>. It answers neither, and this post keeps those two out on purpose. I have a recorded instance of each confusion on my own network, and I’ll come back to them.</p>
+
+<h2 id="a-request-step-by-step">A request, step by step</h2>
+
+<p>Take a fictional laptop opening <code class="language-plaintext highlighter-rouge">https://app.example.test:8443</code>.</p>
+
+<p><img src="/assets/img/blog/2026/01/20/a-front-door-for-internal-services-traefik-and-dns-01-1.png" alt="Diagram: a laptop's request reaches one proxy, two routers send it to two containers; a dashed DNS-01 loop runs to a CA." /></p>
+
+<p><strong>1. Name to address.</strong> Local DNS maps <code class="language-plaintext highlighter-rouge">app.example.test</code> to the proxy host. That layer is covered in <a href="/blogs/2025-12-19-home-intranet-dns-is-not-access-control/">Home Intranet DNS Is Not Access Control</a>, and I won’t repeat it here. Note that every service name resolves to the <em>same</em> address. That detail matters later.</p>
+
+<p><strong>2. Host port to entrypoint.</strong> On my setup the host port the proxy publishes is not the port its HTTPS entrypoint listens on inside the container. The host forwards one to the other. Because the host port isn’t 443, URLs carry an explicit port. That’s a cosmetic cost, nothing more.</p>
+
+<p><strong>3. Certificate by SNI.</strong> During the TLS handshake the client sends the name it wants (SNI), and the proxy picks a certificate for that name. Traefik’s documentation is explicit about the ordering: the certificate is chosen from SNI during the handshake, and HTTP router rules such as <code class="language-plaintext highlighter-rouge">Host()</code> are evaluated <em>after</em> TLS is established, so they don’t affect certificate selection. If the client sends no SNI, or a name nothing matches, Traefik falls back to the default certificate. That’s the bare-IP warning from the opening. If you’d rather refuse those connections, the <code class="language-plaintext highlighter-rouge">sniStrict</code> TLS option does that.</p>
+
+<p><strong>4. Router by Host.</strong> Once TLS is up, the proxy reads the <code class="language-plaintext highlighter-rouge">Host</code> header and matches it against router rules. <code class="language-plaintext highlighter-rouge">app.example.test</code> matches one router and <code class="language-plaintext highlighter-rouge">git.example.test</code> matches another, both on the same entrypoint.</p>
+
+<p><strong>5. Service to container port.</strong> The router hands the request to a service, which points at a container port on a shared proxy network. The backend container doesn’t need to publish anything to the host for this path. Only the proxy port needs publishing.</p>
+
+<p>That last sentence is easy to misread. Only the proxy port <em>needs</em> publishing, but the front door doesn’t hide any port you publish separately. On my proxy host, several other ports are published directly, outside the proxy, and the proxy has no say over them. A front door is one door. It isn’t a wall.</p>
+
+<h3 id="different-traffic-different-entrypoint">Different traffic, different entrypoint</h3>
+
+<p>One service in my setup gets its own entrypoint: the container registry. Pushing image layers looks nothing like browsing a web UI. Single requests are large and long-running. So the registry has a dedicated entrypoint with its own timeouts and body-size limits. Through the shared web entrypoint, large layer pushes choked on limits tuned for page loads.</p>
+
+<p>An entrypoint is where you set per-connection behaviour. If two kinds of traffic need different limits, they need different entrypoints, even when one service is behind both.</p>
+
+<h2 id="two-ways-to-declare-a-route">Two ways to declare a route</h2>
+
+<p>Traefik learns about routes from <em>providers</em>. I use two.</p>
+
+<p><strong>Docker labels, opt-in.</strong> Docker discovery is configured with exposure off by default. Traefik’s documentation describes <code class="language-plaintext highlighter-rouge">exposedByDefault=false</code> this way: containers without a <code class="language-plaintext highlighter-rouge">traefik.enable=true</code> label are ignored. Nothing is routed unless it says so. I like that default. Starting a container never publishes it through the proxy by accident.</p>
+
+<p>Here is the shape of a label set, modelled on one of my real services but not copied from it:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># illustrative only: fictional names, ports and resolver</span>
+<span class="na">labels</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s">traefik.enable=true</span>
+  <span class="pi">-</span> <span class="s">traefik.http.routers.app.rule=Host(`app.example.test`)</span>
+  <span class="pi">-</span> <span class="s">traefik.http.routers.app.entrypoints=websecure</span>
+  <span class="pi">-</span> <span class="s">traefik.http.routers.app.tls.certresolver=dns</span>
+  <span class="pi">-</span> <span class="s">traefik.http.services.app.loadbalancer.server.port=8080</span>
+  <span class="pi">-</span> <span class="s">traefik.docker.network=proxy</span>
+</code></pre></div></div>
+
+<p>Each line answers one of the four questions: the opt-in, the router rule, the entrypoint, the certificate resolver, the backend port, and the network the proxy should use to reach the container.</p>
+
+<p><strong>A watched file provider</strong> covers things outside Docker. Traefik watches a directory of route files and picks up changes as they’re written, with no labels involved.</p>
+
+<p>One small detail is worth pointing out. The proxy network is declared <em>external</em> in the proxy’s own compose file. The proxy doesn’t create it; something else must, before the proxy starts. That’s a small example of a declaration depending on something it doesn’t create. Reading the file tells you what the proxy expects, not what exists.</p>
+
+<h2 id="a-certificate-step-by-step">A certificate, step by step</h2>
+
+<p>Now follow one certificate. The resolver uses the ACME DNS-01 challenge, with Cloudflare as the DNS provider.</p>
+
+<ol>
+  <li>The proxy’s ACME client asks the CA for a certificate for <code class="language-plaintext highlighter-rouge">app.example.test</code>.</li>
+  <li>The CA hands back a token. The client uses the DNS provider’s API to write a temporary TXT record at <code class="language-plaintext highlighter-rouge">_acme-challenge.app.example.test</code>.</li>
+  <li>The CA looks up that TXT record in public DNS. Let’s Encrypt describes this as the whole check: if the record matches, the name is validated.</li>
+  <li>The client deletes the TXT record.</li>
+  <li>The certificate is written to persistent storage, so a restart doesn’t trigger a fresh issuance.</li>
+</ol>
+
+<p>Notice what’s missing. <strong>No inbound connection.</strong> The CA never connects to the proxy. There’s no port forward, and the service needs no public A record. Let’s Encrypt lists this as a DNS-01 advantage: it can validate names whose web servers aren’t exposed to the public internet. HTTP-01 and TLS-ALPN-01 both need the CA to reach you on port 80 or 443.</p>
+
+<p>Two consequences I find useful:</p>
+
+<ul>
+  <li><strong>The ACME client writes TXT records only, never A or AAAA records.</strong> If you tidy up address records in your DNS provider, renewal won’t recreate them. Cleaning up the zone and getting certificates are independent jobs.</li>
+  <li><strong>Cloudflare’s job here is DNS challenge provider, and only that.</strong> It holds the zone and has an API the ACME client can call. That has nothing to do with any tunnel or any proxying of traffic through Cloudflare. No request to <code class="language-plaintext highlighter-rouge">app.example.test</code> ever goes through it.</li>
+</ul>
+
+<p>A few practical notes from the docs, not from my own incidents. Traefik checks that the TXT record has propagated before telling the CA to validate. It has options to delay or tune that check for networks that block outside DNS queries. Both Traefik and Let’s Encrypt support delegating <code class="language-plaintext highlighter-rouge">_acme-challenge</code> to another zone with a CNAME. And Let’s Encrypt warns that a full-power DNS API credential on the proxy host raises the stakes if that host is compromised. A narrowly scoped token is the better default.</p>
+
+<h2 id="what-it-does-not-prove">What it does not prove</h2>
+
+<p>This is the part that matters. Each item below is something I, or a note I wrote, treated as proven when it wasn’t.</p>
+
+<h3 id="a-a-valid-certificate-seen-once-doesnt-mean-renewal-works-today">(a) A valid certificate seen once doesn’t mean renewal works today</h3>
+
+<p>My only recorded observation is a single valid certificate, with the <code class="language-plaintext highlighter-rouge">_acme-challenge</code> records empty afterwards, exactly as they should be. I wrote that up at the time as proof the whole arrangement worked.</p>
+
+<p>It proves issuance worked once. Traefik’s documentation says it manages 90-day certificates and starts renewing 30 days before expiry. My one observation was taken before the first renewal window. A configuration file shows intent, and one good certificate shows a past success. Neither shows that renewal works now. API tokens expire, provider APIs change, storage volumes get recreated.</p>
+
+<p>So the honest claim is <strong>issuance observed once</strong>, and I’m not claiming more. To claim renewal works, you need a current certificate whose validity start is recent, plus either a renewal line in the ACME logs or a controlled renewal you triggered and watched.</p>
+
+<h3 id="b-tls-encrypts-traffic-it-doesnt-authenticate-anyone">(b) TLS encrypts traffic; it doesn’t authenticate anyone</h3>
+
+<p>A padlock means the connection to <code class="language-plaintext highlighter-rouge">app.example.test</code> is encrypted and that the server holds a certificate for that name. It says nothing about who is on the other end of the connection. Anyone who can reach the proxy gets the same padlock. Authentication happens in the application or in an auth layer you add deliberately. It isn’t a side effect of having a certificate.</p>
+
+<h3 id="c-one-address-in-front-of-everything-collapses-ip-level-policy">(c) One address in front of everything collapses IP-level policy</h3>
+
+<p>Because every service resolves to the proxy’s address, anything that filters by IP sees one destination.</p>
+
+<p>I hit this with the forge’s webhook allow-list. By default the forge refused to deliver webhooks to private addresses. Allowing my internal webhook receiver took exactly one entry, the proxy’s address, and that single entry admitted every service behind the proxy. It was convenient, and it was also coarse. An IP-level rule can no longer tell <code class="language-plaintext highlighter-rouge">app.example.test</code> apart from <code class="language-plaintext highlighter-rouge">git.example.test</code>. If you need that distinction, it has to live at a layer that sees names.</p>
+
+<h3 id="d-network-membership-is-a-second-path-that-skips-the-proxy">(d) Network membership is a second path that skips the proxy</h3>
+
+<p>The proxy is not the only way in. On my host, a CI runner reached the forge by its <em>container name</em> across a shared Docker network, with no proxy, no TLS, no router rule. That’s by design for that runner, but it shows the general point. Any container on a shared network can talk to any other container on it directly. Joining a network is a grant of reachability, and the front door never sees that traffic.</p>
+
+<h3 id="e-the-docker-socket-is-privileged-even-read-only">(e) The Docker socket is privileged, even read-only</h3>
+
+<p>The Docker provider needs the Docker API. Mounting the socket read-only doesn’t make it safe: the <code class="language-plaintext highlighter-rouge">:ro</code> flag stops the socket <em>file</em> being modified, but anything that can talk to the Docker API can ask the daemon to do privileged things. Traefik’s own documentation quotes Docker’s guidance that only trusted users should control the daemon. It lists alternatives, including a filtering socket proxy such as Tecnativa’s docker-socket-proxy that allows only the read calls Traefik needs, and putting that socket on a private network only Traefik can reach.</p>
+
+<p>The same goes for the dashboard. Traefik’s documentation says the API and dashboard expose all configuration elements, including sensitive data, and should at least be secured by authentication and authorization, and not exposed publicly. If yours is on, check how it’s protected. Don’t assume.</p>
+
+<p>I haven’t written down how my socket is mounted or how my dashboard is protected, so I’m not making claims about either here. Both are on the checklist below for exactly that reason.</p>
+
+<h2 id="four-checks-not-one">Four checks, not one</h2>
+
+<p>Routing, encryption, authentication and network policy are four separate layers. A proxy plus DNS-01 covers the first two. The other two need their own design and their own tests, and a pass at one layer tells you nothing about the next.</p>
+
+<p>Here is one verification per layer, written with fictional names:</p>
+
+<ul>
+  <li><strong>Routing: does the name reach the right backend?</strong> Request <code class="language-plaintext highlighter-rouge">https://app.example.test:&lt;port&gt;/</code> with an explicit <code class="language-plaintext highlighter-rouge">--resolve</code> to the proxy address and confirm the expected app answers. Then request a name with no router and confirm you get the default certificate or a 404, not some other service.</li>
+  <li><strong>Encryption: is the certificate current, and does renewal work?</strong> Inspect the presented certificate with an explicit server name (<code class="language-plaintext highlighter-rouge">openssl s_client -servername app.example.test</code>) and check its validity window today. Then find a recent renewal entry in the ACME logs, or run a controlled renewal and watch it complete. An old screenshot isn’t evidence.</li>
+  <li><strong>Authentication: who are you?</strong> Make an unauthenticated request to each service and confirm you get a login, a redirect or a <code class="language-plaintext highlighter-rouge">401</code>. Include the proxy dashboard and the registry.</li>
+  <li><strong>Network policy: may you connect at all?</strong> From a client that <em>should</em> be denied, try the proxy address and every other published port on that host, and expect failure. Then, from a container on each shared network, try reaching neighbours by name. Run the tests that should fail, not just the ones that should pass.</li>
+</ul>
+
+<p>The default-certificate warning from the opening is the proxy correctly saying it doesn’t know which name you mean. Every time it does that, it’s telling you its job is names. The other jobs belong to other layers, and each one needs its own test.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+            <a href="/tags#traefik">traefik</a>
+          
+            <a href="/tags#reverse-proxy">reverse-proxy</a>
+          
+            <a href="/tags#tls">tls</a>
+          
+            <a href="/tags#docker">docker</a>
+          
+            <a href="/tags#security">security</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2025-12-19-home-intranet-dns-is-not-access-control/" data-toggle="tooltip" data-placement="top" title="Home Intranet DNS Is Not Access Control">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-02-17-finding-a-container-stack-manager-how-i-landed-on-portainer/" data-toggle="tooltip" data-placement="top" title="Finding a Container Stack Manager: How I Landed on Portainer">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

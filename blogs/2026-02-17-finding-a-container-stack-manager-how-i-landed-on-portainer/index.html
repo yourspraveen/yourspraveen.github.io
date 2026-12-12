@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>Finding a Container Stack Manager: How I Landed on Portainer | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="Once I had a front door for internal services, I needed a repeatable way to put services behind it. Installing one container was never the hard part. A docker run with the right flags gets you there in a minute. The hard part is coming back months later. An application...">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="Finding a Container Stack Manager: How I Landed on Portainer | Praveen K Palaniswamy">
+  <meta property="og:description" content="Once I had a front door for internal services, I needed a repeatable way to put services behind it. Installing one container was never the hard part. A docker run with the right flags gets you there in a minute. The hard part is coming back months later. An application...">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/02/17/finding-a-container-stack-manager-how-i-landed-on-portainer-3.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-02-17T00:00:00-05:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-02-17-finding-a-container-stack-manager-how-i-landed-on-portainer/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-02-17-finding-a-container-stack-manager-how-i-landed-on-portainer/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Finding a Container Stack Manager: How I Landed on Portainer | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="Once I had a front door for internal services, I needed a repeatable way to put services behind it. Installing one container was never the hard part. A docker run with the right flags gets you there in a minute. The hard part is coming back months later. An application...">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/02/17/finding-a-container-stack-manager-how-i-landed-on-portainer-3.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>Finding a Container Stack Manager: How I Landed on Portainer</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> February 17, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 10 min read
+          </span>
+        
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>Once I had a front door for internal services, I needed a repeatable way to put services behind it. Installing one container was never the hard part. A <code class="language-plaintext highlighter-rouge">docker run</code> with the right flags gets you there in a minute.</p>
+
+<p>The hard part is coming back months later. An application is rarely one container. It’s an app, a database, a volume holding the data that matters, and a network or two so the pieces can find each other. When I come back to change one of those, the question is: where is the whole thing written down? If the answer is “in my shell history, roughly”, then I’m rebuilding it from memory.</p>
+
+<p>So I went looking for an orchestrator. That turned out to be the wrong word for what I was missing. This post is about naming the missing layer, because once it had a name, choosing a tool was easy. I landed on Portainer.</p>
+
+<p>As in the Traefik post, every name here is fictional and every file is illustrative. I’m describing the layers and one lesson I wrote down, not my live configuration.</p>
+
+<p>The argument fits in one line. <strong>Docker runs containers, Compose declares the stack, and Portainer applies and shows that stack.</strong> Portainer earns its place by managing the definition. It doesn’t run anything, and it doesn’t prove anything works.</p>
+
+<h2 id="start-with-the-job-not-the-tool">Start with the job, not the tool</h2>
+
+<p>I didn’t write down my selection criteria at the time. What follows is rebuilt from what I ended up using, not a record of how I decided. Looking back, one NAS running Docker needed three things:</p>
+
+<ol>
+  <li><strong>Deploy related containers together.</strong> The app and its database go up as one unit, with their storage and network, not as four separate commands.</li>
+  <li><strong>See their state.</strong> Which containers exist, which are running and which have restarted, without remembering the right <code class="language-plaintext highlighter-rouge">docker ps</code> filter.</li>
+  <li><strong>Redeploy from a definition.</strong> Change one line, apply it, and get the same application back, instead of re-running commands I half remember.</li>
+</ol>
+
+<p>None of those needs a second machine. I missed that when I started searching for an “orchestrator”.</p>
+
+<p>Here’s the example the rest of the post uses: a fictional <code class="language-plaintext highlighter-rouge">notes-app</code> with a Postgres database, <code class="language-plaintext highlighter-rouge">notes-db</code>, one named volume and one internal network.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># illustrative only: fictional names, image and values</span>
+<span class="na">services</span><span class="pi">:</span>
+  <span class="na">notes-app</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s">registry.example.test/notes/notes-app:1.4</span>
+    <span class="na">environment</span><span class="pi">:</span>
+      <span class="na">DATABASE_HOST</span><span class="pi">:</span> <span class="s">notes-db</span>
+    <span class="na">depends_on</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">notes-db</span>
+    <span class="na">networks</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">notes-internal</span><span class="pi">]</span>
+
+  <span class="na">notes-db</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s">postgres:16</span>
+    <span class="na">environment</span><span class="pi">:</span>
+      <span class="na">POSTGRES_PASSWORD</span><span class="pi">:</span> <span class="s">${NOTES_DB_PASSWORD}</span>
+    <span class="na">volumes</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">notes-data:/var/lib/postgresql/data</span>
+    <span class="na">networks</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">notes-internal</span><span class="pi">]</span>
+
+<span class="na">volumes</span><span class="pi">:</span>
+  <span class="na">notes-data</span><span class="pi">:</span>
+
+<span class="na">networks</span><span class="pi">:</span>
+  <span class="na">notes-internal</span><span class="pi">:</span>
+    <span class="na">internal</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div>
+
+<p>In a real setup, <code class="language-plaintext highlighter-rouge">notes-app</code> would also join the proxy network from the Traefik post so it gets a name and a certificate. I’ve left that out to keep the example to one network.</p>
+
+<p>On paper, that file already covers the third need: it defines the whole application. What I didn’t have was a place to keep it next to the thing it describes, apply it, and look at the result.</p>
+
+<h2 id="separate-the-layers">Separate the layers</h2>
+
+<p>People blur the words in this space together, so here they are one at a time. The table has the same shape as the four questions in the Traefik post:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Layer</th>
+      <th>What it owns</th>
+      <th>Question it answers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Docker Engine</strong></td>
+      <td>Running containers, and creating the networks and volumes they use</td>
+      <td>Is this container running, on which network, with which storage?</td>
+    </tr>
+    <tr>
+      <td><strong>Compose</strong></td>
+      <td>A declaration of services, storage and networks as one stack</td>
+      <td>What is this application made of?</td>
+    </tr>
+    <tr>
+      <td><strong>Swarm mode</strong></td>
+      <td>Docker’s cluster mode, where nodes join a swarm as managers or workers</td>
+      <td>Which node should run this, and how many copies?</td>
+    </tr>
+    <tr>
+      <td><strong>Portainer</strong></td>
+      <td>A management interface for a standalone Docker host or a Swarm</td>
+      <td>What’s deployed, what state is it in, and can I apply a change?</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Two of those rows are easy to confuse.</p>
+
+<p><strong>In Swarm, “manager” is a node role, not a UI.</strong> Docker’s documentation describes a swarm as Docker hosts acting as managers, which keep the cluster state and schedule work, and workers, which run the tasks they’re given. Managers also act as workers by default, and a swarm with a single manager is valid. None of that is an interface you click on. Swarm also reads Compose files a little differently. <code class="language-plaintext highlighter-rouge">docker stack deploy</code> doesn’t build images, and Docker’s own tutorial shows it printing <code class="language-plaintext highlighter-rouge">Ignoring unsupported options: build</code>. Every image has to come from a registry that all nodes can reach.</p>
+
+<p><strong>Portainer sits on top of either one.</strong> It can manage a standalone Docker host, which is what I have, or a Swarm. It’s useful without a cluster.</p>
+
+<p>To be clear about this post’s limits: I haven’t run Swarm here, and I haven’t tried Portainer side by side with anything else. Other tools cover this layer. Synology’s Container Manager (DSM 7.2 and later) groups Compose files into “Projects”, and plain <code class="language-plaintext highlighter-rouge">docker compose</code> over SSH does the job with no UI at all. I have no record of weighing them, so I won’t claim I did.</p>
+
+<p><img src="/assets/img/blog/2026/02/17/finding-a-container-stack-manager-how-i-landed-on-portainer-3.png" alt="Grey inset: one Swarm manager node linked to three worker nodes, captioned 'cluster mode, not used here'." /></p>
+
+<h2 id="why-portainer-fit">Why Portainer fit</h2>
+
+<p>Once the missing layer had a name, “somewhere on one host to keep a stack definition and apply it”, Portainer matched it. It doesn’t need a cluster first. Point it at the Docker engine on the NAS and it can deploy Compose stacks there.</p>
+
+<p>Here’s the example, step by step:</p>
+
+<ol>
+  <li><strong>Compose text.</strong> The file above is the definition. Portainer’s documentation lists four ways to give it one: paste it into the web editor, upload a file, point it at a Git repository, or use a custom template.</li>
+  <li><strong>Portainer stack.</strong> Portainer saves the definition as a named stack and asks Docker to apply it.</li>
+  <li><strong>Docker does the work.</strong> The engine creates <code class="language-plaintext highlighter-rouge">notes-internal</code> and <code class="language-plaintext highlighter-rouge">notes-data</code>, pulls the images, and starts <code class="language-plaintext highlighter-rouge">notes-db</code> and <code class="language-plaintext highlighter-rouge">notes-app</code>. Every one of those actions is Docker’s, not Portainer’s.</li>
+  <li><strong>Portainer shows the state and redeploys.</strong> The stack page lists its containers and their state. Edit the definition, click redeploy, and Docker applies the change.</li>
+</ol>
+
+<p><img src="/assets/img/blog/2026/02/17/finding-a-container-stack-manager-how-i-landed-on-portainer-1.png" alt="Diagram: a notes-stack.yml card feeds Portainer, which drives Docker Engine on a NAS to create two containers, a volume and a network." /></p>
+
+<p>That split, where Docker acts and Portainer keeps the definition and shows the result, sounds like something that only exists in diagrams. I learned later that it’s real.</p>
+
+<h3 id="the-boundary-as-i-recorded-it">The boundary, as I recorded it</h3>
+
+<p>This part comes from a runbook I wrote long after this decision, not from the decision itself.</p>
+
+<p>Portainer keeps its own list of registries and their credentials, and uses that list when it deploys a stack. It ignores the host’s <code class="language-plaintext highlighter-rouge">docker login</code>. So a stack can fail to pull a private image with <code class="language-plaintext highlighter-rouge">unauthorized</code>, even though <code class="language-plaintext highlighter-rouge">docker pull</code> of the same image works by hand on the same host.</p>
+
+<p><img src="/assets/img/blog/2026/02/17/finding-a-container-stack-manager-how-i-landed-on-portainer-2.png" alt="Two paths to one registry: a manual docker pull with the host login succeeds, a Portainer deploy fails with 'unauthorized'." /></p>
+
+<p>That’s the clearest proof I have that Portainer is a separate layer. Two paths reach the same Docker engine with different credentials, and you only tested one of them. The fix is to add the registry in Portainer’s own registry settings. Mine is set up there, which is how existing services pull from it, so a new service on the same registry needs nothing extra. The host login is still worth keeping for pulls you run by hand. I haven’t checked whether this behaviour differs between Portainer versions, so treat it as what I saw, not a general rule.</p>
+
+<p>Two more lessons from the same runbook:</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">pull_policy: never</code> and a registry tag don’t mix.</strong> A stack told never to pull can’t fetch the image you just pushed. When you move a service from a locally built <code class="language-plaintext highlighter-rouge">:local</code> tag to a registry tag, remove <code class="language-plaintext highlighter-rouge">pull_policy</code>. Do it only after the first successful push, or there’s nothing for the stack to fetch.</li>
+  <li><strong>A <code class="language-plaintext highlighter-rouge">:local</code> image has to exist in the Docker daemon of the host that runs it.</strong> No registry backs that tag, so a missing image fails with <code class="language-plaintext highlighter-rouge">no such image</code> and no attempt to pull. Building it on a laptop puts it in the laptop’s daemon, which doesn’t help the NAS.</li>
+</ul>
+
+<p>Both are the same lesson. The definition says what to run, and something else has to get that image to the engine that runs it.</p>
+
+<h2 id="what-it-does-not-prove">What it does not prove</h2>
+
+<p>As with the front door, this is the part that matters. A stack manager makes a lot of things look finished.</p>
+
+<h3 id="a-running-doesnt-mean-healthy">(a) “Running” doesn’t mean healthy</h3>
+
+<p>A green “running” badge means the container’s process exists. It doesn’t tell you whether <code class="language-plaintext highlighter-rouge">notes-app</code> can reach <code class="language-plaintext highlighter-rouge">notes-db</code>, whether the database schema was migrated, or whether a request gets a page back. <code class="language-plaintext highlighter-rouge">depends_on</code> only controls start order unless you add a condition and a healthcheck. Even a healthcheck is the container grading itself.</p>
+
+<p>Check the result, not the action. Make the request a user would make. With fictional names, that’s something like <code class="language-plaintext highlighter-rouge">curl -fsS https://notes.example.test:&lt;port&gt;/healthz</code>. It should return what the app returns when it’s actually working, and the check should fail when it isn’t. “Deployed” in the UI only means the deploy step finished. The request tells you whether the app works.</p>
+
+<h3 id="b-the-stack-in-portainer-is-another-copy-of-the-definition">(b) The stack in Portainer is another copy of the definition</h3>
+
+<p>Once a stack lives in Portainer, its definition exists in at least two places: wherever you first wrote it, and Portainer’s copy. Edit it in the UI and the other copy is out of date. Edit the other copy and Portainer’s is out of date. Neither one is the running state. A definition says what someone intended. The engine is what tells you what’s actually running.</p>
+
+<p>I’ll come back to this in a later post. On my setup, those copies did drift apart, and getting them back in line is part of that story.</p>
+
+<h3 id="c-portainer-needs-privileged-access-to-docker">(c) Portainer needs privileged access to Docker</h3>
+
+<p>To deploy and inspect containers, Portainer needs the Docker API. It gets it through a mounted socket or through its agent, which usually talks to the local socket itself. Either way, anything that can use that API can ask the daemon to do privileged things. The <a href="/blogs/2026-01-20-a-front-door-for-internal-services-traefik-and-dns-01/">socket section of the Traefik post</a> explains why a read-only socket mount isn’t a safety boundary. That applies even more here, because Portainer’s whole job is to make changes.</p>
+
+<p>The same goes for Portainer’s own UI: anyone who can log in can deploy anything. I haven’t written down how my instance connects to Docker or how its UI is protected, so I’m making no claims about either. Check yours.</p>
+
+<h3 id="d-stack-environment-variables-are-a-tempting-place-for-secrets">(d) Stack environment variables are a tempting place for secrets</h3>
+
+<p>The <code class="language-plaintext highlighter-rouge">${NOTES_DB_PASSWORD}</code> in the example has to come from somewhere, and a stack’s environment variables are right there in the form. That’s fine until the definition also lives in Git. Keeping secrets out of a repository of stack definitions is harder than it sounds, and my own homelab repository proves it. The stack files ended up holding live values inline so that a rebuild wouldn’t depend on memory, and that meant an ordinary <code class="language-plaintext highlighter-rouge">git diff</code> could put a credential on screen. Decide where secrets live before your first stack, not after.</p>
+
+<h2 id="what-a-stack-manager-doesnt-decide">What a stack manager doesn’t decide</h2>
+
+<p>The missing layer wasn’t orchestration. It was one place where an application’s definition lives and can be applied again. On a single NAS, Portainer filled that without making me run a cluster first. The credential boundary shows it really is its own layer, with its own rules.</p>
+
+<p>Making deployment easy doesn’t tell you when an image update is safe to take, though, and it doesn’t make the data in <code class="language-plaintext highlighter-rouge">notes-data</code> recoverable. Redeploying a stack replaces containers. It doesn’t back up volumes. Automatic updates, drift between copies of the definition, backups and rollback are the subject of the next post: <strong>Running Containers on a NAS: Updates Are Not Backups</strong>.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+            <a href="/tags#docker">docker</a>
+          
+            <a href="/tags#docker-compose">docker-compose</a>
+          
+            <a href="/tags#portainer">portainer</a>
+          
+            <a href="/tags#nas">nas</a>
+          
+            <a href="/tags#docker-swarm">docker-swarm</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-01-20-a-front-door-for-internal-services-traefik-and-dns-01/" data-toggle="tooltip" data-placement="top" title="A Front Door for Internal Services: Traefik and DNS-01">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-11-11-a-green-build-is-not-a-published-post/" data-toggle="tooltip" data-placement="top" title="A Green Build Is Not a Published Post">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>
