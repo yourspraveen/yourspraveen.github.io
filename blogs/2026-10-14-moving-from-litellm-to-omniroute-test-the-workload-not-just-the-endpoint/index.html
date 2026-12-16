@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>Moving from LiteLLM to OmniRoute: Test the Workload, Not Just the Endpoint | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="The request that taught me the most about moving from LiteLLM to OmniRoute was one that never came back with an answer through the gateway. According to my September retrospective notes, a local analysis workload was getting 504 Gateway Timeout responses through OmniRoute under a 15-second setting. Sent directly to...">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="Moving from LiteLLM to OmniRoute: Test the Workload, Not Just the Endpoint | Praveen K Palaniswamy">
+  <meta property="og:description" content="The request that taught me the most about moving from LiteLLM to OmniRoute was one that never came back with an answer through the gateway. According to my September retrospective notes, a local analysis workload was getting 504 Gateway Timeout responses through OmniRoute under a 15-second setting. Sent directly to...">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/10/14/moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-10-14T00:00:00-04:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-10-14-moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-10-14-moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Moving from LiteLLM to OmniRoute: Test the Workload, Not Just the Endpoint | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="The request that taught me the most about moving from LiteLLM to OmniRoute was one that never came back with an answer through the gateway. According to my September retrospective notes, a local analysis workload was getting 504 Gateway Timeout responses through OmniRoute under a 15-second setting. Sent directly to...">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/10/14/moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>Moving from LiteLLM to OmniRoute: Test the Workload, Not Just the Endpoint</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> October 14, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 7 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-10-14-moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>The request that taught me the most about moving from LiteLLM to OmniRoute was one that never came back with an answer through the gateway.</p>
+
+<p>According to my September retrospective notes, a local analysis workload was getting <code class="language-plaintext highlighter-rouge">504 Gateway Timeout</code> responses through OmniRoute under a 15-second setting. Sent directly to Ollama, the same prompt completed in about 93 seconds.</p>
+
+<p>Those numbers describe two different things. Fifteen seconds was a configuration value. Ninety-three seconds was an observed runtime. Subtracting one from the other tells me nothing about gateway overhead.</p>
+
+<p>What they did establish was narrower, and enough to act on: this workload had a route on which the request failed, and a route on which it finished.</p>
+
+<p><img src="/assets/img/blog/2026/10/14/moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint-1.png" alt="Two lanes: gateway route ends in a 504 at 15 seconds; direct Ollama route completes at about 93 seconds." /></p>
+
+<p>An OpenAI-compatible interface makes a gateway migration look deceptively small. Change the base URL, supply new credentials, check that a model appears in the catalog, and much of the calling code can stay exactly as it is.</p>
+
+<p>But the application needs more than a compatible endpoint. It needs the particular model it expects to return a usable answer before it gives up waiting, in the shape its next step consumes, within the time it actually has.</p>
+
+<h2 id="what-actually-moved">What actually moved</h2>
+
+<p>LiteLLM used to sit behind chat in the OpenWebUI setup recorded in the historical runbook. It also served the old blog drafting workflow. By November, the documentation recorded LiteLLM as retired and the replacement blog pipeline using OmniRoute for its model calls.</p>
+
+<p>That sounds like a single migration. Looking client by client tells a less tidy story.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Workload</th>
+      <th>What the records establish</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>OpenWebUI chat</td>
+      <td>The earlier setup used LiteLLM. Later records show LiteLLM retired, but I do not have an end-to-end chat test for the replacement recorded here.</td>
+    </tr>
+    <tr>
+      <td>Blog drafting</td>
+      <td>The old workflow referenced LiteLLM. The replacement pipeline uses OmniRoute.</td>
+    </tr>
+    <tr>
+      <td>Local analysis</td>
+      <td>The configuration changed to OmniRoute, then to Ollama directly. The notes record gateway timeouts and a completed direct request.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>There is no common cutover date I can honestly put against those rows. Retiring the old gateway did not prove that every client that depended on it had a verified replacement. In particular, I do not claim that OpenWebUI chat migrated successfully: that route is unverified in the available record and out of scope for this retrospective.</p>
+
+<p>The local analysis job is the one to follow because there is a record of what happened when it tried to do its actual work, not only when its configuration changed.</p>
+
+<h2 id="three-things-a-compatible-endpoint-does-not-guarantee">Three things a compatible endpoint does not guarantee</h2>
+
+<h3 id="1-the-caller-can-use-the-model-it-needs">1. The caller can use the model it needs</h3>
+
+<p>An authenticated models listing is a good first check. It tells you whether the client can reach the gateway, whether its credentials work for discovery, and which model identifiers the gateway advertises to it.</p>
+
+<p>Then make a generation request with the exact identifier the application will send. A catalog listing is not an inference request. A gateway can advertise a model without demonstrating that this caller can successfully generate a response from it, and a successful request to some other model only proves that some other model works.</p>
+
+<p>For a migration, I would want both results recorded against the application: the identifier it expects, and a successful generation using that identifier.</p>
+
+<h3 id="2-the-answer-has-the-shape-the-caller-consumes">2. The answer has the shape the caller consumes</h3>
+
+<p>A person reading a chat window can work around a surprising amount of variation. A program expecting a JSON object is considerably less accommodating.</p>
+
+<p>Suppose a job expects a nonempty <code class="language-plaintext highlighter-rouge">summary</code> string and a <code class="language-plaintext highlighter-rouge">findings</code> array, where every item has a <code class="language-plaintext highlighter-rouge">record</code> string and a <code class="language-plaintext highlighter-rouge">reason</code> string. A perfectly readable paragraph describing the problems is still a failed response if the next step tries to iterate over <code class="language-plaintext highlighter-rouge">findings</code>. Even valid JSON is not sufficient: an object with a <code class="language-plaintext highlighter-rouge">findings</code> string instead of an array can pass a JSON parser and fail immediately afterwards.</p>
+
+<p>So exercise the application’s actual structured-output option, if it uses one, and run the result through its normal validator. The history behind this post records that one tested local backend rejected structured output while another supported it. Treat that as backend- and version-specific, not as a gateway-wide limitation, and do not let a successful plain-text chat request settle it.</p>
+
+<h3 id="3-the-answer-arrives-in-time">3. The answer arrives in time</h3>
+
+<p>This was where the local analysis request exposed the gap in my migration test. A short prompt asking a model to reply with <code class="language-plaintext highlighter-rouge">OK</code> is useful for isolating connection problems, but it removes almost everything that makes an analysis workload expensive: the input to examine, the reasoning the task calls for, and the output to generate. It can finish comfortably while the real job runs out of time.</p>
+
+<p>The deadline that matters is the one the complete request actually encounters. The application can stop waiting. An intermediary can stop waiting. A service can impose a separate limit on how long a request spends in a queue. Those limits need not measure the same interval.</p>
+
+<p>The historical <code class="language-plaintext highlighter-rouge">504</code> responses do not identify which layer enforced the limit in this case. That is why I would measure elapsed time at the caller as well as record the configured limits along the route. If the caller needs a complete JSON object, the clock stops when it has that object, not when the first token arrives.</p>
+
+<h2 id="why-this-job-went-directly-to-ollama">Why this job went directly to Ollama</h2>
+
+<p>The September configuration history shows the local analysis workload moving to OmniRoute and then directly to Ollama. The direct request answered a useful diagnostic question: could local inference finish this prompt at all? On that run, it could, given about a minute and a half.</p>
+
+<p>A longer timeout was proposed for the gateway route. I do not have a subsequent successful run showing that the change fixed it, so this remains an unresolved diagnostic history rather than a proven fix. Increasing a setting and confirming that the application now receives its answer are separate pieces of work.</p>
+
+<p>Going direct was a narrow decision about this job. One completed request did not establish sustained reliability, equivalent answer quality, or a speed advantage over the gateway; there was not even a completed gateway run to compare speeds against. And if the application itself had required an answer within 15 seconds, the 93-second direct result would have failed that requirement too. Bypassing a timeout does not make inference faster.</p>
+
+<h2 id="the-acceptance-test-i-would-use-now">The acceptance test I would use now</h2>
+
+<p>I would keep the quick connectivity probe, then add a small, repeatable test that resembles the job being moved. There is no need to copy private application data into it.</p>
+
+<ol>
+  <li><strong>Catalog and generation:</strong> list models with the caller’s credentials, then generate with the exact model identifier the caller sends. Record both results.</li>
+  <li><strong>Required shape:</strong> use the application’s structured-output option if it has one, and validate the result with its own validator: for the synthetic example above, a nonempty <code class="language-plaintext highlighter-rouge">summary</code>, a <code class="language-plaintext highlighter-rouge">findings</code> array, and <code class="language-plaintext highlighter-rouge">record</code> and <code class="language-plaintext highlighter-rouge">reason</code> strings on every item. Check that deliberately planted defects in fictional records appear in the result, and repeat the check for the specific backend and version to be deployed.</li>
+  <li><strong>Realistic workload against the real deadline:</strong> generate fictional records until the input is roughly the size of a typical job, measure elapsed time at the caller until a complete, usable answer arrives, and compare that with every configured limit on the route, not the gateway setting alone.</li>
+</ol>
+
+<p>An endpoint ping answers one question: can we connect? A workload test answers the migration question: can this job finish, with the model it needs, in the shape it consumes, before the deadline it actually faces? Anything less is a configuration change hoping to become a migration.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#litellm">litellm</a>
+          
+            <a href="/tags#omniroute">omniroute</a>
+          
+            <a href="/tags#ollama">ollama</a>
+          
+            <a href="/tags#migration">migration</a>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-10-06-github-is-the-record-the-tracker-is-the-working-state/" data-toggle="tooltip" data-placement="top" title="GitHub Is the Record, the Tracker Is the Working State">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-10-16-asked-for-four-images-got-one-billed-for-four/" data-toggle="tooltip" data-placement="top" title="Asked for Four Images, Got One, Billed for Four">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

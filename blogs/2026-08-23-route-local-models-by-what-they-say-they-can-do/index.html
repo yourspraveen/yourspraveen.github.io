@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>Route Local Models by What They Say They Can Do | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="OmniRoute is a gateway that sits in front of model backends and chooses which connection serves a request. For local Ollama models, it had a simplifying assumption: every discovered model was a chat model. Capability was stored as chat, and the differences between models disappeared. The assumption held only while...">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="Route Local Models by What They Say They Can Do | Praveen K Palaniswamy">
+  <meta property="og:description" content="OmniRoute is a gateway that sits in front of model backends and chooses which connection serves a request. For local Ollama models, it had a simplifying assumption: every discovered model was a chat model. Capability was stored as chat, and the differences between models disappeared. The assumption held only while...">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/08/23/route-local-models-by-what-they-say-they-can-do-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-08-23T00:00:00-04:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-08-23-route-local-models-by-what-they-say-they-can-do/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-08-23-route-local-models-by-what-they-say-they-can-do/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Route Local Models by What They Say They Can Do | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="OmniRoute is a gateway that sits in front of model backends and chooses which connection serves a request. For local Ollama models, it had a simplifying assumption: every discovered model was a chat model. Capability was stored as chat, and the differences between models disappeared. The assumption held only while...">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/08/23/route-local-models-by-what-they-say-they-can-do-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>Route Local Models by What They Say They Can Do</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> August 23, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 5 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-08-23-route-local-models-by-what-they-say-they-can-do/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>OmniRoute is a gateway that sits in front of model backends and chooses which connection serves a request. For local Ollama models, it had a simplifying assumption: every discovered model was a chat model. Capability was stored as <code class="language-plaintext highlighter-rouge">chat</code>, and the differences between models disappeared.</p>
+
+<p>The assumption held only while requests stayed in chat. A call to <code class="language-plaintext highlighter-rouge">/v1/embeddings</code> or <code class="language-plaintext highlighter-rouge">/v1/images/generations</code> for an Ollama model that the daemon advertised as capable was refused—not because the model could not do the work, but because the gateway had never asked. Flattening everything to <code class="language-plaintext highlighter-rouge">chat</code> may have been a reasonable default once; local daemons serve more than chat, and an endpoint is a promise that the connection can handle that kind of work. The single label erased that promise before a request reached the router. The gap is recorded in <a href="https://github.com/cheaper-inference/OmniRoute/issues/11087">issue #11087</a>.</p>
+
+<h2 id="triage">Triage</h2>
+
+<p>The endpoint rejection was easy to see. The useful question was where the false label came from. Discovery treated local provider models as one kind and flattened them to chat-selectable entries, so the router never had a chance to see anything else. Triage meant following that label back from the rejected request to discovery, and then to the daemon that actually knew the answer. The routing decision was not the hard part; the data it was making decisions from was.</p>
+
+<p>Ollama’s <a href="https://github.com/ollama/ollama/blob/main/docs/api.md#show-model-information"><code class="language-plaintext highlighter-rouge">/api/show</code> endpoint</a> reports capability tags that a model advertises: image, embedding, chat, vision, tools and thinking. That gave the gateway a better source than its own assumption. I could have special-cased image or embedding models by provider name, but that would only move the guess. The rule I took into the fix was simpler: do not infer a model’s capabilities from its provider or its name; ask for the tags, persist the answer, and route on it.</p>
+
+<h2 id="the-fix-and-what-review-caught">The fix, and what review caught</h2>
+
+<p><a href="https://github.com/cheaper-inference/OmniRoute/pull/11088">PR #11088</a> put that rule into discovery. The gateway makes bounded <code class="language-plaintext highlighter-rouge">/api/show</code> probes and saves what each model advertises as per-connection metadata: image, embedding, chat, vision, tools and thinking. Per-connection matters because the advertised capability belongs to that Ollama daemon, not to a model name in the abstract. Under that design, image and embedding requests go only to connections that advertise that model and that endpoint. The existing SSRF guard around outbound calls stays in place. Persisting the answer keeps the routing path honest about what discovery learned; it is not a licence to match a request on a familiar-looking name.</p>
+
+<p><img src="/assets/img/blog/2026/08/23/route-local-models-by-what-they-say-they-can-do-1.png" alt="A model card read via /api/show branches into chat, image and embedding tags, each routed to a separate endpoint." /></p>
+
+<p>The maintainer’s deep validation on the release tip then found a gap that my routing tests had missed. Discovery filtered models down to chat-selectable ones <em>before</em> saving, so an images-only or embeddings-only model never reached the store the router reads. The routing tests passed only because they seeded that store directly, skipping discovery altogether. The maintainer framed this as a design choice—filter at read time versus a separate channel—not a mechanical patch.</p>
+
+<p>That framing sets the limit on what I can claim. The available record says the gap was found during validation, but not how the choice was settled before the port. I therefore will not present images-only and embeddings-only routing as proven end to end. What the review did confirm is more precise, and less comfortable: my tests proved the router could use a capability it had been handed; they did not prove discovery would hand it over. Passing tests can be misleading when they bypass the step at issue.</p>
+
+<h2 id="what-the-port-confirmed">What the port confirmed</h2>
+
+<p>PR #11088 merged on 2026-08-23. It landed on <code class="language-plaintext highlighter-rouge">main</code>, but every open PR at the time—30 of them—had been cut from the release branch. A merged fix on the wrong branch would not reach the next package, so waiting was not enough. I ported it to the release line as <a href="https://github.com/cheaper-inference/OmniRoute/pull/11271">PR #11271</a>, starting from a byte-identical port.</p>
+
+<p>A byte-identical port should be boring. CI disagreed: two failures appeared that were not in the base-red set. That left two explanations—I had copied badly, or the original change was wrong. Before touching code, I checked three builds: pristine tip, <code class="language-plaintext highlighter-rouge">main</code> with #11088, and the port branch. Both failures reproduced on <code class="language-plaintext highlighter-rouge">main</code> as well. They were defects in my already-merged #11088, not damage from the port. One was a real behavioural regression: image and video models leaking into chat selections. The three-way check was not a hunch; it was the only way to separate a port defect from an original one.</p>
+
+<p>That changed what I wrote, not only what I committed. I corrected the PR description in place rather than leaving the byte-identical claim standing, filed the <code class="language-plaintext highlighter-rouge">main</code>-side reproduction as <a href="https://github.com/cheaper-inference/OmniRoute/issues/11276">issue #11276</a>, and fixed the regression in a separate commit. Both #11088 and #11271 are listed in the <a href="https://github.com/cheaper-inference/OmniRoute/releases/tag/v3.8.50">v3.8.50 release notes</a>.</p>
+
+<p>Two lessons survive, both narrower than a slogan. Ask the model what it advertises, persist it, and route on it—but check that discovery saves what routing reads. And when a ported change fails CI, verify on pristine tip, <code class="language-plaintext highlighter-rouge">main</code> with the original change, and the port branch before blaming the port. Here the port was faithful and the original was wrong. Saying that plainly was more useful than defending a merged PR. The first fix was merged; the correction was made in public beside it, where a reader can check both.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#omniroute">omniroute</a>
+          
+            <a href="/tags#ollama">ollama</a>
+          
+            <a href="/tags#model-routing">model-routing</a>
+          
+            <a href="/tags#pull-requests">pull-requests</a>
+          
+            <a href="/tags#ci">ci</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-08-19-when-the-image-endpoint-says-success-but-returns-no-image/" data-toggle="tooltip" data-placement="top" title="When the Image Endpoint Says Success but Returns No Image">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-10-06-a-restricted-key-that-could-still-list-everything/" data-toggle="tooltip" data-placement="top" title="A Restricted Key That Could Still List Everything">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

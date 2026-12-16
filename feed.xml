@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    
+    <title>Praveen K Palaniswamy</title>
+    
+    
+    <description>This website is a virtual proof that I&apos;m awesome</description>
+    
+    <link>https://www.yourspraveen.com/</link>
+    <atom:link href="https://www.yourspraveen.com/feed.xml" rel="self" type="application/rss+xml" />
+    
+    
+      <item>
+        <title>Post-Quantum HTTPS Won&apos;t Look Like Swapping RSA for ML-DSA</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          Trust After Quantum — Part 1 of 9 One of the certificates in my homelab expires on 4 February 2027. It belongs to a service that isn’t reachable from the internet. Its hostname resolves only on my LAN, and there’s no public DNS address record for it. It’s also a...
+        </description>
+        <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-12-14-post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-12-14-post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa/</guid>
+      </item>
+    
+      <item>
+        <title>A Green Run Is Not a Finished Job: Evidence and Approval in an Agent Loop</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          On 2026-11-23, two of my unattended coding backlogs had been standing still for roughly two and three days respectively. Both Airflow workflow runs were green. The scheduler was still running. Nobody had received a failure notification about the stalled queues. Somebody eventually asked where the work had got to. The...
+        </description>
+        <pubDate>Wed, 02 Dec 2026 00:00:00 -0500</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-12-02-a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-12-02-a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop/</guid>
+      </item>
+    
+      <item>
+        <title>OmniRoute: A Key Sets the Boundary, a Combo Picks the Route</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          Three agent runs died at the planning stage on 2026-11-17. The first at 18:47 UTC, the second at 21:18, the third at 21:42. All three used the same named route through OmniRoute, the LLM gateway in my homelab. All three got the same answer. The gateway said that none of...
+        </description>
+        <pubDate>Wed, 25 Nov 2026 00:00:00 -0500</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-11-25-omniroute-a-key-sets-the-boundary-a-combo-picks-the-route/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-11-25-omniroute-a-key-sets-the-boundary-a-combo-picks-the-route/</guid>
+      </item>
+    
+      <item>
+        <title>The local-first system I actually run</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          Everyone argues about local-first in the abstract. I run one without calling it that, and the vault I am writing this in is the system the post describes. So instead of making the case for it, here is what it has cost and what it has paid back, with dates....
+        </description>
+        <pubDate>Tue, 17 Nov 2026 00:00:00 -0500</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-11-17-the-local-first-system-i-actually-run/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-11-17-the-local-first-system-i-actually-run/</guid>
+      </item>
+    
+      <item>
+        <title>A Green Build Is Not a Published Post</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          This blog published nothing for its entire existence, and every signal said it was fine. That is the post. What happened There was exactly one post in the repository: a hand-written welcome post at _posts/2025/12/05/welcome-to-my-blog.md. It had been there since December It had never been published on the site. Anyone...
+        </description>
+        <pubDate>Wed, 11 Nov 2026 00:00:00 -0500</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-11-11-a-green-build-is-not-a-published-post/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-11-11-a-green-build-is-not-a-published-post/</guid>
+      </item>
+    
+      <item>
+        <title>A Valid Value a Provider Refuses</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          A gateway translates one contract into many, and reasoning_effort: none looked like the easiest value to translate. It is valid in the OpenAI-compatible API OmniRoute speaks. It is not portable across the models behind that API. When I asked three groups of models to turn thinking off, I got three...
+        </description>
+        <pubDate>Sun, 08 Nov 2026 00:00:00 -0500</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-11-08-a-valid-value-a-provider-refuses/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-11-08-a-valid-value-a-provider-refuses/</guid>
+      </item>
+    
+      <item>
+        <title>The Restart That Never Came Back</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          Every automated workflow eventually relies on a restart command. Whether called from a script or a scheduled task, the contract is simple: stop the running process if one exists, start a fresh background daemon, and return cleanly to the calling shell with status zero. In OmniRoute, that contract broke quietly....
+        </description>
+        <pubDate>Thu, 22 Oct 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-10-22-the-restart-that-never-came-back/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-10-22-the-restart-that-never-came-back/</guid>
+      </item>
+    
+      <item>
+        <title>Asked for Four Images, Got One, Billed for Four</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          A compatibility layer promises a contract. When an upstream provider cannot honour part of that contract, the layer must either make up the difference or fail loudly — and its billing must follow what was delivered, not what was asked. Partial success that looks like success is the dangerous case....
+        </description>
+        <pubDate>Fri, 16 Oct 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-10-16-asked-for-four-images-got-one-billed-for-four/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-10-16-asked-for-four-images-got-one-billed-for-four/</guid>
+      </item>
+    
+      <item>
+        <title>Moving from LiteLLM to OmniRoute: Test the Workload, Not Just the Endpoint</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          The request that taught me the most about moving from LiteLLM to OmniRoute was one that never came back with an answer through the gateway. According to my September retrospective notes, a local analysis workload was getting 504 Gateway Timeout responses through OmniRoute under a 15-second setting. Sent directly to...
+        </description>
+        <pubDate>Wed, 14 Oct 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-10-14-moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-10-14-moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint/</guid>
+      </item>
+    
+      <item>
+        <title>GitHub Is the Record, the Tracker Is the Working State</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          On 2026-10-02, I had to rebuild four task descriptions by hand. The request body I’d been using to mark tasks complete contained exactly one field: {&quot;done&quot;: true} I was marking tasks complete in Vikunja, the self-hosted tracker I use for upstream contributions. The raw REST update replaced the whole task....
+        </description>
+        <pubDate>Tue, 06 Oct 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-10-06-github-is-the-record-the-tracker-is-the-working-state/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-10-06-github-is-the-record-the-tracker-is-the-working-state/</guid>
+      </item>
+    
+      <item>
+        <title>A Restricted Key That Could Still List Everything</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          A restricted OmniRoute API key listed catalog rows from providers outside its allowlist. I opened PR #15452 on 3 October 2026; it merged on 6 October 2026 and closed issue #15409. The PR’s Problem section describes the symptom: a restricted key’s GET /v1/models returned rows from providers the key never...
+        </description>
+        <pubDate>Tue, 06 Oct 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-10-06-a-restricted-key-that-could-still-list-everything/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-10-06-a-restricted-key-that-could-still-list-everything/</guid>
+      </item>
+    
+      <item>
+        <title>Route Local Models by What They Say They Can Do</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          OmniRoute is a gateway that sits in front of model backends and chooses which connection serves a request. For local Ollama models, it had a simplifying assumption: every discovered model was a chat model. Capability was stored as chat, and the differences between models disappeared. The assumption held only while...
+        </description>
+        <pubDate>Sun, 23 Aug 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-08-23-route-local-models-by-what-they-say-they-can-do/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-08-23-route-local-models-by-what-they-say-they-can-do/</guid>
+      </item>
+    
+      <item>
+        <title>When the Image Endpoint Says Success but Returns No Image</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          In June 2026, I had an image-generation endpoint that returned HTTP 200 every time I tested it through two different provider routes. Both reported zero token usage. Neither returned a picture. The interesting part of the response was small enough to fit on one line: {&quot;data&quot;: []} That’s an illustrative...
+        </description>
+        <pubDate>Wed, 19 Aug 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-08-19-when-the-image-endpoint-says-success-but-returns-no-image/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-08-19-when-the-image-endpoint-says-success-but-returns-no-image/</guid>
+      </item>
+    
+      <item>
+        <title>Retiring the Workflow Tool: What Migrating Off n8n Actually Revealed</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          The first surprise was a workflow I could see but couldn’t read. It was an older version of the automation that turned my blog notes into drafts, complete with image generation. It was already inactive. The orchestrator would happily tell me it existed, what it was called and whether it...
+        </description>
+        <pubDate>Fri, 07 Aug 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-08-07-retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-08-07-retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed/</guid>
+      </item>
+    
+      <item>
+        <title>The Dropdown Is Not the Model: A LiteLLM Retrospective</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          Written in December 2026, after the move to OmniRoute. The July date is an editorial filing date, not a claim about when any of this happened. LiteLLM has been retired from this stack, and OmniRoute replaced it as the gateway. Nothing below is a config to copy. It is a...
+        </description>
+        <pubDate>Wed, 22 Jul 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-07-22-the-dropdown-is-not-the-model-a-litellm-retrospective/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-07-22-the-dropdown-is-not-the-model-a-litellm-retrospective/</guid>
+      </item>
+    
+      <item>
+        <title>Local Is Not a Security Setting: Serving Models Across a Home Network</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          Running a model on your own hardware settles one thing: where the weights run. It does not settle who can call the model, what network path reaches it, or whether it answers fast enough for the client on the other end. Those are three separate problems. Each is fixed in...
+        </description>
+        <pubDate>Sun, 12 Jul 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-07-12-local-is-not-a-security-setting-serving-models-across-a-home-network/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-07-12-local-is-not-a-security-setting-serving-models-across-a-home-network/</guid>
+      </item>
+    
+      <item>
+        <title>In Self-Hosted Gitea Actions, a Runner Label Is a Hardware Choice</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          A self-hosted CI tick shows that the steps ran. It does not show that the job could reach what it needed, or that the image it pushed will start on the machine you deploy it to. On a self-hosted runner fleet, the runs-on label picks the hardware and the network,...
+        </description>
+        <pubDate>Tue, 19 May 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-05-19-in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-05-19-in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice/</guid>
+      </item>
+    
+      <item>
+        <title>Running Containers on a NAS: Updates Are Not Backups</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          Imagine notes-app comes back after a redeploy. Portainer shows a green running badge and the health check passes. Then you open the app and the notes list is empty. The February Portainer post ended on this gap: redeploying a stack replaces containers. It doesn’t back up volumes. Portainer stores definitions...
+        </description>
+        <pubDate>Tue, 10 Mar 2026 00:00:00 -0400</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-03-10-running-containers-on-a-nas-updates-are-not-backups/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-03-10-running-containers-on-a-nas-updates-are-not-backups/</guid>
+      </item>
+    
+      <item>
+        <title>Finding a Container Stack Manager: How I Landed on Portainer</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          Once I had a front door for internal services, I needed a repeatable way to put services behind it. Installing one container was never the hard part. A docker run with the right flags gets you there in a minute. The hard part is coming back months later. An application...
+        </description>
+        <pubDate>Tue, 17 Feb 2026 00:00:00 -0500</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-02-17-finding-a-container-stack-manager-how-i-landed-on-portainer/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-02-17-finding-a-container-stack-manager-how-i-landed-on-portainer/</guid>
+      </item>
+    
+      <item>
+        <title>A Front Door for Internal Services: Traefik and DNS-01</title>
+        
+        <dc:creator><![CDATA[ Praveen K Palaniswamy ]]></dc:creator>
+        
+        <description>
+          
+          Open https://&amp;lt;proxy-address&amp;gt;:&amp;lt;port&amp;gt; in a browser, using the proxy’s raw address, and you get a certificate warning. Click through to the details and the certificate is self-signed, issued to TRAEFIK DEFAULT CERT. That warning is correct. It is also the shortest explanation I know of how a reverse proxy works. The...
+        </description>
+        <pubDate>Tue, 20 Jan 2026 00:00:00 -0500</pubDate>
+        <link>https://www.yourspraveen.com/blogs/2026-01-20-a-front-door-for-internal-services-traefik-and-dns-01/</link>
+        <guid isPermaLink="true">https://www.yourspraveen.com/blogs/2026-01-20-a-front-door-for-internal-services-traefik-and-dns-01/</guid>
+      </item>
+    
+  </channel>
+</rss>

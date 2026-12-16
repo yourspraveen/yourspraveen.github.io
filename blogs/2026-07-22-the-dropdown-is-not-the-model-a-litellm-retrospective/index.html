@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>The Dropdown Is Not the Model: A LiteLLM Retrospective | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="Written in December 2026, after the move to OmniRoute. The July date is an editorial filing date, not a claim about when any of this happened. LiteLLM has been retired from this stack, and OmniRoute replaced it as the gateway. Nothing below is a config to copy. It is a...">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="The Dropdown Is Not the Model: A LiteLLM Retrospective | Praveen K Palaniswamy">
+  <meta property="og:description" content="Written in December 2026, after the move to OmniRoute. The July date is an editorial filing date, not a claim about when any of this happened. LiteLLM has been retired from this stack, and OmniRoute replaced it as the gateway. Nothing below is a config to copy. It is a...">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/07/22/the-dropdown-is-not-the-model-a-litellm-era-retrospective-on-five-hop-model-name-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-07-22T00:00:00-04:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-07-22-the-dropdown-is-not-the-model-a-litellm-retrospective/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-07-22-the-dropdown-is-not-the-model-a-litellm-retrospective/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="The Dropdown Is Not the Model: A LiteLLM Retrospective | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="Written in December 2026, after the move to OmniRoute. The July date is an editorial filing date, not a claim about when any of this happened. LiteLLM has been retired from this stack, and OmniRoute replaced it as the gateway. Nothing below is a config to copy. It is a...">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/07/22/the-dropdown-is-not-the-model-a-litellm-era-retrospective-on-five-hop-model-name-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>The Dropdown Is Not the Model: A LiteLLM Retrospective</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> July 22, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 9 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-07-22-the-dropdown-is-not-the-model-a-litellm-retrospective/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p><em>Written in December 2026, after the move to OmniRoute. The July date is an editorial filing date, not a claim about when any of this happened.</em></p>
+
+<p>LiteLLM has been retired from this stack, and OmniRoute replaced it as the gateway. Nothing below is a config to copy. It is a look back at what a model name actually meant while LiteLLM sat between OpenWebUI and two Ollama hosts, and at the places where my deployment notes and troubleshooting runbooks record that meaning breaking down.</p>
+
+<h2 id="the-dropdown-illusion">The dropdown illusion</h2>
+
+<p>If you put a chat UI in front of an OpenAI-compatible gateway, you probably assume that picking a model from the dropdown means that model answers you. In this stack that assumption hid a five-hop contract. These are five logical checks that span discovery and execution, not five network calls made for every prompt:</p>
+
+<ol>
+  <li><strong>UI selection</strong>: the label OpenWebUI rendered.</li>
+  <li><strong>UI to gateway</strong>: the catalog the gateway returned to OpenWebUI.</li>
+  <li><strong>Gateway auth</strong>: what the key in use was allowed to see and call.</li>
+  <li><strong>Name to backend</strong>: which provider the name resolved to.</li>
+  <li><strong>Backend execution</strong>: which host loaded which weights.</li>
+</ol>
+
+<p><strong>Seeing a model in the list is discovery, not delivery.</strong> The dropdown label, the ID that was sent and the model that served the request are three separate facts. You check them by comparing the ID the client sent with the model the response reports and, when the actual weights matter, by matching the request to the backend’s own record. An HTTP 200 shows none of this.</p>
+
+<p>A caveat on dates: the failures below are the ones recorded at the time. The OmniRoute examples come from operating notes dated 2026-11-11. Treat exact error strings as history, not as current behaviour.</p>
+
+<p><img src="/assets/img/blog/2026/07/22/the-dropdown-is-not-the-model-a-litellm-era-retrospective-on-five-hop-model-name-1.png" alt="Flow diagram: chat UI, gateway catalog, key policy, name resolution, hosts A and B; dashed bypass arrow from UI to hosts." /></p>
+
+<h2 id="hop-1-ui-selection--what-did-the-ui-render-and-how-old-is-it">Hop 1: UI selection — what did the UI render, and how old is it?</h2>
+
+<p>This deployment ran OpenWebUI with base-model caching enabled, so the dropdown was a cached copy of an earlier discovery call, not a live view. The runbook shows the symptom: its troubleshooting row for a model missing from the dropdown says to refresh the connection, reload the page or restart.</p>
+
+<p>My notes don’t record how long OpenWebUI kept that cache, and the length matters less than the fact that a cache exists. A model can show up after it has stopped working, and a new one can be missing until someone forces a refresh. The first question is therefore: <strong>when was this catalog last refreshed?</strong></p>
+
+<h2 id="hop-2-ui-to-gateway--whose-catalog-am-i-looking-at">Hop 2: UI to gateway — whose catalog am I looking at?</h2>
+
+<p>For this connection, OpenWebUI acted as an OpenAI-compatible client. It queried the gateway’s <code class="language-plaintext highlighter-rouge">/v1/models</code> endpoint using the configured key. That catalog is not a live inventory of the Ollama hosts. Other connections, UI permissions and display aliases can change what appears in the combined list.</p>
+
+<p>So the gateway-backed part of the dropdown isn’t “the models we have”. It is “the models this gateway told this key about, at some point”. When the list looks wrong, the question is: <strong>whose catalog is this, and seen through which credential?</strong></p>
+
+<h2 id="hop-3-gateway-auth--which-key-am-i-and-what-may-it-use">Hop 3: Gateway auth — which key am I, and what may it use?</h2>
+
+<p>Key policy sits between the catalog and the call. A key can be allowed to see a model without being allowed to use it, and two keys can see different lists.</p>
+
+<p>The LiteLLM-era notes don’t record a per-key catalog mismatch. A clear example comes later, from the successor gateway. My OmniRoute operating notes record a <strong>403, “Model access is disabled”</strong>, and they are explicit about its meaning: the ID was fine, and access to that model had been switched off in the gateway’s settings. That is a policy failure at this hop, and nothing about the name was wrong.</p>
+
+<h2 id="hop-4-name-to-backend--which-provider-does-this-name-resolve-to">Hop 4: Name to backend — which provider does this name resolve to?</h2>
+
+<p>The runbooks record several distinct ways a name could fail at this hop.</p>
+
+<p><strong>The provider prefix is part of the name.</strong> In this configuration, the runbook records LiteLLM rejecting bare model names with <code class="language-plaintext highlighter-rouge">LLM Provider NOT provided</code>, and the fix was an <code class="language-plaintext highlighter-rouge">ollama/</code> or <code class="language-plaintext highlighter-rouge">openai/</code> prefix. That prefix isn’t decoration. It selects the provider integration and route, so <code class="language-plaintext highlighter-rouge">ollama/x</code> and <code class="language-plaintext highlighter-rouge">openai/x</code> are distinct routing identifiers: they can use different clients, protocols or destinations, even when both end up at the same host and weights.</p>
+
+<p><strong>The same base name can resolve to different variants.</strong> My OmniRoute notes record the bare <code class="language-plaintext highlighter-rouge">claude-opus-5-5</code> coming back reported as its <code class="language-plaintext highlighter-rouge">-high</code> variant, while the prefixed <code class="language-plaintext highlighter-rouge">opencode-zen/claude-opus-5-5</code> came back as the plain one, with no warning either way. That is what the responses reported; I didn’t verify the effective settings independently. Reported variants that differ are still enough to make outputs from clients sending different forms of the name an uncontrolled comparison.</p>
+
+<p><strong>Well-formed, served and permitted are three separate checks.</strong> My OmniRoute notes record three different gateway failures:</p>
+
+<ul>
+  <li><strong>400, unroutable</strong>: the gateway couldn’t work out a provider for the name. This is the same class as LiteLLM’s bare-name error.</li>
+  <li><strong>400, stale ID</strong>: the name was well formed, but the provider’s active catalog no longer contained it. The fix was to find the current ID.</li>
+  <li><strong>403, access disabled</strong>: the auth hop from above.</li>
+</ul>
+
+<p>These failures distinguish an unroutable name, an obsolete ID and an access-policy refusal. None of them can be ruled out by looking at the dropdown. A catalog that keeps advertising a name the gateway can no longer route is a further way to fail, though my notes don’t record it happening.</p>
+
+<p><strong>Model definitions could come from two places.</strong> This deployment mounted LiteLLM’s YAML config read-only and also set <code class="language-plaintext highlighter-rouge">STORE_MODEL_IN_DB=True</code>, so model definitions could live in the file, in the database, or both. Removing an entry from the YAML doesn’t remove a definition stored separately in the database. My notes don’t record a removed model that was still being served, so I’ll say only that it is a question worth asking of any gateway that has more than one source of model definitions: <strong>which one won?</strong></p>
+
+<p>The original alias table isn’t recoverable from my repository, so this example uses fictional names to show how far the three can drift.</p>
+
+<p><img src="/assets/img/blog/2026/07/22/the-dropdown-is-not-the-model-a-litellm-era-retrospective-on-five-hop-model-name-2.png" alt="Three cards reading Fast Local, ollama/example-8b and example-8b-q4, separated by not-equal signs." /></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Dropdown label</th>
+      <th>ID sent</th>
+      <th><code class="language-plaintext highlighter-rouge">model</code> in the response</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Fast Local</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ollama/example-8b</code></td>
+      <td><code class="language-plaintext highlighter-rouge">example-8b-q4</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Three strings, one request, no guarantee that any of them matches the others.</p>
+
+<h2 id="hop-5-backend-execution--which-host-loaded-which-weights">Hop 5: Backend execution — which host loaded which weights?</h2>
+
+<p>This stack had two Ollama hosts behind the gateway. Once a name resolves to “Ollama”, there are still questions that the label can’t answer:</p>
+
+<ul>
+  <li><strong>Same tag, same weights?</strong> A tag that exists on both hosts doesn’t prove the same digest is behind it. My notes don’t establish that the hosts ever differed. It is still the check to run.</li>
+  <li><strong>On only one host?</strong> If a model exists on one host and the route can reach either, behaviour depends on which one handled the request.</li>
+  <li><strong>Quantization drift.</strong> The same model family at a different quantization is a different model for quality purposes, even when the name barely changes.</li>
+</ul>
+
+<p><strong>The transport is part of the contract.</strong> As I recorded in <a href="/blogs/2026-07-12-local-is-not-a-security-setting-serving-models-across-a-home-network/">the Ollama post</a>, the shared gateway had a 15-second queue-wait ceiling, sized for fast remote calls, and long local generations took about 93 seconds. Those calls returned 504s. A queue-wait ceiling and an execution deadline can cover different phases of a request, so the lesson was to check which phase a gateway timer actually covers before tuning the model. Correlate the gateway request with the backend log: did the host receive it, which model did it load, and did it return a result before the deadline?</p>
+
+<h2 id="aside-calls-that-bypassed-the-routing-layer">Aside: calls that bypassed the routing layer</h2>
+
+<p>Some traffic is better off not going through the gateway at all. The runbook’s recorded case is images. Image requests through LiteLLM returned <strong>200 with <code class="language-plaintext highlighter-rouge">data: []</code> and zero tokens</strong>, with both the <code class="language-plaintext highlighter-rouge">ollama/</code> and the <code class="language-plaintext highlighter-rouge">openai/</code> prefix. The decision was to send image requests straight to Ollama. By November, those direct image routes no longer worked on this installation, and image generation had moved to OmniRoute. Embeddings took a separate route too. OpenWebUI’s retrieval pipeline called Ollama directly with a specific embedding tag, while chat used LiteLLM. Changing the chat alias therefore didn’t change how documents were embedded. For a retrieval problem, check the embedding engine and tag used for both indexing and queries, not just the chat dropdown.</p>
+
+<p><img src="/assets/img/blog/2026/07/22/the-dropdown-is-not-the-model-a-litellm-era-retrospective-on-five-hop-model-name-3.png" alt="A green 200 OK badge beside an empty box marked as an empty data list and a token counter reading zero." /></p>
+
+<p>Those two paths taught me two things:</p>
+
+<ul>
+  <li><strong>The gateway’s mapping was partial by design.</strong> Not every capability went through it, and that is fine as long as it is written down rather than discovered.</li>
+  <li><strong>Check the content, not the status.</strong> A 200 with empty data and zero usage is a failure that looks like a success. Any check that stops at the status code would have passed it.</li>
+</ul>
+
+<p>The bypass has costs. Calls that skip the gateway also skip its central logging and its key policy, and the UI now needs direct reach to a backend host. Each bypass is one more config to keep in sync with the rest of the system.</p>
+
+<h2 id="a-four-step-check">A four-step check</h2>
+
+<p>A model being in the list starts the check. It doesn’t finish it. In order:</p>
+
+<p><strong>1. Query the catalog with the client’s own key.</strong> Don’t use an admin key. Use the key the UI actually holds.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"</span><span class="nv">$GATEWAY</span><span class="s2">/v1/models"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$UI_KEY</span><span class="s2">"</span> | jq <span class="nt">-r</span> <span class="s1">'.data[].id'</span>
+</code></pre></div></div>
+
+<p><strong>2. Send the exact ID and inspect the response.</strong> Use the string the client sends, prefix included, and compare it with what the response reports. This is an inspection probe, not an automated assertion.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"</span><span class="nv">$GATEWAY</span><span class="s2">/v1/chat/completions"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$UI_KEY</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s1">'Content-Type: application/json'</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"model":"ollama/example-8b","messages":[{"role":"user","content":"Reply with OK"}]}'</span> <span class="se">\</span>
+  | jq <span class="s1">'{model, content: .choices[0].message.content, usage, error}'</span>
+</code></pre></div></div>
+
+<p><strong>3. Test the capability you’re relying on.</strong> If the model is meant to produce images or embeddings, request an image or an embedding. Chat working says nothing about either.</p>
+
+<p><strong>4. Verify the payload and the backend.</strong> An image request that returns no images failed its purpose, even with a 200. Token accounting alone isn’t decisive: a provider may omit usage. A gateway can also echo an alias in <code class="language-plaintext highlighter-rouge">model</code>. When the exact weights matter, match the request to the serving host and check the model digest there.</p>
+
+<p>The dropdown tells you what was discovered. The payload tells you what arrived. The backend record tells you what ran.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#retrospective">retrospective</a>
+          
+            <a href="/tags#litellm">litellm</a>
+          
+            <a href="/tags#omniroute">omniroute</a>
+          
+            <a href="/tags#openwebui">openwebui</a>
+          
+            <a href="/tags#ollama">ollama</a>
+          
+            <a href="/tags#model-routing">model-routing</a>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+            <a href="/tags#observability">observability</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-07-12-local-is-not-a-security-setting-serving-models-across-a-home-network/" data-toggle="tooltip" data-placement="top" title="Local Is Not a Security Setting: Serving Models Across a Home Network">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-08-07-retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed/" data-toggle="tooltip" data-placement="top" title="Retiring the Workflow Tool: What Migrating Off n8n Actually Revealed">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

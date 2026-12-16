@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>A Green Run Is Not a Finished Job: Evidence and Approval in an Agent Loop | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="On 2026-11-23, two of my unattended coding backlogs had been standing still for roughly two and three days respectively. Both Airflow workflow runs were green. The scheduler was still running. Nobody had received a failure notification about the stalled queues. Somebody eventually asked where the work had got to. The...">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="A Green Run Is Not a Finished Job: Evidence and Approval in an Agent Loop | Praveen K Palaniswamy">
+  <meta property="og:description" content="On 2026-11-23, two of my unattended coding backlogs had been standing still for roughly two and three days respectively. Both Airflow workflow runs were green. The scheduler was still running. Nobody had received a failure notification about the stalled queues. Somebody eventually asked where the work had got to. The...">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/12/02/a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-12-02T00:00:00-05:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-12-02-a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-12-02-a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="A Green Run Is Not a Finished Job: Evidence and Approval in an Agent Loop | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="On 2026-11-23, two of my unattended coding backlogs had been standing still for roughly two and three days respectively. Both Airflow workflow runs were green. The scheduler was still running. Nobody had received a failure notification about the stalled queues. Somebody eventually asked where the work had got to. The...">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/12/02/a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>A Green Run Is Not a Finished Job: Evidence and Approval in an Agent Loop</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> December 2, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 10 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-12-02-a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>On 2026-11-23, two of my unattended coding backlogs had been standing still for roughly two and three days respectively. Both Airflow workflow runs were green. The scheduler was still running. Nobody had received a failure notification about the stalled queues.</p>
+
+<p>Somebody eventually asked where the work had got to.</p>
+
+<p>The backlog takes one task at a time. Every half hour during waking hours, the scheduler looks for an eligible task marked <code class="language-plaintext highlighter-rouge">ready</code>, changes it to <code class="language-plaintext highlighter-rouge">in-progress</code>, and starts the intake workflow. While anything is <code class="language-plaintext highlighter-rouge">in-progress</code>, it takes nothing else.</p>
+
+<p>On the first backlog, the agent had proposed a plan and asked for approval. Eight hours passed without an answer, so the request took its default: Reject. The workflow filed an issue, skipped implementation and skipped opening a pull request.</p>
+
+<p>As far as Airflow was concerned, the approval step had succeeded. It had an answer. Filing the issue had succeeded too, and a skipped step isn’t a failure.</p>
+
+<p>On the second backlog, a preflight check failed because the checkout had no Git commit identity. That workflow run also ended green.</p>
+
+<p>Neither run put <code class="language-plaintext highlighter-rouge">ready</code> back. Across the two backlogs, roughly a hundred subsequent scheduler ticks saw work in progress and correctly declined to start anything.</p>
+
+<p><img src="/assets/img/blog/2026/12/02/a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop-1.png" alt="Two green runs leave claims held while scheduler ticks skip work for two and three days." /></p>
+
+<p>Even the regular failure notifications on the second backlog stopped. There were no new intake runs to fail.</p>
+
+<h2 id="what-would-prove-the-job-was-finished">What would prove the job was finished?</h2>
+
+<p>The approval step on the first backlog did exactly what I wanted. An unanswered question must not give an agent permission to start writing code. Changing the timeout default to Approve would have let implementation start without authorization, while leaving the claim-release bug unfixed.</p>
+
+<p>The mistake was in what I expected a successful run to tell me.</p>
+
+<p>I wanted to know whether there was a pull request to review or whether the backlog was free to take more work. The workflow told me that it had successfully processed a rejection. Both statements concern the same task, but only one tells me what can happen next.</p>
+
+<p>Here’s the question I now use when designing an unattended stage:</p>
+
+<p><strong>If the agent’s account of its work disappeared, what could another process inspect to establish that the stage had finished?</strong></p>
+
+<p>For an implementation, there’s a diff. For a regression fix, there’s a particularly useful result: a test that fails against the original code and passes with the change. For a request to open a pull request, there’s an open pull request on the repository, pointing at the intended revision.</p>
+
+<p>For a rejected plan, the evidence is different. There should be a record of the rejection, no implementation started under that plan, and a task whose state allows the backlog to proceed.</p>
+
+<p>That last condition was missing. We’d made a decision about the code and forgotten to make one about the queue.</p>
+
+<h2 id="who-gets-to-certify-the-work">Who gets to certify the work?</h2>
+
+<p>An artifact is useful only if the process judging it has some independence from the process that produced it. That’s the reason for separating the agent loop into four planes. The important distinction is what each one has authority to do.</p>
+
+<ul>
+  <li><strong>Control</strong> owns the schedule, the durable task record, transitions, retries and approval decisions. It applies the rules that determine what may happen next.</li>
+  <li><strong>Intelligence</strong> reads requirements, proposes designs, diagnoses failures and recommends decisions.</li>
+  <li><strong>Execution</strong> gives a coding agent an isolated Git worktree in which to change the code, write tests and run local checks.</li>
+  <li><strong>Verification</strong> uses CI and the repository’s required checks to judge the resulting change independently.</li>
+</ul>
+
+<p><img src="/assets/img/blog/2026/12/02/a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop-2.png" alt="Four connected planes separate recommendations, code changes, verification and control of task state." /></p>
+
+<p>The boundary worth defending is between execution and verification. The coding agent can run a test and use the failure to improve its patch. It mustn’t be able to mark the required check green, lower the threshold it failed to meet, or issue its own certificate of completion.</p>
+
+<p>That distinction belongs in permissions. A sentence in the agent’s prompt asking it not to weaken a check is a poor substitute for withholding the authority to weaken it.</p>
+
+<p>The same goes for the boundary between intelligence and control. A model can make a good case for trying again. The retry budget, risk classification and approval requirements belong in policy data that the control plane applies.</p>
+
+<p>Review needs a separation of its own. Give the implementation session another turn and ask whether its solution is sound, and it already has a persuasive account of why it made every choice. I want a different session reading the actual diff against the requirements, without the implementer’s summary standing in for the change.</p>
+
+<h2 id="follow-the-evidence-through-the-queue">Follow the evidence through the queue</h2>
+
+<p>A useful way to specify the loop is to write down the intended outcome of each stage, what would prove it, who checks that evidence and what the result permits.</p>
+
+<p>Here’s a compact version of that design. The precise order of CI and opening a pull request depends on the repository; the evidence has to refer to the same change either way.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Intended outcome</th>
+      <th>Required evidence</th>
+      <th>Independent check</th>
+      <th>Permitted next state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Work is eligible</td>
+      <td>A <code class="language-plaintext highlighter-rouge">ready</code> task with its blockers resolved and no active claim on the line</td>
+      <td>Backlog scheduler</td>
+      <td>Claimed for intake</td>
+    </tr>
+    <tr>
+      <td>Design is authorized where required</td>
+      <td>An affirmative, authenticated, still-valid approval recorded for this run and proposed design</td>
+      <td>Control plane</td>
+      <td>Implementation allowed</td>
+    </tr>
+    <tr>
+      <td>A change exists</td>
+      <td>A diff against the intended base, including relevant tests</td>
+      <td>Repository comparison</td>
+      <td>Ready for verification</td>
+    </tr>
+    <tr>
+      <td>The change passes</td>
+      <td>All mandatory CI checks passed on the intended revision</td>
+      <td>Repository checks</td>
+      <td>Eligible for review</td>
+    </tr>
+    <tr>
+      <td>The change has been independently assessed</td>
+      <td>A recorded verdict on the actual diff against the requirements</td>
+      <td>Separate reviewer</td>
+      <td>Accepted if requirements are met; otherwise returned for changes</td>
+    </tr>
+    <tr>
+      <td>Work is available for a merge decision</td>
+      <td>An open pull request at the verified and accepted revision</td>
+      <td>Control plane reading repository state</td>
+      <td>Awaiting merge policy or approval</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A rejection, a timeout or an expired approval cannot authorize implementation. Recording an answer and obtaining permission are different outcomes.</p>
+
+<p>The table is a design contract, not a claim that every one of those checks is enforced in every running workflow. Its value is that it makes omissions easier to spot. In particular, it describes a productive run beautifully and says nothing about who owns the task when the run ends early.</p>
+
+<p>A claim should behave like a temporary reservation. In this implementation, it stayed in place until something explicitly released it. The <code class="language-plaintext highlighter-rouge">in-progress</code> label proved that somebody had claimed the task. It didn’t prove that anybody was still working on it.</p>
+
+<p>The fix on 2026-11-23 was a <code class="language-plaintext highlighter-rouge">release_claim</code> step with Airflow’s <code class="language-plaintext highlighter-rouge">all_done</code> trigger rule. That lets cleanup run after its upstream tasks have finished, including when a task has failed. What cleanup does depends on what the run left behind.</p>
+
+<p><img src="/assets/img/blog/2026/12/02/a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop-3.png" alt="Cleanup returns failed work to ready, holds an open PR for review or parks an upstream proposal." /></p>
+
+<p>There are three cases:</p>
+
+<ol>
+  <li><strong>A failed or rejected run with no pull request.</strong> Give the claim back by restoring <code class="language-plaintext highlighter-rouge">ready</code>. The backlog can consider the task again. The rejected plan has gained no authorization.</li>
+  <li><strong>An open pull request.</strong> Keep the claim. There is work in review, and choosing <em>Not now</em> on a merge request is supposed to hold the line.</li>
+  <li><strong>A feature proposed to an upstream maintainer.</strong> Move the task to <code class="language-plaintext highlighter-rouge">waiting-maintainer</code>, which the backlog picker ignores. On this path, the agreement is to write no code until the maintainer accepts the proposal.</li>
+</ol>
+
+<p>That third case matters because the tempting fix is to put everything without a pull request back into <code class="language-plaintext highlighter-rouge">ready</code>. On a fork, that would have the agent investigating the same proposal every half hour, potentially spending up to an hour of agent time each round, while the only person who could advance it hadn’t answered yet.</p>
+
+<p>All three runs can end without a merge. The evidence tells the scheduler whether to try again, hold the line or move on to something else.</p>
+
+<h2 id="a-notification-is-not-permission">A notification is not permission</h2>
+
+<p>The missed plan request also illustrates why it matters <em>when</em> a person is asked to decide.</p>
+
+<p>The original timeout was eight hours. We extended it to 24 hours and kept the Reject default. That gives the operator longer to see the question without turning silence into consent.</p>
+
+<p>The broader policy is to spend human attention according to the risk of the next action:</p>
+
+<ul>
+  <li><strong>Low risk:</strong> the agent can work through to a pull request without stopping for a decision at every stage.</li>
+  <li><strong>Medium risk:</strong> the agent works within an approved design, and a human reviews the change before merge.</li>
+  <li><strong>High risk:</strong> changes to authorization, destructive migrations, production infrastructure or anything that weakens a control require explicit approval <em>before</em> the operation.</li>
+</ul>
+
+<p>The coding agent itself never merges or deploys. Separately authorized control-plane automation can merge on repository profiles that permit it, after checking CI and confirming the pull request hasn’t changed since those checks ran. On a repository where merging publishes the public site, the green pull request waits for the operator.</p>
+
+<p>An approval request should make the decision easy to understand without making it easy to misunderstand. It should name the work item, explain the blocker, say what was tried, present the evidence, recommend a course of action, give the alternatives and specify exactly what the operator is being asked to authorize.</p>
+
+<p>Consider the missing Git identity. An illustrative escalation could read:</p>
+
+<blockquote>
+  <p><strong>Work item:</strong> The queued website change, blocked before implementation.</p>
+
+  <p><strong>Evidence:</strong> Preflight ran <code class="language-plaintext highlighter-rouge">git config user.name</code>, which exited with status 1. The checkout has no configured commit identity.</p>
+
+  <p><strong>Action taken:</strong> No repair attempted. Preflight must not modify the checkout.</p>
+
+  <p><strong>Recommendation:</strong> Restore the expected Git identity, then retry intake. Alternatively, defer the task.</p>
+
+  <p><strong>Decision requested:</strong> Do you authorize a fresh intake run after you restore the expected identity?</p>
+</blockquote>
+
+<p>The operator can decide without reconstructing the investigation. And permission to retry is plainly different from permission for the agent to reconfigure the checkout itself.</p>
+
+<p>A push notification can carry that question. Its delivery receipt proves only that the notification was delivered.</p>
+
+<p>The approval contract I want is an authenticated decision recorded on the task, bound to the particular run and the particular proposed action. Before resuming, the control plane should check that the decision is still valid and that the facts on which it was granted still hold. If the proposed operation has changed, the old answer doesn’t settle the new question.</p>
+
+<p>The same requirement applies to the record itself. If the system cannot durably record the run and its authorization, it should stop before acting. An audit trail reconstructed from the agent’s recollection afterwards cannot establish what it was permitted to do beforehand.</p>
+
+<h2 id="what-notices-when-nothing-happens">What notices when nothing happens?</h2>
+
+<p>The claim-release fix addressed the two stranded backlogs. Detecting the next missing outcome is a separate problem.</p>
+
+<p>A failure notification needs a failure to report. I’d also want an independent check that asks whether a claimed task still has an active run, an open pull request or a recorded reason to wait. If none exists, how long has the claim been sitting there? If eligible work is waiting, when did intake last start?</p>
+
+<p>Those questions distinguish a queue that’s deliberately waiting for a decision from one that’s quietly lost its worker. A scheduler heartbeat can’t tell them apart.</p>
+
+<p>The most useful test of an unattended loop is to pick a consequential transition and ask: <strong>who or what, other than the worker, can prove that the intended outcome occurred?</strong></p>
+
+<p>By 2026-11-23, the two backlogs had accumulated roughly a hundred scheduler ticks that correctly did nothing. What I needed was one check that noticed the missing pull request and the claim that nobody had given back.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#agents">agents</a>
+          
+            <a href="/tags#airflow">airflow</a>
+          
+            <a href="/tags#governance">governance</a>
+          
+            <a href="/tags#approval">approval</a>
+          
+            <a href="/tags#evidence">evidence</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-11-25-omniroute-a-key-sets-the-boundary-a-combo-picks-the-route/" data-toggle="tooltip" data-placement="top" title="OmniRoute: A Key Sets the Boundary, a Combo Picks the Route">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-12-14-post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa/" data-toggle="tooltip" data-placement="top" title="Post-Quantum HTTPS Won&apos;t Look Like Swapping RSA for ML-DSA">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

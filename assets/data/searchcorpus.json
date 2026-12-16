@@ -1,0 +1,268 @@
+[ 
+ 
+{ 
+"title"    : "Post-Quantum HTTPS Won&#39;t Look Like Swapping RSA for ML-DSA", 
+"desc"     : "Post-Quantum HTTPS Won&#39;t Look Like Swapping RSA for ML-DSA", 
+"category" : "post-quantum, pqc, webpki, tls, ml-dsa, merkle-tree-certificates", 
+"url"      : "/blogs/2026-12-14-post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa/", 
+"date"     : "December 14, 2026" 
+}, 
+ 
+{ 
+"title"    : "A Green Run Is Not a Finished Job: Evidence and Approval in an Agent Loop", 
+"desc"     : "A Green Run Is Not a Finished Job: Evidence and Approval in an Agent Loop", 
+"category" : "agents, airflow, governance, approval, evidence", 
+"url"      : "/blogs/2026-12-02-a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop/", 
+"date"     : "December  2, 2026" 
+}, 
+ 
+{ 
+"title"    : "OmniRoute: A Key Sets the Boundary, a Combo Picks the Route", 
+"desc"     : "OmniRoute: A Key Sets the Boundary, a Combo Picks the Route", 
+"category" : "omniroute, model-routing, access-policy, resilience, homelab", 
+"url"      : "/blogs/2026-11-25-omniroute-a-key-sets-the-boundary-a-combo-picks-the-route/", 
+"date"     : "November 25, 2026" 
+}, 
+ 
+{ 
+"title"    : "The local-first system I actually run", 
+"desc"     : "The local-first system I actually run", 
+"category" : "local-first, git, markdown, obsidian, llm-agents, homelab", 
+"url"      : "/blogs/2026-11-17-the-local-first-system-i-actually-run/", 
+"date"     : "November 17, 2026" 
+}, 
+ 
+{ 
+"title"    : "A Green Build Is Not a Published Post", 
+"desc"     : "A Green Build Is Not a Published Post", 
+"category" : "engineering, automation, jekyll", 
+"url"      : "/blogs/2026-11-11-a-green-build-is-not-a-published-post/", 
+"date"     : "November 11, 2026" 
+}, 
+ 
+{ 
+"title"    : "A Valid Value a Provider Refuses", 
+"desc"     : "A Valid Value a Provider Refuses", 
+"category" : "omniroute, model-routing, llm-inference, pull-requests, evidence", 
+"url"      : "/blogs/2026-11-08-a-valid-value-a-provider-refuses/", 
+"date"     : "November  8, 2026" 
+}, 
+ 
+{ 
+"title"    : "The Restart That Never Came Back", 
+"desc"     : "The Restart That Never Came Back", 
+"category" : "omniroute, pull-requests, troubleshooting, evidence", 
+"url"      : "/blogs/2026-10-22-the-restart-that-never-came-back/", 
+"date"     : "October 22, 2026" 
+}, 
+ 
+{ 
+"title"    : "Asked for Four Images, Got One, Billed for Four", 
+"desc"     : "Asked for Four Images, Got One, Billed for Four", 
+"category" : "omniroute, llm-inference, pull-requests, troubleshooting", 
+"url"      : "/blogs/2026-10-16-asked-for-four-images-got-one-billed-for-four/", 
+"date"     : "October 16, 2026" 
+}, 
+ 
+{ 
+"title"    : "Moving from LiteLLM to OmniRoute: Test the Workload, Not Just the Endpoint", 
+"desc"     : "Moving from LiteLLM to OmniRoute: Test the Workload, Not Just the Endpoint", 
+"category" : "litellm, omniroute, ollama, migration, homelab", 
+"url"      : "/blogs/2026-10-14-moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint/", 
+"date"     : "October 14, 2026" 
+}, 
+ 
+{ 
+"title"    : "GitHub Is the Record, the Tracker Is the Working State", 
+"desc"     : "GitHub Is the Record, the Tracker Is the Working State", 
+"category" : "vikunja, tracking, pull-requests, workflow, homelab", 
+"url"      : "/blogs/2026-10-06-github-is-the-record-the-tracker-is-the-working-state/", 
+"date"     : "October  6, 2026" 
+}, 
+ 
+{ 
+"title"    : "A Restricted Key That Could Still List Everything", 
+"desc"     : "A Restricted Key That Could Still List Everything", 
+"category" : "omniroute, pull-requests, security, access-policy", 
+"url"      : "/blogs/2026-10-06-a-restricted-key-that-could-still-list-everything/", 
+"date"     : "October  6, 2026" 
+}, 
+ 
+{ 
+"title"    : "Route Local Models by What They Say They Can Do", 
+"desc"     : "Route Local Models by What They Say They Can Do", 
+"category" : "omniroute, ollama, model-routing, pull-requests, ci", 
+"url"      : "/blogs/2026-08-23-route-local-models-by-what-they-say-they-can-do/", 
+"date"     : "August 23, 2026" 
+}, 
+ 
+{ 
+"title"    : "When the Image Endpoint Says Success but Returns No Image", 
+"desc"     : "When the Image Endpoint Says Success but Returns No Image", 
+"category" : "openwebui, ollama, litellm, image-generation, homelab", 
+"url"      : "/blogs/2026-08-19-when-the-image-endpoint-says-success-but-returns-no-image/", 
+"date"     : "August 19, 2026" 
+}, 
+ 
+{ 
+"title"    : "Retiring the Workflow Tool: What Migrating Off n8n Actually Revealed", 
+"desc"     : "Retiring the Workflow Tool: What Migrating Off n8n Actually Revealed", 
+"category" : "n8n, airflow, migration, homelab, orchestration", 
+"url"      : "/blogs/2026-08-07-retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed/", 
+"date"     : "August  7, 2026" 
+}, 
+ 
+{ 
+"title"    : "The Dropdown Is Not the Model: A LiteLLM Retrospective", 
+"desc"     : "The Dropdown Is Not the Model: A LiteLLM Retrospective", 
+"category" : "retrospective, litellm, omniroute, openwebui, ollama, model-routing, homelab, observability", 
+"url"      : "/blogs/2026-07-22-the-dropdown-is-not-the-model-a-litellm-retrospective/", 
+"date"     : "July 22, 2026" 
+}, 
+ 
+{ 
+"title"    : "Local Is Not a Security Setting: Serving Models Across a Home Network", 
+"desc"     : "Local Is Not a Security Setting: Serving Models Across a Home Network", 
+"category" : "ollama, homelab, self-hosting, networking, llm-inference, launchd", 
+"url"      : "/blogs/2026-07-12-local-is-not-a-security-setting-serving-models-across-a-home-network/", 
+"date"     : "July 12, 2026" 
+}, 
+ 
+{ 
+"title"    : "In Self-Hosted Gitea Actions, a Runner Label Is a Hardware Choice", 
+"desc"     : "In Self-Hosted Gitea Actions, a Runner Label Is a Hardware Choice", 
+"category" : "gitea, gitea-actions, act-runner, ci, docker, buildx, multi-arch, homelab, self-hosting", 
+"url"      : "/blogs/2026-05-19-in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice/", 
+"date"     : "May 19, 2026" 
+}, 
+ 
+{ 
+"title"    : "Running Containers on a NAS: Updates Are Not Backups", 
+"desc"     : "Running Containers on a NAS: Updates Are Not Backups", 
+"category" : "homelab, docker, portainer, watchtower, backups, self-hosting", 
+"url"      : "/blogs/2026-03-10-running-containers-on-a-nas-updates-are-not-backups/", 
+"date"     : "March 10, 2026" 
+}, 
+ 
+{ 
+"title"    : "Finding a Container Stack Manager: How I Landed on Portainer", 
+"desc"     : "Finding a Container Stack Manager: How I Landed on Portainer", 
+"category" : "homelab, docker, docker-compose, portainer, nas, docker-swarm", 
+"url"      : "/blogs/2026-02-17-finding-a-container-stack-manager-how-i-landed-on-portainer/", 
+"date"     : "February 17, 2026" 
+}, 
+ 
+{ 
+"title"    : "A Front Door for Internal Services: Traefik and DNS-01", 
+"desc"     : "A Front Door for Internal Services: Traefik and DNS-01", 
+"category" : "homelab, traefik, reverse-proxy, tls, docker, security", 
+"url"      : "/blogs/2026-01-20-a-front-door-for-internal-services-traefik-and-dns-01/", 
+"date"     : "January 20, 2026" 
+}, 
+ 
+{ 
+"title"    : "Home Intranet DNS Is Not Access Control", 
+"desc"     : "Home Intranet DNS Is Not Access Control", 
+"category" : "homelab, dns, networking, security, android, troubleshooting", 
+"url"      : "/blogs/2025-12-19-home-intranet-dns-is-not-access-control/", 
+"date"     : "December 19, 2025" 
+}, 
+ 
+{ 
+"title"    : "Welcome to My Blog: A Journey into Technology and Innovation", 
+"desc"     : "Welcome to My Blog: A Journey into Technology and Innovation", 
+"category" : "welcome, technology, cybersecurity", 
+"url"      : "/blogs/2025-12-05-welcome-to-my-blog/", 
+"date"     : "December  5, 2025" 
+}, 
+ 
+ 
+{ 
+"title"    : "Praveen K Palaniswamy", 
+"desc"     : "Praveen K Palaniswamy", 
+"category" : "page", 
+"url"      : "/aboutme/", 
+"date"     : "January 1, 1970" 
+}, 
+ 
+{ 
+"title"    : "Recognitions", 
+"desc"     : "Recognitions", 
+"category" : "page", 
+"url"      : "/achievements/", 
+"date"     : "January 1, 1970" 
+}, 
+ 
+{ 
+"title"    : "Appointments", 
+"desc"     : "Appointments", 
+"category" : "page", 
+"url"      : "/appointments/", 
+"date"     : "January 1, 1970" 
+}, 
+ 
+{ 
+"title"    : "Contact Me", 
+"desc"     : "Contact Me", 
+"category" : "page", 
+"url"      : "/contact/", 
+"date"     : "January 1, 1970" 
+}, 
+ 
+{ 
+"title"    : "Blogs", 
+"desc"     : "Blogs", 
+"category" : "page", 
+"url"      : "/blogs/", 
+"date"     : "January 1, 1970" 
+}, 
+ 
+{ 
+"title"    : "Praveen K Palaniswamy", 
+"desc"     : "Praveen K Palaniswamy", 
+"category" : "page", 
+"url"      : "/", 
+"date"     : "January 1, 1970" 
+}, 
+ 
+{ 
+"title"    : "Resume", 
+"desc"     : "Resume", 
+"category" : "page", 
+"url"      : "/resume/", 
+"date"     : "January 1, 1970" 
+}, 
+ 
+{ 
+"title"    : "Survey Portal", 
+"desc"     : "Survey Portal", 
+"category" : "page", 
+"url"      : "/survey/", 
+"date"     : "January 1, 1970" 
+}, 
+ 
+{ 
+"title"    : "Tag Index", 
+"desc"     : "Tag Index", 
+"category" : "page", 
+"url"      : "/tags/", 
+"date"     : "January 1, 1970" 
+}, 
+ 
+{ 
+"title"    : "", 
+"desc"     : "", 
+"category" : "page", 
+"url"      : "/blogs/2026-12-04-home-intranet-dns-is-not-access-control/", 
+"date"     : "January 1, 1970" 
+}, 
+ 
+{ 
+"title"    : "", 
+"desc"     : "", 
+"category" : "page", 
+"url"      : "/posts/", 
+"date"     : "January 1, 1970" 
+} 
+ 
+]

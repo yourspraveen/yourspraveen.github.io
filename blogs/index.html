@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>Blogs - Praveen K Palaniswamy | Technical Articles &amp; Insights | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="Read technical articles, tutorials, and insights from Praveen K Palaniswamy on cybersecurity, technology, and software development.">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/blogs.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="Blogs - Praveen K Palaniswamy | Technical Articles &amp; Insights | Praveen K Palaniswamy">
+  <meta property="og:description" content="Read technical articles, tutorials, and insights from Praveen K Palaniswamy on cybersecurity, technology, and software development.">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/avatar-100.jpeg">
+  
+
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/">
+  
+
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Blogs - Praveen K Palaniswamy | Technical Articles &amp; Insights | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="Read technical articles, tutorials, and insights from Praveen K Palaniswamy on cybersecurity, technology, and software development.">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/avatar-100.jpeg">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="page-heading">
+          <h1>Blogs</h1>
+          
+            
+              <hr class="small">
+              <span class="page-subheading">Thoughts, Tutorials & Insights</span>
+            
+          
+          
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+      
+
+      <div class="page-content ">
+        <!-- Most read: filled from the post-views Worker (workers/views). Stays hidden until the
+     top post has data-min-views views, so it never advertises tiny numbers. -->
+<section class="most-read" id="most-read" data-min-views="10" hidden aria-labelledby="most-read-label">
+  <div class="tag-filter-label" id="most-read-label"><i class="fas fa-fire-alt" aria-hidden="true"></i> Most read</div>
+  <ol class="most-read-list"></ol>
+</section>
+<script src="/assets/js/most-read.js" defer></script>
+
+<!-- Tag Filter Section -->
+<div class="tag-filter-container">
+  <div class="tag-filter-label">Filter by Tag:</div>
+  <div class="tag-filter-buttons">
+    <button class="tag-filter-btn active" data-tag="all">All Posts</button>
+
+    
+    
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      <button class="tag-filter-btn" data-tag="homelab">homelab</button>
+    
+      <button class="tag-filter-btn" data-tag="omniroute">omniroute</button>
+    
+      <button class="tag-filter-btn" data-tag="pull-requests">pull-requests</button>
+    
+      <button class="tag-filter-btn" data-tag="ollama">ollama</button>
+    
+      <button class="tag-filter-btn" data-tag="model-routing">model-routing</button>
+    
+
+    
+      <button class="tag-filter-btn tag-more-btn" id="show-all-tags">
+        +58 more
+      </button>
+    
+  </div>
+
+  <!-- The tags the toggle reveals: everything outside the top five -->
+  
+  <div class="tag-filter-buttons tag-filter-all-tags" id="all-tags-container" style="display: none; margin-top: 0.5rem;">
+    
+      <button class="tag-filter-btn" data-tag="post-quantum">post-quantum</button>
+    
+      <button class="tag-filter-btn" data-tag="pqc">pqc</button>
+    
+      <button class="tag-filter-btn" data-tag="webpki">webpki</button>
+    
+      <button class="tag-filter-btn" data-tag="tls">tls</button>
+    
+      <button class="tag-filter-btn" data-tag="ml-dsa">ml-dsa</button>
+    
+      <button class="tag-filter-btn" data-tag="merkle-tree-certificates">merkle-tree-certificates</button>
+    
+      <button class="tag-filter-btn" data-tag="agents">agents</button>
+    
+      <button class="tag-filter-btn" data-tag="airflow">airflow</button>
+    
+      <button class="tag-filter-btn" data-tag="governance">governance</button>
+    
+      <button class="tag-filter-btn" data-tag="approval">approval</button>
+    
+      <button class="tag-filter-btn" data-tag="evidence">evidence</button>
+    
+      <button class="tag-filter-btn" data-tag="access-policy">access-policy</button>
+    
+      <button class="tag-filter-btn" data-tag="resilience">resilience</button>
+    
+      <button class="tag-filter-btn" data-tag="local-first">local-first</button>
+    
+      <button class="tag-filter-btn" data-tag="git">git</button>
+    
+      <button class="tag-filter-btn" data-tag="markdown">markdown</button>
+    
+      <button class="tag-filter-btn" data-tag="obsidian">obsidian</button>
+    
+      <button class="tag-filter-btn" data-tag="llm-agents">llm-agents</button>
+    
+      <button class="tag-filter-btn" data-tag="engineering">engineering</button>
+    
+      <button class="tag-filter-btn" data-tag="automation">automation</button>
+    
+      <button class="tag-filter-btn" data-tag="jekyll">jekyll</button>
+    
+      <button class="tag-filter-btn" data-tag="llm-inference">llm-inference</button>
+    
+      <button class="tag-filter-btn" data-tag="troubleshooting">troubleshooting</button>
+    
+      <button class="tag-filter-btn" data-tag="litellm">litellm</button>
+    
+      <button class="tag-filter-btn" data-tag="migration">migration</button>
+    
+      <button class="tag-filter-btn" data-tag="vikunja">vikunja</button>
+    
+      <button class="tag-filter-btn" data-tag="tracking">tracking</button>
+    
+      <button class="tag-filter-btn" data-tag="workflow">workflow</button>
+    
+      <button class="tag-filter-btn" data-tag="security">security</button>
+    
+      <button class="tag-filter-btn" data-tag="ci">ci</button>
+    
+      <button class="tag-filter-btn" data-tag="openwebui">openwebui</button>
+    
+      <button class="tag-filter-btn" data-tag="image-generation">image-generation</button>
+    
+      <button class="tag-filter-btn" data-tag="n8n">n8n</button>
+    
+      <button class="tag-filter-btn" data-tag="orchestration">orchestration</button>
+    
+      <button class="tag-filter-btn" data-tag="retrospective">retrospective</button>
+    
+      <button class="tag-filter-btn" data-tag="observability">observability</button>
+    
+      <button class="tag-filter-btn" data-tag="self-hosting">self-hosting</button>
+    
+      <button class="tag-filter-btn" data-tag="networking">networking</button>
+    
+      <button class="tag-filter-btn" data-tag="launchd">launchd</button>
+    
+      <button class="tag-filter-btn" data-tag="gitea">gitea</button>
+    
+      <button class="tag-filter-btn" data-tag="gitea-actions">gitea-actions</button>
+    
+      <button class="tag-filter-btn" data-tag="act-runner">act-runner</button>
+    
+      <button class="tag-filter-btn" data-tag="docker">docker</button>
+    
+      <button class="tag-filter-btn" data-tag="buildx">buildx</button>
+    
+      <button class="tag-filter-btn" data-tag="multi-arch">multi-arch</button>
+    
+      <button class="tag-filter-btn" data-tag="portainer">portainer</button>
+    
+      <button class="tag-filter-btn" data-tag="watchtower">watchtower</button>
+    
+      <button class="tag-filter-btn" data-tag="backups">backups</button>
+    
+      <button class="tag-filter-btn" data-tag="docker-compose">docker-compose</button>
+    
+      <button class="tag-filter-btn" data-tag="nas">nas</button>
+    
+      <button class="tag-filter-btn" data-tag="docker-swarm">docker-swarm</button>
+    
+      <button class="tag-filter-btn" data-tag="traefik">traefik</button>
+    
+      <button class="tag-filter-btn" data-tag="reverse-proxy">reverse-proxy</button>
+    
+      <button class="tag-filter-btn" data-tag="dns">dns</button>
+    
+      <button class="tag-filter-btn" data-tag="android">android</button>
+    
+      <button class="tag-filter-btn" data-tag="welcome">welcome</button>
+    
+      <button class="tag-filter-btn" data-tag="technology">technology</button>
+    
+      <button class="tag-filter-btn" data-tag="cybersecurity">cybersecurity</button>
+    
+  </div>
+  
+</div>
+
+<!-- Sort order and subscribe -->
+<div class="blog-toolbar">
+  <div class="blog-sort">
+    <span class="tag-filter-label">Sort:</span>
+    <button class="blog-sort-btn active" data-sort="newest">Newest first</button>
+    <button class="blog-sort-btn" data-sort="oldest">Oldest first</button>
+  </div>
+  <a class="blog-subscribe" href="/feed.xml">
+    <i class="fas fa-rss" aria-hidden="true"></i> Subscribe via RSS
+  </a>
+</div>
+
+<!-- Blog Posts Grid -->
+
+<div class="blog-grid-container">
+  
+    
+      
+      
+      <article class="blog-card" data-tags="post-quantum,pqc,webpki,tls,ml-dsa,merkle-tree-certificates"
+               data-date="1797224400">
+        <a href="/blogs/2026-12-14-post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/12/14/post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa-1.png" alt="Post-Quantum HTTPS Won&apos;t Look Like Swapping RSA for ML-DSA" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">Post-Quantum HTTPS Won't Look Like Swapping RSA for ML-DSA</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> December 14, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 10 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">Replacing five signatures and two public keys with their post-quantum equivalents would put nearly 15 KB of cryptographic material into a conventional TLS handshake. Chrome and Let's Encrypt are pursuing...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">post-quantum</span>
+                
+                  <span class="blog-card-tag">pqc</span>
+                
+                  <span class="blog-card-tag">webpki</span>
+                
+                
+                  <span class="blog-card-tag-more">+3</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="agents,airflow,governance,approval,evidence"
+               data-date="1796187600">
+        <a href="/blogs/2026-12-02-a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/12/02/a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop-1.png" alt="A Green Run Is Not a Finished Job: Evidence and Approval in an Agent Loop" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">A Green Run Is Not a Finished Job: Evidence and Approval in an Agent Loop</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> December 2, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 10 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">Two backlog lines stood still for days while their Airflow runs stayed green. The fix exposed a broader rule for unattended agents: every consequential state change needs evidence that someone...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">agents</span>
+                
+                  <span class="blog-card-tag">airflow</span>
+                
+                  <span class="blog-card-tag">governance</span>
+                
+                
+                  <span class="blog-card-tag-more">+2</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="omniroute,model-routing,access-policy,resilience,homelab"
+               data-date="1795582800">
+        <a href="/blogs/2026-11-25-omniroute-a-key-sets-the-boundary-a-combo-picks-the-route/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/11/25/omniroute-a-key-sets-the-boundary-a-combo-picks-the-route-1.png" alt="OmniRoute: A Key Sets the Boundary, a Combo Picks the Route" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">OmniRoute: A Key Sets the Boundary, a Combo Picks the Route</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> November 25, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 10 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">Three agent runs failed because OmniRoute reported an empty target pool as a tool-calling incompatibility. The incident illustrates why fallback must respect caller permissions, and why the client should decide...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">omniroute</span>
+                
+                  <span class="blog-card-tag">model-routing</span>
+                
+                  <span class="blog-card-tag">access-policy</span>
+                
+                
+                  <span class="blog-card-tag-more">+2</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="local-first,git,markdown,obsidian,llm-agents,homelab"
+               data-date="1794891600">
+        <a href="/blogs/2026-11-17-the-local-first-system-i-actually-run/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/11/17/the-local-first-system-i-actually-run-1.webp" alt="The local-first system I actually run" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">The local-first system I actually run</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> November 17, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 10 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">A field report, not a manifesto. A vault of plain markdown in git turned into long-term memory for agents I never planned for. What paid off was optionality, not ownership,...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">local-first</span>
+                
+                  <span class="blog-card-tag">git</span>
+                
+                  <span class="blog-card-tag">markdown</span>
+                
+                
+                  <span class="blog-card-tag-more">+3</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="engineering,automation,jekyll"
+               data-date="1794373200">
+        <a href="/blogs/2026-11-11-a-green-build-is-not-a-published-post/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/11/11/a-green-build-is-not-a-published-post-1.webp" alt="A Green Build Is Not a Published Post" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">A Green Build Is Not a Published Post</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> November 11, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 5 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">This blog published nothing for its entire existence, and every signal said it was fine. A Jekyll filename rule, a README that contradicted itself, and three success checks that never...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">engineering</span>
+                
+                  <span class="blog-card-tag">automation</span>
+                
+                  <span class="blog-card-tag">jekyll</span>
+                
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="omniroute,model-routing,llm-inference,pull-requests,evidence"
+               data-date="1794114000">
+        <a href="/blogs/2026-11-08-a-valid-value-a-provider-refuses/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/11/08/a-valid-value-a-provider-refuses-1.png" alt="A Valid Value a Provider Refuses" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">A Valid Value a Provider Refuses</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> November 8, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 5 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">`reasoning_effort: none` is valid in the API a gateway speaks, yet some models reject it, others ignore it, and one answers in the wrong field. Three fixes, each settled by...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">omniroute</span>
+                
+                  <span class="blog-card-tag">model-routing</span>
+                
+                  <span class="blog-card-tag">llm-inference</span>
+                
+                
+                  <span class="blog-card-tag-more">+2</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="omniroute,pull-requests,troubleshooting,evidence"
+               data-date="1792641600">
+        <a href="/blogs/2026-10-22-the-restart-that-never-came-back/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/10/22/the-restart-that-never-came-back-1.png" alt="The Restart That Never Came Back" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">The Restart That Never Came Back</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> October 22, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 4 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">When `omniroute restart` blocked unattended scripts and, on timeout, took the restarted server down with it, the fix was one line. Proving the before-and-after behavior in a clean container gave...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">omniroute</span>
+                
+                  <span class="blog-card-tag">pull-requests</span>
+                
+                  <span class="blog-card-tag">troubleshooting</span>
+                
+                
+                  <span class="blog-card-tag-more">+1</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="omniroute,llm-inference,pull-requests,troubleshooting"
+               data-date="1792123200">
+        <a href="/blogs/2026-10-16-asked-for-four-images-got-one-billed-for-four/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/10/16/asked-for-four-images-got-one-billed-for-four-1.png" alt="Asked for Four Images, Got One, Billed for Four" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">Asked for Four Images, Got One, Billed for Four</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> October 16, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 4 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">Ten image providers returned one image for n=4, fixed by fan-out in PR #16399. A separate billing formula charged for images requested rather than delivered, fixed in PR #16565.</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">omniroute</span>
+                
+                  <span class="blog-card-tag">llm-inference</span>
+                
+                  <span class="blog-card-tag">pull-requests</span>
+                
+                
+                  <span class="blog-card-tag-more">+1</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="litellm,omniroute,ollama,migration,homelab"
+               data-date="1791950400">
+        <a href="/blogs/2026-10-14-moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/10/14/moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint-1.png" alt="Moving from LiteLLM to OmniRoute: Test the Workload, Not Just the Endpoint" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">Moving from LiteLLM to OmniRoute: Test the Workload, Not Just the Endpoint</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> October 14, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 7 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">A local analysis request timed out through a shared gateway under a 15-second setting but completed in about 93 seconds directly against Ollama. That gap shows why gateway migrations must...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">litellm</span>
+                
+                  <span class="blog-card-tag">omniroute</span>
+                
+                  <span class="blog-card-tag">ollama</span>
+                
+                
+                  <span class="blog-card-tag-more">+2</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="vikunja,tracking,pull-requests,workflow,homelab"
+               data-date="1791259200">
+        <a href="/blogs/2026-10-06-github-is-the-record-the-tracker-is-the-working-state/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/10/06/github-is-the-record-the-tracker-is-the-working-state-1.png" alt="GitHub Is the Record, the Tracker Is the Working State" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">GitHub Is the Record, the Tracker Is the Working State</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> October 6, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 8 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">After marking tasks complete with one-field REST updates, I had to rebuild four descriptions by hand. That made it clear what a tracker needs to preserve when pull requests outlive...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">vikunja</span>
+                
+                  <span class="blog-card-tag">tracking</span>
+                
+                  <span class="blog-card-tag">pull-requests</span>
+                
+                
+                  <span class="blog-card-tag-more">+2</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="omniroute,pull-requests,security,access-policy"
+               data-date="1791259200">
+        <a href="/blogs/2026-10-06-a-restricted-key-that-could-still-list-everything/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/default-post.svg" alt="" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">A Restricted Key That Could Still List Everything</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> October 6, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 4 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">A restricted OmniRoute API key could still list catalog rows from providers outside its allowlist because the filter accepted a match on either the row's owning id or its raw...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">omniroute</span>
+                
+                  <span class="blog-card-tag">pull-requests</span>
+                
+                  <span class="blog-card-tag">security</span>
+                
+                
+                  <span class="blog-card-tag-more">+1</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="omniroute,ollama,model-routing,pull-requests,ci"
+               data-date="1787457600">
+        <a href="/blogs/2026-08-23-route-local-models-by-what-they-say-they-can-do/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/08/23/route-local-models-by-what-they-say-they-can-do-1.png" alt="Route Local Models by What They Say They Can Do" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">Route Local Models by What They Say They Can Do</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> August 23, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 5 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">Every local Ollama model was treated as chat-only, so image and embedding requests were refused even when the daemon advertised those capabilities. A probe-based fix, a maintainer's review, and a...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">omniroute</span>
+                
+                  <span class="blog-card-tag">ollama</span>
+                
+                  <span class="blog-card-tag">model-routing</span>
+                
+                
+                  <span class="blog-card-tag-more">+2</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="openwebui,ollama,litellm,image-generation,homelab"
+               data-date="1787112000">
+        <a href="/blogs/2026-08-19-when-the-image-endpoint-says-success-but-returns-no-image/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/08/19/when-the-image-endpoint-says-success-but-returns-no-image-1.png" alt="When the Image Endpoint Says Success but Returns No Image" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">When the Image Endpoint Says Success but Returns No Image</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> August 19, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 7 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">Two image-generation routes returned HTTP 200, zero token usage and no picture. A workaround that worked in June failed a later November test, but the rule for deciding whether a...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">openwebui</span>
+                
+                  <span class="blog-card-tag">ollama</span>
+                
+                  <span class="blog-card-tag">litellm</span>
+                
+                
+                  <span class="blog-card-tag-more">+2</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="n8n,airflow,migration,homelab,orchestration"
+               data-date="1786075200">
+        <a href="/blogs/2026-08-07-retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/08/07/retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed-1.png" alt="Retiring the Workflow Tool: What Migrating Off n8n Actually Revealed" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">Retiring the Workflow Tool: What Migrating Off n8n Actually Revealed</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> August 7, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 8 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">I went into the migration convinced my blog publisher wrote to the wrong path. Reading the exported workflows proved me wrong, exposed a different bug, and showed me what could...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">n8n</span>
+                
+                  <span class="blog-card-tag">airflow</span>
+                
+                  <span class="blog-card-tag">migration</span>
+                
+                
+                  <span class="blog-card-tag-more">+2</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="retrospective,litellm,omniroute,openwebui,ollama,model-routing,homelab,observability"
+               data-date="1784692800">
+        <a href="/blogs/2026-07-22-the-dropdown-is-not-the-model-a-litellm-retrospective/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/07/22/the-dropdown-is-not-the-model-a-litellm-era-retrospective-on-five-hop-model-name-1.png" alt="The Dropdown Is Not the Model: A LiteLLM Retrospective" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">The Dropdown Is Not the Model: A LiteLLM Retrospective</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> July 22, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 9 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">Looking back at the LiteLLM era of this homelab: a model name in a chat UI was a five-hop routing contract, and my deployment notes record breaks at several of...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">retrospective</span>
+                
+                  <span class="blog-card-tag">litellm</span>
+                
+                  <span class="blog-card-tag">omniroute</span>
+                
+                
+                  <span class="blog-card-tag-more">+5</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="ollama,homelab,self-hosting,networking,llm-inference,launchd"
+               data-date="1783828800">
+        <a href="/blogs/2026-07-12-local-is-not-a-security-setting-serving-models-across-a-home-network/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/07/12/local-is-not-a-security-setting-serving-models-across-a-home-network-1.png" alt="Local Is Not a Security Setting: Serving Models Across a Home Network" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">Local Is Not a Security Setting: Serving Models Across a Home Network</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> July 12, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 7 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">Running a model on your own hardware decides where inference runs. Who can reach it, whether they should be allowed to, and whether it answers before the client gives up...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">ollama</span>
+                
+                  <span class="blog-card-tag">homelab</span>
+                
+                  <span class="blog-card-tag">self-hosting</span>
+                
+                
+                  <span class="blog-card-tag-more">+3</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="gitea,gitea-actions,act-runner,ci,docker,buildx,multi-arch,homelab,self-hosting"
+               data-date="1779163200">
+        <a href="/blogs/2026-05-19-in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/05/19/in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice-1.png" alt="In Self-Hosted Gitea Actions, a Runner Label Is a Hardware Choice" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">In Self-Hosted Gitea Actions, a Runner Label Is a Hardware Choice</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> May 19, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 9 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">On a self-hosted runner fleet, `runs-on` picks a machine, and with it an architecture and a network. A green build-and-push shows only that the steps ran. Whether the job could...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">gitea</span>
+                
+                  <span class="blog-card-tag">gitea-actions</span>
+                
+                  <span class="blog-card-tag">act-runner</span>
+                
+                
+                  <span class="blog-card-tag-more">+6</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="homelab,docker,portainer,watchtower,backups,self-hosting"
+               data-date="1773115200">
+        <a href="/blogs/2026-03-10-running-containers-on-a-nas-updates-are-not-backups/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/03/10/running-containers-on-a-nas-updates-are-not-backups-1.png" alt="Running Containers on a NAS: Updates Are Not Backups" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">Running Containers on a NAS: Updates Are Not Backups</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> March 10, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 12 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">A green running badge does not mean your data survived. This follow-up to the Portainer post treats updating, redeploying and backing up as separate jobs. It covers how to compare...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">homelab</span>
+                
+                  <span class="blog-card-tag">docker</span>
+                
+                  <span class="blog-card-tag">portainer</span>
+                
+                
+                  <span class="blog-card-tag-more">+3</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="homelab,docker,docker-compose,portainer,nas,docker-swarm"
+               data-date="1771304400">
+        <a href="/blogs/2026-02-17-finding-a-container-stack-manager-how-i-landed-on-portainer/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/02/17/finding-a-container-stack-manager-how-i-landed-on-portainer-3.png" alt="Finding a Container Stack Manager: How I Landed on Portainer" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">Finding a Container Stack Manager: How I Landed on Portainer</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> February 17, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 10 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">I went looking for an orchestrator and found that one NAS running Docker needed something else: one place to keep a whole application's definition and deploy it again. Portainer fills...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">homelab</span>
+                
+                  <span class="blog-card-tag">docker</span>
+                
+                  <span class="blog-card-tag">docker-compose</span>
+                
+                
+                  <span class="blog-card-tag-more">+3</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="homelab,traefik,reverse-proxy,tls,docker,security"
+               data-date="1768885200">
+        <a href="/blogs/2026-01-20-a-front-door-for-internal-services-traefik-and-dns-01/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2026/01/20/a-front-door-for-internal-services-traefik-and-dns-01-1.png" alt="A Front Door for Internal Services: Traefik and DNS-01" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">A Front Door for Internal Services: Traefik and DNS-01</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> January 20, 2026
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 11 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">I follow one request and one certificate through a Traefik front door to show what it actually does: route by name and get publicly trusted certificates over DNS-01, with no...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">homelab</span>
+                
+                  <span class="blog-card-tag">traefik</span>
+                
+                  <span class="blog-card-tag">reverse-proxy</span>
+                
+                
+                  <span class="blog-card-tag-more">+3</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="homelab,dns,networking,security,android,troubleshooting"
+               data-date="1766120400">
+        <a href="/blogs/2025-12-19-home-intranet-dns-is-not-access-control/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2025/12/19/home-intranet-dns-is-not-access-control-1.png" alt="Home Intranet DNS Is Not Access Control" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">Home Intranet DNS Is Not Access Control</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> December 19, 2025
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 10 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">A phone that resolves a local name correctly can still fail to open the service, because naming, reachability and app permission are three separate questions. Local DNS gives you convenient...</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">homelab</span>
+                
+                  <span class="blog-card-tag">dns</span>
+                
+                  <span class="blog-card-tag">networking</span>
+                
+                
+                  <span class="blog-card-tag-more">+3</span>
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+      
+      
+      <article class="blog-card" data-tags="welcome,technology,cybersecurity"
+               data-date="1764910800">
+        <a href="/blogs/2025-12-05-welcome-to-my-blog/" class="blog-card-link">
+          <!-- Blog Post Image -->
+          <div class="blog-card-image">
+            
+              <img src="/assets/img/blog/2025/12/05/welcome-to-my-blog-1.webp" alt="Welcome to My Blog: A Journey into Technology and Innovation" loading="lazy">
+            
+          </div>
+
+          <!-- Blog Post Content -->
+          <div class="blog-card-content">
+            <h3 class="blog-card-title">Welcome to My Blog: A Journey into Technology and Innovation</h3>
+
+            <div class="blog-card-meta">
+              <span class="blog-card-date">
+                <i class="far fa-calendar-alt"></i> December 5, 2025
+              </span>
+
+              
+                
+                
+                <span class="blog-card-reading-time">
+                  <i class="far fa-clock"></i> 3 min read
+                </span>
+              
+            </div>
+
+            
+              <p class="blog-card-summary">An introduction to this blog, covering topics like cybersecurity, software development, and emerging technologies.</p>
+            
+
+            
+              <div class="blog-card-tags">
+                
+                  <span class="blog-card-tag">welcome</span>
+                
+                  <span class="blog-card-tag">technology</span>
+                
+                  <span class="blog-card-tag">cybersecurity</span>
+                
+                
+              </div>
+            
+          </div>
+        </a>
+      </article>
+    
+    <div class="no-posts-message" id="no-matching-posts" style="display: none;">
+      <i class="fas fa-inbox"></i>
+      <h3>No posts with that tag</h3>
+      <p>Choose another tag, or go back to All Posts.</p>
+    </div>
+  
+</div>
+
+<!-- Pagination, built below from whatever the filter and sort leave -->
+<nav class="blog-pagination" id="blog-pagination" aria-label="Blog pages" hidden></nav>
+
+<!-- Tag filter, sort order and pagination -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const grid = document.querySelector('.blog-grid-container');
+  if (!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll('.blog-card'));
+  const paginationNav = document.getElementById('blog-pagination');
+  const emptyMessage = document.getElementById('no-matching-posts');
+  const showAllBtn = document.getElementById('show-all-tags');
+  const allTagsContainer = document.getElementById('all-tags-container');
+  const sortButtons = document.querySelectorAll('[data-sort]');
+  const PER_PAGE = 9;
+
+  // Filter and sort run over every post, then the page slice is taken last.
+  const state = { tag: 'all', sort: 'newest', page: 1 };
+
+  // Remember the reader's sort choice, but never let a storage failure break
+  // the page -- private mode can throw on both read and write.
+  try {
+    state.sort = localStorage.getItem('blogSort') === 'oldest' ? 'oldest' : 'newest';
+  } catch (e) { /* ignore */ }
+
+  function matchesTag(card) {
+    if (state.tag === 'all') return true;
+    return card.getAttribute('data-tags').split(',').indexOf(state.tag) !== -1;
+  }
+
+  function byDate(a, b) {
+    const da = parseInt(a.getAttribute('data-date'), 10) || 0;
+    const db = parseInt(b.getAttribute('data-date'), 10) || 0;
+    return state.sort === 'oldest' ? da - db : db - da;
+  }
+
+  function pageButton(label, page, options) {
+    const opts = options || {};
+    const item = document.createElement('li');
+    item.className = 'page-item' + (opts.active ? ' active' : '');
+
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'page-link';
+    control.innerHTML = label;
+    if (opts.label) control.setAttribute('aria-label', opts.label);
+    if (opts.active) control.setAttribute('aria-current', 'page');
+    control.addEventListener('click', function() {
+      state.page = page;
+      render();
+      grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    item.appendChild(control);
+    return item;
+  }
+
+  function renderPagination(totalPages) {
+    paginationNav.innerHTML = '';
+    paginationNav.hidden = totalPages <= 1;
+    if (totalPages <= 1) return;
+
+    const list = document.createElement('ul');
+    list.className = 'pagination justify-content-center';
+
+    if (state.page > 2) {
+      list.appendChild(pageButton('<i class="fas fa-angle-double-left"></i>', 1, { label: 'First page' }));
+    }
+    if (state.page > 1) {
+      list.appendChild(pageButton('<i class="fas fa-angle-left"></i> Previous', state.page - 1, { label: 'Previous page' }));
+    }
+    for (let num = 1; num <= totalPages; num++) {
+      list.appendChild(pageButton(String(num), num, { active: num === state.page, label: 'Page ' + num }));
+    }
+    if (state.page < totalPages) {
+      list.appendChild(pageButton('Next <i class="fas fa-angle-right"></i>', state.page + 1, { label: 'Next page' }));
+    }
+    if (state.page < totalPages - 1) {
+      list.appendChild(pageButton('<i class="fas fa-angle-double-right"></i>', totalPages, { label: 'Last page' }));
+    }
+
+    paginationNav.appendChild(list);
+  }
+
+  function render() {
+    const matching = cards.filter(matchesTag).sort(byDate);
+    const totalPages = Math.max(1, Math.ceil(matching.length / PER_PAGE));
+    if (state.page > totalPages) state.page = totalPages;
+
+    const first = (state.page - 1) * PER_PAGE;
+    const onThisPage = matching.slice(first, first + PER_PAGE);
+
+    cards.forEach(function(card) { card.style.display = 'none'; });
+    onThisPage.forEach(function(card) {
+      card.style.display = 'block';
+      grid.appendChild(card); // reorder in place to match the chosen sort
+    });
+
+    if (emptyMessage) emptyMessage.style.display = matching.length === 0 ? 'block' : 'none';
+    renderPagination(totalPages);
+  }
+
+  function markActive(buttons, attribute, value) {
+    buttons.forEach(function(button) {
+      button.classList.toggle('active', button.getAttribute(attribute) === value);
+    });
+  }
+
+  // Tag buttons are re-queried on every bind because "show all" reveals more
+  // of them after this runs.
+  function setupTagFilter() {
+    const tagButtons = document.querySelectorAll('.tag-filter-btn:not(.tag-more-btn)');
+    tagButtons.forEach(function(button) {
+      if (button.dataset.filterBound) return;
+      button.dataset.filterBound = 'true';
+      button.addEventListener('click', function() {
+        state.tag = this.getAttribute('data-tag');
+        state.page = 1;
+        markActive(document.querySelectorAll('.tag-filter-btn:not(.tag-more-btn)'), 'data-tag', state.tag);
+        render();
+      });
+    });
+  }
+
+  sortButtons.forEach(function(button) {
+    button.addEventListener('click', function() {
+      state.sort = this.getAttribute('data-sort');
+      state.page = 1;
+      markActive(sortButtons, 'data-sort', state.sort);
+      try { localStorage.setItem('blogSort', state.sort); } catch (e) { /* private mode */ }
+      render();
+    });
+  });
+
+  if (showAllBtn && allTagsContainer) {
+    let allTagsVisible = false;
+    const originalText = showAllBtn.textContent;
+
+    showAllBtn.addEventListener('click', function() {
+      allTagsVisible = !allTagsVisible;
+
+      if (allTagsVisible) {
+        allTagsContainer.style.display = 'flex';
+        showAllBtn.textContent = 'Show less';
+        setupTagFilter(); // bind the tags that were hidden until now
+        markActive(document.querySelectorAll('.tag-filter-btn:not(.tag-more-btn)'), 'data-tag', state.tag);
+      } else {
+        allTagsContainer.style.display = 'none';
+        showAllBtn.textContent = originalText;
+      }
+    });
+  }
+
+  setupTagFilter();
+  markActive(sortButtons, 'data-sort', state.sort);
+  render();
+});
+</script>
+
+      </div>
+
+      
+
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

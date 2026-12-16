@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>Retiring the Workflow Tool: What Migrating Off n8n Actually Revealed | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="The first surprise was a workflow I could see but couldn’t read. It was an older version of the automation that turned my blog notes into drafts, complete with image generation. It was already inactive. The orchestrator would happily tell me it existed, what it was called and whether it...">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="Retiring the Workflow Tool: What Migrating Off n8n Actually Revealed | Praveen K Palaniswamy">
+  <meta property="og:description" content="The first surprise was a workflow I could see but couldn’t read. It was an older version of the automation that turned my blog notes into drafts, complete with image generation. It was already inactive. The orchestrator would happily tell me it existed, what it was called and whether it...">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/08/07/retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-08-07T00:00:00-04:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-08-07-retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-08-07-retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Retiring the Workflow Tool: What Migrating Off n8n Actually Revealed | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="The first surprise was a workflow I could see but couldn’t read. It was an older version of the automation that turned my blog notes into drafts, complete with image generation. It was already inactive. The orchestrator would happily tell me it existed, what it was called and whether it...">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/08/07/retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>Retiring the Workflow Tool: What Migrating Off n8n Actually Revealed</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> August 7, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 8 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-08-07-retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>The first surprise was a workflow I could see but couldn’t read.</p>
+
+<p>It was an older version of the automation that turned my blog notes into drafts, complete with image generation. It was already inactive. The orchestrator would happily tell me it existed, what it was called and whether it was running. Ask for the definition, though, and the export refused to load.</p>
+
+<p>On 2026-11-12, I was retiring the blog workflows in n8n as part of moving my homelab’s orchestration to Airflow. I had three workflows in the inventory. I have two definitions in the archive.</p>
+
+<p>That distinction mattered more than I expected. I’d already written a migration spec describing what the old publisher got wrong. I’d even put the same explanation in a blog idea, ready to tell other people about it.</p>
+
+<p>Fortunately, the publisher was one of the two workflows I could read.</p>
+
+<h2 id="count-the-definitions-not-the-entries-in-the-list">Count the definitions, not the entries in the list</h2>
+
+<p>The inventory covered the current drafting workflow, the publisher and that older drafting variant. The first two were active going into the retirement. Both archived definitions record that active state.</p>
+
+<p>The older variant had a setting called <code class="language-plaintext highlighter-rouge">availableInMCP</code> turned off. In n8n, that’s a per-workflow setting, and it’s off by default for older workflows. The search tool reports the setting, but the tool that retrieves the full definition refuses to read a workflow without it.</p>
+
+<p>If you’re planning to export through MCP, that’s worth checking while you still have access to the workflow editor. You can enable the setting there. Discovering it after you’ve deleted the original leaves you with a very good inventory of something you can no longer recover.</p>
+
+<p>There was a second wrinkle. The MCP server and the REST API use different credentials. The token I had for MCP returned <code class="language-plaintext highlighter-rouge">401 Unauthorized</code> against the REST API. Getting the definitions meant making a JSON-RPC <code class="language-plaintext highlighter-rouge">tools/call</code> request to the MCP server instead.</p>
+
+<p>Then there was the question of what I was about to put in a Git repository.</p>
+
+<p>In both archived definitions, the credential objects contain a name and an identifier. The workflow says which credential to use; the value lives elsewhere. That’s useful for preserving the logic without copying the credential store. It doesn’t tell me whether someone pasted a secret into a request header or a piece of custom code. I’d still inspect the whole export before committing it.</p>
+
+<p>Once I had the two readable definitions, I went looking for the line that was supposed to explain the missing posts.</p>
+
+<h2 id="the-publisher-had-it-right">The publisher had it right</h2>
+
+<p>My migration spec said the automated publisher wrote to the same wrong path as a hand-written post. I had a plausible reason to believe that. The site’s own <code class="language-plaintext highlighter-rouge">_posts/README.md</code> described the wrong convention. I’d followed it myself.</p>
+
+<p>The publisher hadn’t.</p>
+
+<p>It constructed a path of the form <code class="language-plaintext highlighter-rouge">_posts/&lt;date&gt;-&lt;slug&gt;.md</code>. Flat, with the date in the filename. Exactly what I wanted the replacement to produce.</p>
+
+<p>That date matters to Jekyll. A Markdown file under <code class="language-plaintext highlighter-rouge">_posts/</code> without the <code class="language-plaintext highlighter-rouge">YYYY-MM-DD-</code> prefix doesn’t become a post just because it has a perfectly good <code class="language-plaintext highlighter-rouge">date:</code> in its front matter. The build can finish successfully without putting the post in the listing or the feed.</p>
+
+<p>I knew that by the time I wrote the migration spec. What I hadn’t checked was whether the automation actually made that mistake.</p>
+
+<p><strong>I’d diagnosed the publisher from a file the publisher hadn’t written.</strong></p>
+
+<p>So I followed the definition backwards. What had to happen for the line that constructed the correct path to run?</p>
+
+<p>The publisher expected a push containing a file in the ready-to-publish folder. At cutover, that folder held a README and no publishable draft. One stage further upstream, the drafting workflow was still configured to call a gateway I’d since decommissioned.</p>
+
+<p>The exports tell me what the publisher was waiting for and where the drafting workflow was sending its requests. They aren’t a history of every webhook delivery. I can’t establish from them that an eligible event never arrived. I can establish that changing the filename logic wouldn’t have helped a publisher waiting for input.</p>
+
+<p>That changed what belonged in the migration spec. Keep the filename convention. Look closely at how a note becomes a draft and how a draft reaches the publisher.</p>
+
+<p>And while I was looking at those handoffs, I found a much better candidate for a regression test.</p>
+
+<h2 id="what-happens-to-the-second-note">What happens to the second note?</h2>
+
+<p>Imagine I write two ideas over the weekend. On Monday I add both Markdown files in one commit and push it to the forge.</p>
+
+<p>The old drafting workflow took the first commit in the push, then the first entry in that commit’s list of added files. That’s the note it considered for drafting. The other note could be sitting right beside it, in the right folder, with an equally good filename. Nothing in the selection logic would ever look at it.</p>
+
+<p>Putting the notes in separate commits wouldn’t help if I pushed both commits together. The workflow had already settled on the first commit before it looked for a file.</p>
+
+<p>The publisher made the same selection.</p>
+
+<p>It’s an easy defect to miss if you exercise the automation by adding a note, pushing it and checking that a draft appears. You can repeat that test all afternoon and never give the workflow a second file to lose.</p>
+
+<p>The replacement’s webhook adapter is documented to walk every commit in a push and start a run for each eligible changed file. That’s a requirement I can express with two ordinary examples: two notes in one commit, and two commits in one push.</p>
+
+<p>Neither example would have occurred to me if I’d stopped reading once I found the correct filename.</p>
+
+<h2 id="what-could-switch-it-back-on">What could switch it back on?</h2>
+
+<p>There was another workflow to deal with, outside the three in the blog inventory. It deployed workflow definitions to n8n.</p>
+
+<p>On each deployment it created or updated the workflows and <strong>activated every one it touched</strong>.</p>
+
+<p>I could unpublish the blog workflows, check that they were inactive and walk away. A later push through the deployment workflow could put them straight back into service. The code that decided whether an automation should be running lived somewhere other than the switch I’d just turned off.</p>
+
+<p>I deleted the deployment workflow rather than disabling it.</p>
+
+<p>That still left the incoming requests. The forge had two repository webhooks pointing at the old orchestrator: one for drafting and one for publishing. Once the corresponding workflows are unpublished, those endpoints return <code class="language-plaintext highlighter-rouge">404</code>. The forge still has an address to deliver to; there’s just nothing listening at that path anymore.</p>
+
+<p>It would be tempting to treat this as an address change. Find the two new endpoints, update the two hooks, send a test delivery to each.</p>
+
+<p>There should only be one new endpoint for those two jobs.</p>
+
+<p><img src="/assets/img/blog/2026/08/07/retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed-1.png" alt="The old folder-triggered publisher sits beside a new pipeline with an approval gate before publication." /></p>
+
+<p>The drafting hook needs to point at the new webhook adapter. A push containing an idea is still a perfectly good reason to start work on a draft. In the replacement, the adapter hands that work to the scheduler.</p>
+
+<p>The publishing hook should be deleted. The adapter deliberately has no route for it. Publication requires an approval inside the pipeline, and a webhook that could start publication directly would let a repository push stand in for that approval.</p>
+
+<p>Even the meaning of the ready-to-publish folder has changed. It’s now an archive. The pipeline puts a draft there <strong>after</strong> the post is live. Dropping a file into that folder publishes nothing.</p>
+
+<p>My cutover notes establish what needed to happen to the two hooks, but don’t confirm their final settings on the forge. That’s a check I’d make at the sending end, separately from testing the new pipeline. A working replacement doesn’t tell you whether the old address is still getting mail.</p>
+
+<h2 id="the-retirement-checklist-id-use-next-time">The retirement checklist I’d use next time</h2>
+
+<p><img src="/assets/img/blog/2026/08/07/retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed-2.png" alt="Six checked items cover workflow inventory, export access, credentials, triggers, reactivation and webhooks." /></p>
+
+<ol>
+  <li><strong>Inventory the workflows.</strong> Include inactive variants. Record which ones you can actually open.</li>
+  <li><strong>Export before switching off.</strong> Check access per workflow, then open the saved definitions and make sure the logic and connections are there.</li>
+  <li><strong>Inspect credentials.</strong> Distinguish references from values and check the rest of the definition before committing it.</li>
+  <li><strong>Audit the triggers.</strong> Trace an input through to its output. Try a push with two files. Check the migration spec against what you find.</li>
+  <li><strong>Find the way back on.</strong> Read whatever deploys or reconciles the workflows. Look for anything that can undo deactivation.</li>
+  <li><strong>Account for every hook.</strong> Decide which events the replacement should still accept, then verify the destinations at the sender.</li>
+</ol>
+
+<p>I’d put the export check first even if I had no intention of ever running the old tool again. The older drafting variant taught me how little a line in an inventory buys me. The publisher taught me what a readable definition is worth: it let me catch a mistake in the replacement before I’d finished retiring the original.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#n8n">n8n</a>
+          
+            <a href="/tags#airflow">airflow</a>
+          
+            <a href="/tags#migration">migration</a>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+            <a href="/tags#orchestration">orchestration</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-07-22-the-dropdown-is-not-the-model-a-litellm-retrospective/" data-toggle="tooltip" data-placement="top" title="The Dropdown Is Not the Model: A LiteLLM Retrospective">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-08-19-when-the-image-endpoint-says-success-but-returns-no-image/" data-toggle="tooltip" data-placement="top" title="When the Image Endpoint Says Success but Returns No Image">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

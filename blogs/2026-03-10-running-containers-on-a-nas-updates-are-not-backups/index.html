@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>Running Containers on a NAS: Updates Are Not Backups | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="Imagine notes-app comes back after a redeploy. Portainer shows a green running badge and the health check passes. Then you open the app and the notes list is empty. The February Portainer post ended on this gap: redeploying a stack replaces containers. It doesn’t back up volumes. Portainer stores definitions...">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="Running Containers on a NAS: Updates Are Not Backups | Praveen K Palaniswamy">
+  <meta property="og:description" content="Imagine notes-app comes back after a redeploy. Portainer shows a green running badge and the health check passes. Then you open the app and the notes list is empty. The February Portainer post ended on this gap: redeploying a stack replaces containers. It doesn’t back up volumes. Portainer stores definitions...">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/03/10/running-containers-on-a-nas-updates-are-not-backups-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-03-10T00:00:00-04:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-03-10-running-containers-on-a-nas-updates-are-not-backups/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-03-10-running-containers-on-a-nas-updates-are-not-backups/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Running Containers on a NAS: Updates Are Not Backups | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="Imagine notes-app comes back after a redeploy. Portainer shows a green running badge and the health check passes. Then you open the app and the notes list is empty. The February Portainer post ended on this gap: redeploying a stack replaces containers. It doesn’t back up volumes. Portainer stores definitions...">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/03/10/running-containers-on-a-nas-updates-are-not-backups-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>Running Containers on a NAS: Updates Are Not Backups</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> March 10, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 12 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-03-10-running-containers-on-a-nas-updates-are-not-backups/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>Imagine <code class="language-plaintext highlighter-rouge">notes-app</code> comes back after a redeploy. Portainer shows a green <em>running</em> badge and the health check passes. Then you open the app and the notes list is empty.</p>
+
+<p>The February Portainer post ended on this gap: <em>redeploying a stack replaces containers. It doesn’t back up volumes.</em> Portainer stores definitions and applies them. Docker runs the containers. Neither of them looks inside a backup, or checks that one exists.</p>
+
+<p>Here is the short version:</p>
+
+<ul>
+  <li><strong>Updating</strong> changes which image runs. <strong>Redeploying</strong> applies a definition. <strong>Backing up</strong> copies state. None of these proves the other two happened.</li>
+  <li><strong>A backup only counts once something has restored it.</strong></li>
+  <li><strong>Three copies can drift apart:</strong> the stack in the repo, the stack in Portainer, and the image that is actually running. Compare all three before you change anything.</li>
+  <li><strong>Recovery means a restore test plus a written rollback plan.</strong> Feeling that the setup is resilient is not a plan.</li>
+</ul>
+
+<p>The examples use the same made-up notes app as February: <code class="language-plaintext highlighter-rouge">notes-app</code>, <code class="language-plaintext highlighter-rouge">notes-db</code> and the <code class="language-plaintext highlighter-rouge">notes-data</code> volume.</p>
+
+<h2 id="healthy-does-not-mean-intact">Healthy does not mean intact</h2>
+
+<p>A health check answers one question: does the process respond? It does not ask whether the data is the data you expected.</p>
+
+<p>An empty volume is the classic trap. Point a database container at an empty data directory and many images will initialise a fresh, empty database, start up and report healthy. That is exactly what they are designed to do. Your app then connects to a perfectly working database that holds nothing.</p>
+
+<p>Looking back from later in the year, my notes recorded a sharper version of this. On 2026-11-11, in the music-inventory project, an empty 0-byte file passed as a valid SQLite database, and the integrity check passed it too. That makes sense once you see it. SQLite treats an empty file as an empty database, and an integrity check asks whether the structure is consistent. A database with no tables is consistent. It is also useless.</p>
+
+<p>That happened in November, not in March, but the lesson applies here as well. <strong>Checking that something opens, or that its structure is valid, is not the same as checking its contents.</strong></p>
+
+<h2 id="three-copies-three-kinds-of-drift">Three copies, three kinds of drift</h2>
+
+<p>For any stack on a single NAS Docker host, there are three things worth comparing:</p>
+
+<ol>
+  <li><strong>The repository definition</strong>: the Compose file in Git.</li>
+  <li><strong>The Portainer stack</strong>: the copy Portainer stores and deploys from.</li>
+  <li><strong>The running container</strong>: the image digest it actually started from, plus its effective configuration (environment, mounts, labels).</li>
+</ol>
+
+<p>One pattern in my engineering notes is called <em>declared is not applied</em>. A definition only states what you intend. The engine decides what actually runs. Each pair can drift apart in its own way:</p>
+
+<ul>
+  <li><strong>Repo vs Portainer.</strong> Someone edits the stack in Portainer’s web editor and never commits the change. Or someone commits a change and never redeploys it.</li>
+  <li><strong>Portainer vs running.</strong> The stack was edited but not redeployed, or something outside Portainer recreated the container.</li>
+  <li><strong>Tag vs digest.</strong> The definition says <code class="language-plaintext highlighter-rouge">notes-app:1.4</code> or <code class="language-plaintext highlighter-rouge">:latest</code>, but a tag is a pointer that can move. If an updater pulled a newer image under the same tag, the definition did not change and the running code did.</li>
+</ul>
+
+<p>The February post said it plainly: <em>on my setup, those copies did drift apart.</em> Looking back, there was later evidence too. On 2026-09-04, homelab-configs commit <code class="language-plaintext highlighter-rouge">99ced5a</code> (“sync: reconcile stacks with live Portainer state”) treated live Portainer as the source of truth and pulled its state back into the repo. A commit like that only exists because the stacks had not always been managed from Git. Running Portainer and having a repo did not make either one authoritative.</p>
+
+<p><img src="/assets/img/blog/2026/03/10/running-containers-on-a-nas-updates-are-not-backups-1.png" alt="Three cards with warning symbols between them, linked by arrows to a single card marked Source of truth." /></p>
+
+<h3 id="compare-before-you-redeploy">Compare before you redeploy</h3>
+
+<p>Before you press <em>Update the stack</em>, write down what is running now and check that both definitions agree. These are generic commands with made-up names.</p>
+
+<p>First, render the repo’s definition the way Compose resolves it:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">umask </span>077
+<span class="nv">workdir</span><span class="o">=</span><span class="si">$(</span><span class="nb">mktemp</span> <span class="nt">-d</span><span class="si">)</span> <span class="o">||</span> <span class="nb">exit </span>1
+docker compose <span class="nt">-f</span> stacks/notes/compose.yaml config <span class="o">&gt;</span> <span class="s2">"</span><span class="nv">$workdir</span><span class="s2">/notes.repo.yaml"</span>
+<span class="nb">cd</span> <span class="s2">"</span><span class="nv">$workdir</span><span class="s2">"</span> <span class="o">||</span> <span class="nb">exit </span>1
+<span class="nb">pwd</span>
+</code></pre></div></div>
+
+<p>Next, open the notes stack in Portainer’s editor and save a copy of the definition as <code class="language-plaintext highlighter-rouge">notes.portainer.yaml</code> in the same private working directory. Compare the two files locally. Both may contain sensitive values, so keep the diff out of shared logs.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>diff <span class="nt">-u</span> notes.repo.yaml notes.portainer.yaml
+</code></pre></div></div>
+
+<p>The rendered and raw files will differ in formatting, so read the diff for real changes: images, environment, volumes, labels.</p>
+
+<p>Then look at the running container. Its image ID is local. The repo digest is the value you can compare with a registry:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">IMAGE_ID</span><span class="o">=</span><span class="si">$(</span>docker inspect notes-app | jq <span class="nt">-r</span> <span class="s1">'.[0].Image'</span><span class="si">)</span>
+docker image inspect <span class="s2">"</span><span class="nv">$IMAGE_ID</span><span class="s2">"</span> | jq <span class="nt">-r</span> <span class="s1">'.[0].RepoDigests[]'</span>
+</code></pre></div></div>
+
+<p>Compare that with what the tag points to in the registry right now:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker buildx imagetools inspect example/notes-app:1.4
+</code></pre></div></div>
+
+<p>One caveat: for multi-architecture images, the registry may show an index digest, while your host recorded a digest for one platform. Look at both before you decide they differ.</p>
+
+<p>Finally, check the effective environment. List only the variable names, because the values often include secrets:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker inspect notes-app | jq <span class="nt">-r</span> <span class="s1">'.[0].Config.Env[]'</span> | <span class="nb">cut</span> <span class="nt">-d</span><span class="o">=</span> <span class="nt">-f1</span> | <span class="nb">sort</span>
+</code></pre></div></div>
+
+<p>If the three copies disagree, <strong>pick one source of truth before you change anything.</strong> Otherwise the redeploy itself decides which copy wins, and you may not like its choice.</p>
+
+<p>Portainer can also deploy stacks directly from a Git repository, with optional automatic updates. That could change this picture a lot. I have not checked how it behaves on the version I run, so I am not making claims about it here.</p>
+
+<h2 id="update-scope-what-watchtower-was-told-vs-what-it-did">Update scope: what Watchtower was told vs what it did</h2>
+
+<p>Watchtower watches running containers, pulls newer images for their tags and recreates the containers. Its configuration describes what you want it to do:</p>
+
+<ul>
+  <li>how often it polls</li>
+  <li>whether it removes old images (cleanup)</li>
+  <li>whether it restarts containers one at a time (rolling restart)</li>
+  <li>whether it removes anonymous volumes when it recreates a container</li>
+  <li>whether it watches every container or only the ones you have labelled (label mode)</li>
+  <li>the Docker socket mount that gives it access</li>
+</ul>
+
+<p>None of those settings proves an update happened, failed or was skipped. For that you need evidence: Watchtower’s logs, and the digest you recorded before the update compared with the digest after it. The volume-removal setting needs extra care, because it is a delete operation that runs automatically.</p>
+
+<p><strong>Opting in is different from opting out.</strong> In label mode, Watchtower only updates containers that carry its enable label. Anything without the label is left alone. Without label mode it updates everything, except containers you have marked with a disable label. Those two modes fail in opposite directions. Forget a label in opt-in mode and a container never gets patched. Forget one in opt-out mode and a container you meant to protect gets updated.</p>
+
+<p>Later in the year, the Airflow stacks were excluded with a label called <code class="language-plaintext highlighter-rouge">no-watchtower</code>. Excluding them was the right call. I have not verified whether the deployed Watchtower recognised that label, or whether it was shorthand for Watchtower’s documented <code class="language-plaintext highlighter-rouge">com.centurylinklabs.watchtower.enable=false</code>. If you copy the idea, check the label name against your Watchtower version’s documentation. Then confirm the exclusion in the logs, not by reading the Compose file.</p>
+
+<p>These are the services I would exclude:</p>
+
+<ul>
+  <li><strong>Stateful services</strong>, where a new image can change files on disk the moment it starts.</li>
+  <li><strong>Migration-heavy services</strong>, where an upgrade runs schema migrations on startup. Once a migration has run, rolling back the image does not undo it. The old code may not be able to read the new schema.</li>
+  <li><strong>Multi-container apps that must upgrade in order</strong>, where updating one container at a time, on a timer, can leave the parts on mismatched versions.</li>
+</ul>
+
+<p><strong>Pinning is a trade-off.</strong> If you pin a specific tag or digest, you give up automatic patching. In return you get reproducibility: you know exactly what runs, and the previous version is a known value you can roll back to. A floating tag reverses that trade.</p>
+
+<p><strong>Watchtower needs the Docker API</strong>, so it needs the socket. Mounting the socket read-only does not make the API read-only, and it is not a safety boundary. The Traefik and Portainer posts cover why, so I won’t repeat it here.</p>
+
+<p>One more boundary: if Portainer holds registry credentials and can pull and redeploy, it is a <strong>second deploy path with its own credentials</strong>. Count both when you ask what can change a running container.</p>
+
+<h2 id="rollback-is-not-restore">Rollback is not restore</h2>
+
+<p><img src="/assets/img/blog/2026/03/10/running-containers-on-a-nas-updates-are-not-backups-2.png" alt="Two separate loops: pull, update, health-check, and backup, restore, verify record, with an empty gap between them." /></p>
+
+<p>People use these two words as if they meant the same thing. They don’t:</p>
+
+<ul>
+  <li><strong>An image rollback</strong> puts the <em>code</em> back to an earlier version. The data stays exactly as it is now, including any migration the newer version applied.</li>
+  <li><strong>A data restore</strong> puts the <em>data</em> back to an earlier point. Anything written since the backup is lost unless you replay it.</li>
+</ul>
+
+<p>An empty notes list after an update could need either one. The schema might be fine while the app is pointed at the wrong volume. That needs a config fix, not a restore. Or the data might really be gone, and no image rollback will bring it back.</p>
+
+<h3 id="back-up-consistently">Back up consistently</h3>
+
+<p>Copying a live database’s files from its volume while it is writing can give you a copy that looks complete but is internally inconsistent. Use the database’s own dump tool, or stop or pause the writers first. Suppose <code class="language-plaintext highlighter-rouge">notes-db</code> is Postgres:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker <span class="nb">exec </span>notes-db pg_dump <span class="nt">-U</span> notes <span class="nt">-d</span> notes <span class="o">&gt;</span> backups/notes-db-<span class="si">$(</span><span class="nb">date</span> +%F<span class="si">)</span>.sql
+</code></pre></div></div>
+
+<p>For the application volume, stop the container that writes to it, then archive the volume:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker stop notes-app
+docker run <span class="nt">--rm</span> <span class="nt">-v</span> notes-data:/data:ro <span class="nt">-v</span> <span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/backups:/backup"</span> alpine <span class="nb">tar</span> <span class="nt">-czf</span> /backup/notes-data-<span class="si">$(</span><span class="nb">date</span> +%F<span class="si">)</span>.tar.gz <span class="nt">-C</span> /data <span class="nb">.</span>
+docker start notes-app
+</code></pre></div></div>
+
+<p>The stack examples from February keep application data, the database and the volume definitions separate. That helps: you can see what needs backing up. But a volume definition says where data lives. It does not prove that anyone copied the data. <strong>Configuration is not proof of a backup.</strong></p>
+
+<p>The n8n setup had a backup container next to its Postgres, <code class="language-plaintext highlighter-rouge">n8n-postgres-backupcron</code>. I have no record of exactly what it did: whether it ran <code class="language-plaintext highlighter-rouge">pg_dump</code> or copied files, how long it kept backups, or whether anything would have alerted me if it stopped. I also have no record of a restore from it. n8n was retired on 2026-11-12, but that Postgres was never n8n’s alone: despite the name, it still holds the databases for Airflow, Gitea, Open WebUI and several other services. So those questions are still open, and they now cover far more than n8n.</p>
+
+<h3 id="restore-into-isolation-then-check-content">Restore into isolation, then check content</h3>
+
+<p>A restore test should never touch the live stack. Use a separate network and volume, made-up names, and a fresh container:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker network create notes-restore-test
+docker volume create notes-data-restore
+
+docker run <span class="nt">--rm</span> <span class="nt">-v</span> notes-data-restore:/restore <span class="nt">-v</span> <span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/backups:/backup:ro"</span> alpine <span class="nb">tar</span> <span class="nt">-xzf</span> /backup/notes-data-2026-03-09.tar.gz <span class="nt">-C</span> /restore
+
+docker run <span class="nt">-d</span> <span class="nt">--name</span> notes-db-restore <span class="nt">--network</span> notes-restore-test <span class="nt">-e</span> <span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>restore-only postgres:16
+<span class="k">until </span>docker <span class="nb">exec </span>notes-db-restore pg_isready <span class="nt">-U</span> postgres<span class="p">;</span> <span class="k">do </span><span class="nb">sleep </span>1<span class="p">;</span> <span class="k">done
+
+</span>docker <span class="nb">exec </span>notes-db-restore createdb <span class="nt">-U</span> postgres notes
+docker <span class="nb">exec</span> <span class="nt">-i</span> notes-db-restore psql <span class="nt">-U</span> postgres <span class="nt">-d</span> notes &lt; backups/notes-db-2026-03-09.sql
+</code></pre></div></div>
+
+<p>Then check, in this order. Each step catches something the one before it misses:</p>
+
+<ol>
+  <li><strong>Size.</strong> Is the dump or archive more than zero bytes, and roughly the size you expect?</li>
+  <li><strong>Openable.</strong> Does it load without errors?</li>
+  <li><strong>Integrity.</strong> Does the database’s own consistency check pass?</li>
+  <li><strong>A known record.</strong> Is a specific note you created on purpose actually there?</li>
+</ol>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker <span class="nb">exec </span>notes-db-restore psql <span class="nt">-U</span> postgres <span class="nt">-d</span> notes <span class="nt">-tAc</span> <span class="s2">"select count(*) from notes where title = 'Restore canary';"</span>
+</code></pre></div></div>
+
+<p>Only step 4 would have caught the empty-file case from November. Create a canary note on purpose, and make sure every restore test looks for it.</p>
+
+<p>Clean up when you are done:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker <span class="nb">rm</span> <span class="nt">-f</span> notes-db-restore
+docker volume <span class="nb">rm </span>notes-data-restore
+docker network <span class="nb">rm </span>notes-restore-test
+</code></pre></div></div>
+
+<h2 id="checklist">Checklist</h2>
+
+<p>These are recommendations, not a description of what I have running:</p>
+
+<ul>
+  <li><strong>Before any change, record the running image digest and effective config.</strong> That record is the version you will roll back to.</li>
+  <li><strong>Reconcile the repo and Portainer, and pick one source of truth.</strong> Write down which one it is.</li>
+  <li><strong>Back up state consistently.</strong> Use a dump for the database, and stop the app or take a snapshot for volumes. Don’t copy files while the database is writing.</li>
+  <li><strong>Restore into isolation and check content, not just whether it opens:</strong> size, then openability, then integrity, then a known record.</li>
+  <li><strong>Health-check with a request a real user would make.</strong> “Does the notes list return the canary note?” beats “does the port answer?”</li>
+  <li><strong>Keep the previous digest and a written rollback step</strong>, and note whether the update ran migrations that make rolling back unsafe.</li>
+  <li><strong>Decide update scope deliberately.</strong> Choose opt-in or opt-out, exclude stateful and migration-heavy services, and confirm the exclusions in Watchtower’s logs.</li>
+  <li><strong>Alert when an expected backup is missing</strong>, not only when a backup job reports an error. A job that never runs never reports an error.</li>
+</ul>
+
+<h2 id="what-i-have-tested-and-what-i-havent">What I have tested, and what I haven’t</h2>
+
+<p>I am not claiming this setup is resilient. As of this post, here is where things stand:</p>
+
+<ul>
+  <li><strong>Comparing definitions:</strong> I know my copies drifted, because the February post says so. Looking back, the September reconcile commit confirmed the stacks had not always been managed from Git.</li>
+  <li><strong>Docker volume or Postgres restores on the NAS:</strong> I have no record of one. The commands above show what I would run. They are not something I have run and verified.</li>
+  <li><strong>Restore verification of any kind:</strong> looking back, the only record I have came later, on 2026-11-11, in music-inventory. It was an app-level SQLite backup, and it is the case where the empty file passed the integrity check.</li>
+  <li><strong>Watchtower:</strong> I can describe its settings. I have not checked them against the logs of the version I run, including whether the later <code class="language-plaintext highlighter-rouge">no-watchtower</code> exclusion did what its name says.</li>
+</ul>
+
+<p>Updating keeps the code current. Redeploying keeps the definition applied. Neither tells you whether your notes are still there. Only a restore test can tell you that.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+            <a href="/tags#docker">docker</a>
+          
+            <a href="/tags#portainer">portainer</a>
+          
+            <a href="/tags#watchtower">watchtower</a>
+          
+            <a href="/tags#backups">backups</a>
+          
+            <a href="/tags#self-hosting">self-hosting</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-02-17-finding-a-container-stack-manager-how-i-landed-on-portainer/" data-toggle="tooltip" data-placement="top" title="Finding a Container Stack Manager: How I Landed on Portainer">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-05-19-in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice/" data-toggle="tooltip" data-placement="top" title="In Self-Hosted Gitea Actions, a Runner Label Is a Hardware Choice">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

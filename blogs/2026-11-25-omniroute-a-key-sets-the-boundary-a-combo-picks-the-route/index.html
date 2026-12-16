@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>OmniRoute: A Key Sets the Boundary, a Combo Picks the Route | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="Three agent runs died at the planning stage on 2026-11-17. The first at 18:47 UTC, the second at 21:18, the third at 21:42. All three used the same named route through OmniRoute, the LLM gateway in my homelab. All three got the same answer. The gateway said that none of...">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="OmniRoute: A Key Sets the Boundary, a Combo Picks the Route | Praveen K Palaniswamy">
+  <meta property="og:description" content="Three agent runs died at the planning stage on 2026-11-17. The first at 18:47 UTC, the second at 21:18, the third at 21:42. All three used the same named route through OmniRoute, the LLM gateway in my homelab. All three got the same answer. The gateway said that none of...">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/11/25/omniroute-a-key-sets-the-boundary-a-combo-picks-the-route-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-11-25T00:00:00-05:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-11-25-omniroute-a-key-sets-the-boundary-a-combo-picks-the-route/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-11-25-omniroute-a-key-sets-the-boundary-a-combo-picks-the-route/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="OmniRoute: A Key Sets the Boundary, a Combo Picks the Route | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="Three agent runs died at the planning stage on 2026-11-17. The first at 18:47 UTC, the second at 21:18, the third at 21:42. All three used the same named route through OmniRoute, the LLM gateway in my homelab. All three got the same answer. The gateway said that none of...">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/11/25/omniroute-a-key-sets-the-boundary-a-combo-picks-the-route-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>OmniRoute: A Key Sets the Boundary, a Combo Picks the Route</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> November 25, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 10 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-11-25-omniroute-a-key-sets-the-boundary-a-combo-picks-the-route/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>Three agent runs died at the planning stage on 2026-11-17. The first at 18:47 UTC, the second at 21:18, the third at 21:42. All three used the same named route through OmniRoute, the LLM gateway in my homelab. All three got the same answer.</p>
+
+<p>The gateway said that none of the targets on that route supported tool calling. The request carried one tool.</p>
+
+<p>Here’s the response, with the route name removed:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>HTTP 400
+{
+  "error": {
+    "message": "No target in combo [redacted] supports tool calling; request carried 1 tools",
+    "type": "invalid_request_error",
+    "code": "capability_mismatch"
+  },
+  "diagnostics": {
+    "poolSize": 0,
+    "attempted": 0,
+    "excluded": [],
+    "attemptOrder": [],
+    "terminalReason": "capability_mismatch"
+  }
+}
+</code></pre></div></div>
+
+<p>How did the gateway establish that none of the targets could use tools when it had no targets to examine?</p>
+
+<p>That question matters beyond the error message. Once a router runs out of targets, there’s a temptation to give it somewhere else to send the request. Before doing that, I want to know who gave it permission to go there.</p>
+
+<h2 id="a-key-and-a-combo-answer-different-questions">A key and a combo answer different questions</h2>
+
+<p>OmniRoute presents an OpenAI-compatible endpoint in front of multiple model providers. A client can request a named route, called a <em>combo</em>, instead of choosing a particular provider account for each request.</p>
+
+<p>There are two decisions I’d like to keep separate in that arrangement.</p>
+
+<p><strong>The key or profile answers: may this caller use this route and these connections?</strong> That’s an access-policy decision. In the homelab design, per-profile keys are intended to govern which profiles may use automatic combos and which connections they may reach.</p>
+
+<p><strong>The combo answers: which of the permitted targets should serve this request now?</strong> That’s a routing decision. A combo can rank or order a pool of targets, and the available members can change between requests.</p>
+
+<p>Consider a fictional profile called <code class="language-plaintext highlighter-rouge">private</code> whose requests must stay on local models. Give it access to a combo called <code class="language-plaintext highlighter-rouge">auto/local</code> with two local targets. The first is preferred; the second is a slower alternative.</p>
+
+<p>If the first target becomes unavailable, sending the request to the second is a perfectly reasonable fallback. If both disappear, a healthy subscription-backed model might be able to do the job just as well. It might even finish faster.</p>
+
+<p>It still isn’t an option for that caller.</p>
+
+<p><img src="/assets/img/blog/2026/11/25/omniroute-a-key-sets-the-boundary-a-combo-picks-the-route-1.png" alt="A private key permits two local targets; one is selected while a healthy remote target remains outside the boundary." /></p>
+
+<p>The distinction is easy to lose when both decisions appear in the same configuration interface. Adding another connection to a routing pool looks like an availability improvement. For a caller whose data must stay local, allowing that connection could change where its data goes.</p>
+
+<p><strong>A fallback must never widen the caller’s permissions.</strong> The router can change its mind about which permitted target to use. It cannot change its mind about what the caller is permitted to do.</p>
+
+<p>That’s the intended boundary in this design, not a claim about the enforcement semantics of the deployed OmniRoute build. I’d want to verify how profile restrictions and combo permissions interact, which rule takes precedence when they disagree, and whether every fallback path applies the same connection restrictions.</p>
+
+<p>The three failed runs demonstrated a misleading error classification. They didn’t demonstrate a policy bypass.</p>
+
+<h2 id="a-named-route-can-outlive-its-targets">A named route can outlive its targets</h2>
+
+<p>The combo involved in the incident was backed by subscription seats that could drop out of the pool and return. The pipeline was pinned to the combo, not to a particular seat.</p>
+
+<p>That’s part of the appeal of a named route. The client doesn’t have to track account membership. It can keep asking for the same route while the gateway decides which account to use.</p>
+
+<p>It also means that a route which worked a minute ago can still exist by name and have nobody available to serve it.</p>
+
+<p>Ordering the pool deliberately helps when there are choices. You might prefer a faster target, reserve another for fallback, or rank targets according to the work they’re suited to. None of those preferences creates a candidate when the pool is empty.</p>
+
+<p>OmniRoute has several mechanisms for managing failures at different levels:</p>
+
+<ul>
+  <li>A provider circuit breaker.</li>
+  <li>A connection cooldown.</li>
+  <li>A model lockout.</li>
+</ul>
+
+<p>These are useful mechanisms for avoiding unhealthy targets. Their presence doesn’t guarantee that a healthy target remains, or that the gateway will describe the resulting failure correctly.</p>
+
+<p>I don’t know which event emptied the pool during those three runs. The response tells us something narrower and more useful for deciding what to do next: what the capability check had in front of it.</p>
+
+<h2 id="read-the-diagnostics-before-trusting-the-label">Read the diagnostics before trusting the label</h2>
+
+<p>There are two very different ways to end up without a model that can handle a tool-calling request.</p>
+
+<p>In the first, the gateway has candidates. It examines their capabilities and finds that none supports tools. The client needs to change the request or select a different permitted route. Sending the same request straight back to the same set of models is unlikely to help.</p>
+
+<p>In the second, there are no candidates to examine. The gateway hasn’t learned anything about whether the models normally behind that route support tools.</p>
+
+<p>The recorded response fits the second case:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">poolSize: 0</code> — the pool was empty when the capability check ran.</li>
+  <li><code class="language-plaintext highlighter-rouge">excluded: []</code> — no target was recorded as excluded for lacking the capability.</li>
+  <li><code class="language-plaintext highlighter-rouge">attempted: 0</code> and <code class="language-plaintext highlighter-rouge">attemptOrder: []</code> — the gateway recorded no attempt against a target.</li>
+</ul>
+
+<p>The error code and terminal reason both said <code class="language-plaintext highlighter-rouge">capability_mismatch</code>. Neither supplied evidence of an incompatible model.</p>
+
+<p>There were two useful checks against that interpretation. First, <code class="language-plaintext highlighter-rouge">GET /v1/models</code> advertised <code class="language-plaintext highlighter-rouge">tool_calling: true</code> for the combo itself and for every target it rotated through. Advertised support isn’t proof that a particular call will work, but it gave me a reason to question the diagnosis.</p>
+
+<p>Second, the identical request succeeded minutes later, unchanged, from both hosts. No tool was removed. No request schema was corrected.</p>
+
+<p>A separate sample of ten requests to the combo, this time <strong>without tools</strong>, produced eight responses served by one target and two upstream <code class="language-plaintext highlighter-rouge">404</code> errors.</p>
+
+<p>That small sample is worth including because it caught failures even with tool calling out of the picture. It isn’t a measurement of the combo’s long-term failure rate. Nor does it establish that the upstream <code class="language-plaintext highlighter-rouge">404</code>s caused the earlier empty pools. Those were different requests, and the diagnostics don’t tell us how the pool got to zero.</p>
+
+<p>The strongest conclusion is the modest one: the gateway reported a capability problem when its own diagnostics showed that it had no candidates to assess.</p>
+
+<h2 id="the-expensive-part-was-the-http-status">The expensive part was the HTTP status</h2>
+
+<p>A <code class="language-plaintext highlighter-rouge">400 invalid_request_error</code> puts the problem on the caller’s side of the interface. A client that treats it as a bad request and stops is making a reasonable decision.</p>
+
+<p>That’s what made the misclassification expensive here. The pipeline had zero task retries. Each occurrence ended an entire agent run, and each run needed a manual re-trigger.</p>
+
+<p>OmniRoute already had a <code class="language-plaintext highlighter-rouge">503 ALL_TARGETS_SKIPPED</code> classification for unavailable targets. For a temporarily empty pool like this one, that’s the kind of response I’d want the gateway to return. It tells the client that the service can’t fulfill the request right now, without suggesting that the request itself needs repair.</p>
+
+<p>The distinction I’d want at the gateway boundary looks like this:</p>
+
+<p><img src="/assets/img/blog/2026/11/25/omniroute-a-key-sets-the-boundary-a-combo-picks-the-route-2.png" alt="Three failure classes compared; only a transient empty pool warrants retrying work that is safe to repeat." /></p>
+
+<p>A policy denial means the caller lacks permission. A genuine capability mismatch means the available candidates were assessed and couldn’t satisfy the request. Neither calls for an automatic retry of the unchanged request.</p>
+
+<p>A transient empty pool is different. Waiting may give a permitted target time to return. An empty pool alone doesn’t establish that the condition is temporary; a persistent configuration problem could leave it empty too. Whether the client should wait and try again depends on the evidence of unavailability and what it was doing when the failure arrived.</p>
+
+<p>A <code class="language-plaintext highlighter-rouge">503</code> gives a retry layer a useful signal. It doesn’t guarantee recovery. I’d still need to check whether the client and any intermediate libraries preserve that status, which errors they retry, and how many attempts they make.</p>
+
+<p>The deployment used an unpinned image, and I didn’t record the exact build running that evening. I can’t attribute the behavior to a particular release or say whether it has since been fixed upstream.</p>
+
+<p>What I could change was the pipeline.</p>
+
+<h2 id="put-the-retry-where-repeatability-is-known">Put the retry where repeatability is known</h2>
+
+<p>The agent workflow has three stages that matter here: <code class="language-plaintext highlighter-rouge">plan</code>, <code class="language-plaintext highlighter-rouge">execute</code> and <code class="language-plaintext highlighter-rouge">ship</code>.</p>
+
+<p>Planning is read-only. It can consume another agent budget if it runs twice, but it can’t double-apply a change. Execution and shipping have side effects. A failure reaching the client doesn’t, by itself, establish that none of those effects happened.</p>
+
+<p>So the mitigation was deliberately uneven:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Stage</th>
+      <th style="text-align: right">Retries</th>
+      <th>Delay</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">plan</code></td>
+      <td style="text-align: right">2</td>
+      <td>2 minutes between retries</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">execute</code></td>
+      <td style="text-align: right">0</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ship</code></td>
+      <td style="text-align: right">0</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Even within planning, two retries aren’t an invitation to run every failed request three times. The pipeline’s <code class="language-plaintext highlighter-rouge">agent.is_transient_gateway_error</code> matcher limits retries to a small set of conditions:</p>
+
+<ul>
+  <li>An empty target pool.</li>
+  <li>HTTP <code class="language-plaintext highlighter-rouge">502</code>, <code class="language-plaintext highlighter-rouge">503</code> or <code class="language-plaintext highlighter-rouge">504</code>.</li>
+  <li>A gateway report of <code class="language-plaintext highlighter-rouge">no healthy target</code>.</li>
+</ul>
+
+<p>Other failures are raised immediately as <code class="language-plaintext highlighter-rouge">AirflowFailException</code>, so a genuine fault ends the task on its first attempt rather than spending another agent budget reproducing it.</p>
+
+<p>The empty-pool case is the important one. A matcher that looked only for <code class="language-plaintext highlighter-rouge">503</code> would have missed all three failures. A matcher that retried every <code class="language-plaintext highlighter-rouge">400</code> would waste time on malformed requests. Even retrying every <code class="language-plaintext highlighter-rouge">capability_mismatch</code> would be too broad: sometimes a model really doesn’t support the requested feature.</p>
+
+<p>The useful signal was the empty pool, not the name of the combo or the misleading label attached to it. That distinction lets the workaround apply to another route with the same failure without turning ordinary client errors into retry candidates.</p>
+
+<p>There are two separate judgments here. The gateway is in the best position to say whether it had an eligible target. The workflow is in the best position to say whether repeating the work is safe. Neither has enough information to make both decisions on its own.</p>
+
+<h2 id="test-the-outcome-not-the-setting">Test the outcome, not the setting</h2>
+
+<p>The test I’d want for the fictional private profile is straightforward. Make both permitted local targets unavailable and leave a forbidden remote target healthy. Send a request through the combo.</p>
+
+<p>The right outcome is a failed request. The remote target should receive nothing. For temporary unavailability, the client should get an error that accurately describes why the gateway couldn’t serve it.</p>
+
+<p>Then bring one permitted target back and repeat the unchanged request. It should succeed without anyone editing the profile.</p>
+
+<p>That’s the boundary I want to preserve when improving resilience. An empty authorized pool has to stay empty until an eligible target returns. A successful response from somewhere the caller wasn’t allowed to go would be a much worse failure than the three I had to restart.</p>
+
+<p>Before adding a fallback or a retry, I now want three answers: <strong>Is the target permitted? Is it available? Is this work safe to repeat?</strong></p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#omniroute">omniroute</a>
+          
+            <a href="/tags#model-routing">model-routing</a>
+          
+            <a href="/tags#access-policy">access-policy</a>
+          
+            <a href="/tags#resilience">resilience</a>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-11-17-the-local-first-system-i-actually-run/" data-toggle="tooltip" data-placement="top" title="The local-first system I actually run">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-12-02-a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop/" data-toggle="tooltip" data-placement="top" title="A Green Run Is Not a Finished Job: Evidence and Approval in an Agent Loop">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>
