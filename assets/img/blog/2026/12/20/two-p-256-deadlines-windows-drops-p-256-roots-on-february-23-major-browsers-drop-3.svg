@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1080" width="960" height="1080" role="img" aria-labelledby="t d">
+  <title id="t">example.com certificate chain as served on 2026-12-20</title>
+  <desc id="d">Leaf example.com (P-256) is issued by Cloudflare TLS Issuing ECC CA 3 (P-256, hit by the 2027-03-15 browser rule), issued by SSL.com TLS Transit ECC CA R2 (P-384), issued by SSL.com TLS ECC Root CA 2022 (P-384) sent as a cross-certificate from AAA Certificate Services, which the server did not send. The local verifier anchored at its own copy of SSL.com TLS ECC Root CA 2022. No certificate is a P-256 root.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#8b84c9"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #e8e6f7; }
+    .h { font-size: 30px; font-weight: 700; }
+    .s { font-size: 24px; fill: #b9b4e0; }
+    .k { font-size: 26px; font-weight: 700; }
+    .n { font-size: 23px; fill: #b9b4e0; }
+    .box { fill: #221f3d; stroke: #5a53a0; stroke-width: 2.5; }
+    .hit { fill: #2e1d33; stroke: #f5a524; stroke-width: 4; }
+    .gone { fill: none; stroke: #6f6a99; stroke-width: 2.5; stroke-dasharray: 10 8; }
+    .anchor { fill: #17283a; stroke: #3ecfcf; stroke-width: 3; }
+    .line { stroke: #8b84c9; stroke-width: 3; fill: none; }
+  </style>
+  <rect width="960" height="1080" fill="#12101f"/>
+
+  <text x="40" y="58" class="h">example.com, as served on 2026-12-20</text>
+  <text x="40" y="96" class="s">Read from the bottom up: each certificate is issued by the one above.</text>
+
+  <!-- AAA: not sent -->
+  <rect x="40" y="130" width="560" height="120" rx="14" class="gone"/>
+  <text x="66" y="180" class="h" fill-opacity="0.8">AAA Certificate Services</text>
+  <text x="66" y="220" class="s">RSA root · not sent by the server</text>
+
+  <!-- Root 2022 cross-cert -->
+  <rect x="40" y="300" width="560" height="120" rx="14" class="box"/>
+  <text x="66" y="350" class="h">SSL.com TLS ECC Root CA 2022</text>
+  <text x="66" y="390" class="s"><tspan class="k" fill="#e8e6f7">P-384</tspan> · sent as a cross-certificate</text>
+
+  <!-- Transit R2 -->
+  <rect x="40" y="470" width="560" height="120" rx="14" class="box"/>
+  <text x="66" y="520" class="h">SSL.com TLS Transit ECC CA R2</text>
+  <text x="66" y="560" class="s"><tspan class="k" fill="#e8e6f7">P-384</tspan> · intermediate</text>
+
+  <!-- Cloudflare CA 3: hit -->
+  <rect x="40" y="640" width="560" height="120" rx="14" class="hit"/>
+  <text x="66" y="690" class="h">Cloudflare TLS Issuing ECC CA 3</text>
+  <text x="66" y="730" class="s"><tspan class="k" fill="#f5a524">P-256</tspan> · issuing CA</text>
+
+  <!-- Leaf -->
+  <rect x="40" y="810" width="560" height="120" rx="14" class="box"/>
+  <text x="66" y="860" class="h">example.com</text>
+  <text x="66" y="900" class="s"><tspan class="k" fill="#e8e6f7">P-256</tspan> · leaf, not covered by either rule</text>
+
+  <!-- issued-by arrows -->
+  <path d="M320 810 V770" class="line" marker-end="url(#a)"/>
+  <path d="M320 640 V600" class="line" marker-end="url(#a)"/>
+  <path d="M320 470 V430" class="line" marker-end="url(#a)"/>
+  <path d="M320 300 V260" class="line" stroke-dasharray="8 7" marker-end="url(#a)"/>
+
+  <!-- local anchor -->
+  <rect x="640" y="300" width="290" height="190" rx="14" class="anchor"/>
+  <text x="662" y="342" class="k" fill="#3ecfcf">Local verifier</text>
+  <text x="662" y="378" class="n">anchored at its own</text>
+  <text x="662" y="408" class="n">copy of SSL.com TLS</text>
+  <text x="662" y="438" class="n">ECC Root CA 2022</text>
+  <text x="662" y="468" class="n">and stopped there</text>
+  <path d="M640 360 H608" class="line" stroke="#3ecfcf" marker-end="url(#a)"/>
+
+  <!-- rule callout -->
+  <text x="640" y="684" class="k" fill="#f5a524">2027-03-15</text>
+  <text x="640" y="718" class="n">Chrome, Edge, Firefox</text>
+  <text x="640" y="748" class="n">and Safari block this</text>
+  <text x="640" y="778" class="n">chain: a P-256 CA key</text>
+  <path d="M632 700 H608" class="line" stroke="#f5a524" marker-end="url(#a)"/>
+
+  <!-- footer -->
+  <line x1="40" y1="975" x2="920" y2="975" stroke="#3a3566" stroke-width="2"/>
+  <text x="40" y="1020" class="n">No certificate here is a P-256 root, so the Windows rule of</text>
+  <text x="40" y="1052" class="n">2027-02-23 does not apply. The chain will change when Cloudflare re-issues.</text>
+</svg>

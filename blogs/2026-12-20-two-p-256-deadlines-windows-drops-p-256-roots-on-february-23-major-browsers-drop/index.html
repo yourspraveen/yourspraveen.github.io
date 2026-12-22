@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>Two P-256 Deadlines: Windows Drops P-256 Roots on February 23, Major Browsers Drop P-256 CAs on March 15 | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="Windows stops trusting ECDSA P-256 root certificates on 2027-02-23, while Chrome, Edge, Firefox and Safari (Apple) stop trusting P-256 keys in any CA certificate of a public chain on 2027-03-15. Here is how to check your chain, what changes, and why scripts that copy root lists may disagree with browsers.">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="Two P-256 Deadlines: Windows Drops P-256 Roots on February 23, Major Browsers Drop P-256 CAs on March 15 | Praveen K Palaniswamy">
+  <meta property="og:description" content="Windows stops trusting ECDSA P-256 root certificates on 2027-02-23, while Chrome, Edge, Firefox and Safari (Apple) stop trusting P-256 keys in any CA certificate of a public chain on 2027-03-15. Here is how to check your chain, what changes, and why scripts that copy root lists may disagree with browsers.">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/12/20/two-p-256-deadlines-windows-drops-p-256-roots-on-february-23-major-browsers-drop-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-12-20T00:00:00-05:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-12-20-two-p-256-deadlines-windows-drops-p-256-roots-on-february-23-major-browsers-drop/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-12-20-two-p-256-deadlines-windows-drops-p-256-roots-on-february-23-major-browsers-drop/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Two P-256 Deadlines: Windows Drops P-256 Roots on February 23, Major Browsers Drop P-256 CAs on March 15 | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="Windows stops trusting ECDSA P-256 root certificates on 2027-02-23, while Chrome, Edge, Firefox and Safari (Apple) stop trusting P-256 keys in any CA certificate of a public chain on 2027-03-15. Here is how to check your chain, what changes, and why scripts that copy root lists may disagree with browsers.">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/12/20/two-p-256-deadlines-windows-drops-p-256-roots-on-february-23-major-browsers-drop-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>Two P-256 Deadlines: Windows Drops P-256 Roots on February 23, Major Browsers Drop P-256 CAs on March 15</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> December 20, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 9 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-12-20-two-p-256-deadlines-windows-drops-p-256-roots-on-february-23-major-browsers-drop/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+        <script src="/assets/js/post-figures.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p><em>Trust After Quantum — Part 2 of 9</em></p>
+
+<p>All dates, counts and package versions below were checked on 2026-12-20.</p>
+
+<h2 id="two-deadlines-two-rules">Two deadlines, two rules</h2>
+
+<p>Two P-256 deadlines land within three weeks of each other, and they do not mean the same thing. Windows stops trusting P-256 root certificates on 2027-02-23. On 2027-03-15, Chrome, Edge, Firefox and Safari (Apple) stop trusting P-256 keys in any CA certificate of a public chain, root or intermediate. Neither rule bans P-256 leaf certificates.</p>
+
+<p>The <a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md">Microsoft Trusted Root Program announcement</a> (2026-12-04) covers the Windows operating system store and stops trusting P-256 roots on 2027-02-23; other Microsoft products are “being evaluated.” Edge is wider. Its <a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">2026-12-04 post</a> says that by 2027-03-15 Edge will stop trusting any site certificate that chains to a CA with an ECDSA P-256 key, tells site owners to check the key of CA certificates in the chain including the root, and says the changes apply to apps using Microsoft WebView2.</p>
+
+<p><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome</a> announced its rule on 2026-12-03 and updated it on 2026-12-11: P-256 keys in any CA certificate of a chain in the Chrome Root Store are blocked, while private PKIs are not. <a href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">Mozilla</a> set Firefox’s date on 2026-12-10, and <a href="https://github.com/apple/apple-root-program/blob/main/policy.md">Apple Root Program Policy 2.1, §1.7.1</a> (verified in commit <a href="https://github.com/apple/apple-root-program/commit/cd39a39">cd39a39</a>) sets Apple’s for Safari: both stop trusting P-256 keys in public CA certificates, root or intermediate, on 2027-03-15. Those four programs are not every browser or WebView.</p>
+
+<p><img src="/assets/img/blog/2026/12/20/two-p-256-deadlines-windows-drops-p-256-roots-on-february-23-major-browsers-drop-1.png" alt="Timeline strip showing four P-256 deadlines from December 2026 to March 2027." /></p>
+
+<p>Two earlier dates matter too. From 2027-01-15, <a href="https://github.com/apple/apple-root-program/commit/cd39a39">Apple’s policy</a> says P-256 CA keys must not sign subscriber certificates or precertificates. From 2027-01-01, Mozilla requires affected CAs to report progress in Bugzilla every two weeks. The server’s own leaf key is not covered; Firefox says P-256 leaf keys are not affected. Chrome still recommends moving away from P-256 leaf keys and enabling X25519MLKEM768.</p>
+
+<p>Why now? The <a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Edge post</a> names “the U.S. National Security Agency’s December 2 advisory” as the reason for the timing. Mozilla says it understands there was “a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem.” That is as far as the public statements go; speculating about which curve is affected would not help.</p>
+
+<h2 id="who-is-affected">Who is affected</h2>
+
+<p>Most sites will get a new chain from their CA or hosting provider automatically. The people to warn are those who pin intermediates, ship static chains, or installed long-lived certificates by hand. Still, check rather than guess.</p>
+
+<p>As of 2026-12-20, <a href="https://ccadb.org/resources">CCADB public reports</a> list 1,969 Chrome-trusted, unrevoked CA certificates. 338 have P-256 keys: 3 roots and 335 intermediates. These are certificates, not keys; ctlogs.dev counts 330 P-256 CA keys. The 338 are owned by Sectigo (246), Microsec (31), Amazon Trust Services (28), DigiCert (11), Google Trust Services (10), OISTE (5), SSL.com (4) and iTrusChina (3). A CA on this list has P-256 CA certificates; that does not mean its chains will all break, since many CAs are rotating to new chains. For the browser rule, a P-256 key in any CA certificate in the chain triggers the cutoff; for Windows’ root-only rule, the chain must involve a P-256 root. That difference is why an inventory has to record every CA certificate, not just the leaf.</p>
+
+<p><img src="/assets/img/blog/2026/12/20/two-p-256-deadlines-windows-drops-p-256-roots-on-february-23-major-browsers-drop-2.png" alt="Bar chart of 338 P-256 CA certificates by owner, led by Sectigo at 246, with 3 roots and 335 intermediates noted." /></p>
+
+<p><a href="https://ctlogs.dev/blog/post-quantum-tls-certificates">ctlogs.dev’s analysis</a> puts the scale in context. According to ctlogs.dev, 27.5% of about 629 million certificates issued in November 2026 came from 76 P-256 issuing CAs; WE1 accounts for about 74% of those. ctlogs.dev counts 3.57 million subscriber certificates signed by Chrome-trusted P-256 CA keys that stay valid past 2027-03-15, and says Amazon Trust Services issued 98.5% of them; Chrome’s own count is 3,529,995. On 2026-12-09, ctlogs.dev says P-256 CAs still signed 20.9% of new certificates.</p>
+
+<h2 id="check-the-chain-in-two-minutes">Check the chain in two minutes</h2>
+
+<p>Run these two commands against any HTTPS endpoint. I ran them on 2026-12-20 with OpenSSL 4.1.1 against example.com:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Show every certificate in a site's chain with its key type</span>
+openssl s_client <span class="nt">-connect</span> example.com:443 <span class="nt">-servername</span> example.com <span class="nt">-showcerts</span> &lt;/dev/null 2&gt;/dev/null <span class="se">\</span>
+  | <span class="nb">awk</span> <span class="s1">'/BEGIN CERT/,/END CERT/'</span> <span class="o">&gt;</span> chain.pem
+<span class="c"># Print subject, issuer and key curve for every certificate in the chain</span>
+openssl crl2pkcs7 <span class="nt">-nocrl</span> <span class="nt">-certfile</span> chain.pem | openssl pkcs7 <span class="nt">-print_certs</span> <span class="nt">-text</span> <span class="nt">-noout</span> <span class="se">\</span>
+  | <span class="nb">grep</span> <span class="nt">-E</span> <span class="s2">"Subject:|Issuer:|Public Key Algorithm|ASN1 OID|NIST CURVE"</span>
+</code></pre></div></div>
+
+<p>Captured output for example.com, 2026-12-20:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>        Issuer: C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3
+        Subject: CN=example.com
+            Public Key Algorithm: id-ecPublicKey
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        Issuer: C=US, O=SSL Corporation, CN=SSL.com TLS Transit ECC CA R2
+        Subject: C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3
+            Public Key Algorithm: id-ecPublicKey
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        Issuer: C=US, O=SSL Corporation, CN=SSL.com TLS ECC Root CA 2022
+        Subject: C=US, O=SSL Corporation, CN=SSL.com TLS Transit ECC CA R2
+            Public Key Algorithm: id-ecPublicKey
+                ASN1 OID: secp384r1
+                NIST CURVE: P-384
+        Issuer: C=GB, ST=Greater Manchester, L=Salford, O=Comodo CA Limited, CN=AAA Certificate Services
+        Subject: C=US, O=SSL Corporation, CN=SSL.com TLS ECC Root CA 2022
+            Public Key Algorithm: id-ecPublicKey
+                ASN1 OID: secp384r1
+                NIST CURVE: P-384
+</code></pre></div></div>
+
+<p>Read the output from the leaf outward. The first certificate is example.com’s leaf, which is P-256 but not covered by the CA rules. The issuing CA, Cloudflare TLS Issuing ECC CA 3, also has a P-256 key, so this chain is hit by the 2027-03-15 rules in Chrome, Edge, Firefox and Safari (Apple). The two certificates above it are P-384: SSL.com TLS Transit ECC CA R2, then SSL.com TLS ECC Root CA 2022. As served, SSL.com TLS ECC Root CA 2022 is a cross-certificate whose issuer is AAA Certificate Services. The server did not send AAA Certificate Services itself. No certificate in the served chain is a P-256 root, so Windows’ 2027-02-23 rule does not touch it. That is the two rules in one real chain, as example.com served it on 2026-12-20; it will change when Cloudflare re-issues.</p>
+
+<p><img src="/assets/img/blog/2026/12/20/two-p-256-deadlines-windows-drops-p-256-roots-on-february-23-major-browsers-drop-3.svg" alt="example.com chain as served on 2026-12-20: the leaf and its issuing CA, Cloudflare TLS Issuing ECC CA 3, are P-256; SSL.com TLS Transit ECC CA R2 and SSL.com TLS ECC Root CA 2022 are P-384; AAA Certificate Services was not sent; the local verifier anchored at SSL.com TLS ECC Root CA 2022." /></p>
+
+<p><code class="language-plaintext highlighter-rouge">-showcerts</code> shows only what the server sent, and servers usually omit the root. To see the anchor the local verifier builds against, extract the leaf and run the follow-up:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">awk</span> <span class="s1">'/BEGIN CERT/{n++} n==1'</span> chain.pem <span class="o">&gt;</span> leaf.pem
+openssl verify <span class="nt">-show_chain</span> <span class="nt">-untrusted</span> chain.pem leaf.pem
+</code></pre></div></div>
+
+<p>Captured output for example.com on 2026-12-20:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>leaf.pem: OK
+Chain:
+depth=0: CN=example.com (untrusted)
+depth=1: C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3 (untrusted)
+depth=2: C=US, O=SSL Corporation, CN=SSL.com TLS Transit ECC CA R2 (untrusted)
+depth=3: C=US, O=SSL Corporation, CN=SSL.com TLS ECC Root CA 2022
+</code></pre></div></div>
+
+<p>The local verifier stopped at SSL.com TLS ECC Root CA 2022 (P-384), a root in its own store. It did not follow the cross-certificate the server sent up to AAA Certificate Services. Which root a chain ends at depends on the client’s store. Certificates marked <code class="language-plaintext highlighter-rouge">(untrusted)</code> came from the server; the unmarked one is the local anchor.</p>
+
+<h2 id="fix-the-chain-then-automate-it">Fix the chain, then automate it</h2>
+
+<p>If a CA certificate in your served chain has a P-256 key, ask your CA or hosting provider for a chain from a P-384 or RSA CA. With ACME, check which chain or key type your client requests. Let’s Encrypt’s ECDSA roots and intermediates already use P-384, according to its <a href="https://letsencrypt.org/2026/12/03/crypto-algorithms">2026-12-03 update</a>. Then verify the live endpoint after renewal, as described below.</p>
+
+<h2 id="the-twist-the-verifier-is-not-the-browser">The twist: the verifier is not the browser</h2>
+
+<p>On 2026-12-20, I tested three clients against example.com: Python 3.13.18 with certifi 2026.11.20, Node v26.15.1 with its built-in roots, and Java 27.0.1.1 with <code class="language-plaintext highlighter-rouge">cacerts</code>. All three completed a handshake through its P-256 issuing CA. Java’s <code class="language-plaintext highlighter-rouge">jdk.security.caDistrustPolicies</code> lists no P-256 policy.</p>
+
+<p>Today everything accepts the chain, browsers included. This is not a present split. What the test shows is that these versions carry no P-256 chain rule that would change on 2027-03-15 unless they ship one. Python certifi, Node and Java copy root lists, not a browser’s chain rules. The browsers’ rule looks at the key of every CA certificate in the chain; a copied bundle supplies trust anchors without that chain policy. So a script using these builds may still accept a P-256 intermediate after 2027-03-15. Windows may reject a chain with a P-256 root from 2027-02-23, before the browsers’ CA-key rule applies. Windows cannot be tested before that date.</p>
+
+<p>The major browsers now agree with each other on chain rules. Windows and copied root lists do not. Java has a mechanism for CA distrust policies, but as of 2026-12-20 the tested JDK has no P-256 entry. The question for a script is not only which roots it trusts, but whether the code checking the chain applies the same rule as a browser making the same request. These are 2026-12-20 versions; check current releases before relying on them. Parts 4 and 5 of this series look at those trust stores and what copying does to distrust; part 8 returns to what non-browser clients will do.</p>
+
+<h2 id="inventory-and-acme-checklist">Inventory and ACME checklist</h2>
+
+<p>An inventory of pinned intermediates and static chains should record, for every CA certificate in a served chain:</p>
+
+<ul>
+  <li>subject and issuer;</li>
+  <li>SHA-256 fingerprint;</li>
+  <li>key algorithm and curve;</li>
+  <li>source and location: server config, load balancer, container image, runtime bundle or device;</li>
+  <li>expiry and owner;</li>
+  <li>renewal path;</li>
+  <li>which verifiers rely on it;</li>
+  <li>next test date.</li>
+</ul>
+
+<p>Subject names can repeat or change, so the fingerprint identifies the exact certificate and the key curve says whether either rule catches it. Owner and renewal path say who obtains the replacement and whether that happens through ACME or by hand. “Which verifiers rely on it” means listing the browser, Windows service, Python job, Java service or device that would reject the new chain if it changed. That turns “we use our CA’s chain” into something you can check and re-check. Put 2027-02-23 and 2027-03-15 in the calendar, and test again after any renewal. Keep the captured output with the inventory entry, so a chain change is visible, and note the tool and version used so the next check is reproducible.</p>
+
+<p>ACME clients add a separate trap: a dashboard or a successful renewal does not prove which chain was installed. After renewal, inspect the live endpoint with the same <code class="language-plaintext highlighter-rouge">s_client</code> commands and the <code class="language-plaintext highlighter-rouge">verify</code> follow-up. Compare the installed chain and its key types with what you requested: profile, chain or key type, and CA order details where your client exposes them. Do not trust the dashboard alone. Record the result alongside the certificate’s renewal date and the next test date. Check your client’s current documentation for the exact option names.</p>
+
+<h2 id="the-first-wave">The first wave</h2>
+
+<p><a href="/blogs/2026-12-14-post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa/">Part 1</a> showed that a publicly trusted certificate can live on a private LAN. This is the first wave of removing classical trust from the web, not the end of the transition. The deadlines are close; the verifier you use is the variable to check now.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#tls">tls</a>
+          
+            <a href="/tags#webpki">webpki</a>
+          
+            <a href="/tags#post-quantum">post-quantum</a>
+          
+            <a href="/tags#security">security</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-12-14-post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa/" data-toggle="tooltip" data-placement="top" title="Post-Quantum HTTPS Won&apos;t Look Like Swapping RSA for ML-DSA">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-12-21-how-merkle-tree-certificates-get-rid-of-signatures/" data-toggle="tooltip" data-placement="top" title="How Merkle Tree Certificates Get Rid of Signatures">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

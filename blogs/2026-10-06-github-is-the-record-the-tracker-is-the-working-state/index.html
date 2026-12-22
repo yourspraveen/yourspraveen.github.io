@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>GitHub Is the Record, the Tracker Is the Working State | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="After marking tasks complete with one-field REST updates, I had to rebuild four descriptions by hand. That made it clear what a tracker needs to preserve when pull requests outlive the sessions that opened them.">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="GitHub Is the Record, the Tracker Is the Working State | Praveen K Palaniswamy">
+  <meta property="og:description" content="After marking tasks complete with one-field REST updates, I had to rebuild four descriptions by hand. That made it clear what a tracker needs to preserve when pull requests outlive the sessions that opened them.">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/10/06/github-is-the-record-the-tracker-is-the-working-state-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-10-06T00:00:00-04:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-10-06-github-is-the-record-the-tracker-is-the-working-state/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-10-06-github-is-the-record-the-tracker-is-the-working-state/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="GitHub Is the Record, the Tracker Is the Working State | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="After marking tasks complete with one-field REST updates, I had to rebuild four descriptions by hand. That made it clear what a tracker needs to preserve when pull requests outlive the sessions that opened them.">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/10/06/github-is-the-record-the-tracker-is-the-working-state-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>GitHub Is the Record, the Tracker Is the Working State</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> October 6, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 8 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-10-06-github-is-the-record-the-tracker-is-the-working-state/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+        <script src="/assets/js/post-figures.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p><em>Filed under this date. Some details come from later, and their dates are given where they appear.</em></p>
+
+<p>On 2026-10-02, I had to rebuild four task descriptions by hand. The request body I’d been using to mark tasks complete contained exactly one field:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"done"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>I was marking tasks complete in Vikunja, the self-hosted tracker I use for upstream contributions. The raw REST update replaced the whole task. Since the request didn’t include a description, the description disappeared.</p>
+
+<p>The pull requests were fine. I could go back to GitHub and establish what had been submitted, what the maintainers had said and how the work had ended. Recovering the local working context was a different problem. Which worktree had I been using? Where was the plan? What had I intended to do next?</p>
+
+<p>Those are the questions that justify keeping a tracker alongside a perfectly good public forge.</p>
+
+<p><strong>GitHub is the public record. Vikunja is where I leave enough information for the next session to pick up the work.</strong></p>
+
+<h2 id="give-each-system-one-job">Give each system one job</h2>
+
+<p>A pull request can sit for days waiting for a maintainer. By the time a reply arrives, I might be working in another repository, or a different coding agent might be picking up the branch. Neither of us should need the original chat to understand the assignment.</p>
+
+<p>Consider a fictional pull request that fixes an importer dropping the last row of a file when there’s no trailing newline. The fix is up for review. A maintainer asks whether it also handles an empty file.</p>
+
+<p>The answer belongs on the pull request. If I put it only in the tracker, the person who asked the question never sees it. Once I’ve replied on the forge, I can leave a dated comment on the task saying I posted the answer, with a link to the reply.</p>
+
+<p>That order matters. If the two accounts ever disagree about what was said, I know which one to believe.</p>
+
+<p>The tracker has a deliberately simple structure:</p>
+
+<ul>
+  <li>One project per upstream repository.</li>
+  <li>One parent task per pull request or larger initiative.</li>
+  <li>Subtasks for individual steps, with dependencies linked where needed.</li>
+</ul>
+
+<p>I resolve projects by ID rather than title. On 2026-11-19, a lookup by name reported a project missing because the board title was ordinary prose and the script knew the repository slug. There’s no reason those two strings should have to match.</p>
+
+<p>The more interesting design decision is what goes inside the parent task.</p>
+
+<h2 id="write-the-description-for-the-next-session">Write the description for the next session</h2>
+
+<p>Here’s what the fictional importer task might look like just after opening the pull request. The paths and commit are illustrative, and the public link is a placeholder.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Fix importer dropping the final row
+
+Status: waiting-maintainer
+Branch: fix/import-final-row
+Worktree: ~/worktrees/import-final-row
+Head: a1b2c3d
+Plan: plans/import-final-row.md
+Public PR: &lt;full pull-request URL&gt;
+
+Next action: Check for review feedback before making
+further changes. The missing-newline case is covered.
+</code></pre></div></div>
+
+<p>The last two lines save more work than they might appear to. They tell the next session that there’s a regression test already, and that the reason work stopped was a pending review. There’s no need to start investigating the original bug again.</p>
+
+<p>Now suppose the maintainer asks about empty files. The description changes. The status becomes <code class="language-plaintext highlighter-rouge">in-progress</code>, and the next action becomes:</p>
+
+<blockquote>
+  <p>Check the empty-file case against the current PR head. Add a regression test if coverage is missing, then reply on the PR.</p>
+</blockquote>
+
+<p>The old instruction to wait comes out. I don’t append the new instruction beneath it and leave the reader to decide which one still applies.</p>
+
+<p>The dated comments serve a different purpose. An illustrative sequence might read:</p>
+
+<ul>
+  <li><strong>2026-11-03:</strong> Opened the PR with a regression test for a missing trailing newline.</li>
+  <li><strong>2026-11-05:</strong> Maintainer asked about empty files. Need to check coverage.</li>
+  <li><strong>2026-11-06:</strong> Added the empty-file test and posted the result on the PR. See the linked reply.</li>
+</ul>
+
+<p>After that last milestone, I’d update the head commit in the description and put the task back to <code class="language-plaintext highlighter-rouge">waiting-maintainer</code>. The comments explain why the branch changed. The description tells me where it stands now.</p>
+
+<p>For an initiative that spans several phases, I also keep a short block at the top of the description and refresh it at every pause:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Resume here
+Phase: Review follow-up
+Branch: fix/import-final-row
+Last commit: d4e5f6a
+Next: Check the maintainer's response to the
+empty-file test before starting another revision.
+</code></pre></div></div>
+
+<p>A useful distinction emerged from the routine PR sweep on one project. The broader tracking convention allows a dated comment for a status check even when nothing changed. For this sweep, the rule is stricter: <strong>no change, no write</strong>.</p>
+
+<p>If the importer PR is still waiting on the same review tomorrow, the sweep leaves the task alone. No comment, no description edit, no label change. I can then read the latest comment as the last time something happened, rather than the last time an agent looked.</p>
+
+<h2 id="preserve-the-part-that-makes-the-task-useful">Preserve the part that makes the task useful</h2>
+
+<p>That brings me back to the four missing descriptions.</p>
+
+<p>It’s tempting to treat marking a task complete as an isolated operation. I know the task, I know the field I want to change, and I know its new value. Why send anything else?</p>
+
+<p>In the Vikunja REST behaviour I encountered in October, <code class="language-plaintext highlighter-rouge">POST /tasks/{id}</code> treated the supplied object as a replacement. A request containing only <code class="language-plaintext highlighter-rouge">done</code> omitted precisely the working context I’d spent time maintaining.</p>
+
+<p>My rule for raw REST task updates is therefore:</p>
+
+<ol>
+  <li><strong>GET</strong> the current task, including its description.</li>
+  <li><strong>Modify</strong> the intended fields on that full object.</li>
+  <li><strong>POST</strong> the whole object back.</li>
+</ol>
+
+<p><img src="/assets/img/blog/2026/10/06/github-is-the-record-the-tracker-is-the-working-state-1.png" alt="In the observed REST updates, a one-field POST erased the description; a full-object POST preserved it." /></p>
+
+<p>For the importer task, that means changing <code class="language-plaintext highlighter-rouge">done</code> on an object that still contains the branch, worktree, plan and public link. If the next action also needs rewriting, I change that deliberately rather than losing it as a side effect of marking the task complete.</p>
+
+<p>The distinction is specific to the update operation. The MCP interface’s <code class="language-plaintext highlighter-rouge">tasks_update</code> operation supports partial updates. Labels and comments have their own REST endpoints, so adding a milestone comment doesn’t require resubmitting the task description.</p>
+
+<p>I keep the REST sequence as a working rule based on the incident, rather than assuming every Vikunja version behaves identically. It also solves a narrower problem than concurrent editing: fetching the object first preserves fields I’d otherwise omit, but another writer could still change the task between my read and my write.</p>
+
+<p>The point of the extra read is to preserve the handoff. A successful status update that destroys the instructions for resuming work is a poor trade.</p>
+
+<h2 id="make-done-mean-done">Make Done mean done</h2>
+
+<p>On 2026-11-12, an audit found two tasks in Done that still carried <code class="language-plaintext highlighter-rouge">waiting-maintainer</code>. Another task labelled <code class="language-plaintext highlighter-rouge">merged</code> was still open.</p>
+
+<p>Each of those cards gave two different answers to a basic question: does this still need attention?</p>
+
+<p>I use the same small set of labels across projects. <code class="language-plaintext highlighter-rouge">feature</code> and <code class="language-plaintext highlighter-rouge">fix</code> describe the kind of work. <code class="language-plaintext highlighter-rouge">in-progress</code>, <code class="language-plaintext highlighter-rouge">in-review</code> and <code class="language-plaintext highlighter-rouge">waiting-maintainer</code> describe work still in flight. <code class="language-plaintext highlighter-rouge">merged</code> and <code class="language-plaintext highlighter-rouge">closed</code> record the outcome, with <code class="language-plaintext highlighter-rouge">closed</code> meaning the PR was closed without merging.</p>
+
+<p><img src="/assets/img/blog/2026/10/06/github-is-the-record-the-tracker-is-the-working-state-2.png" alt="Two projects share status labels; a fix moves to Done and swaps waiting-maintainer for merged." /></p>
+
+<p>Suppose the maintainer merges the importer fix. The merge on the forge establishes the outcome. In the tracker, I then:</p>
+
+<ul>
+  <li>Add a dated comment recording the merge and linking to the PR.</li>
+  <li>Rewrite the description so it no longer asks anyone to wait for feedback.</li>
+  <li>Remove <code class="language-plaintext highlighter-rouge">waiting-maintainer</code> and any other in-flight status labels.</li>
+  <li>Apply <code class="language-plaintext highlighter-rouge">merged</code>, retain the <code class="language-plaintext highlighter-rouge">fix</code> type and mark the task Done.</li>
+</ul>
+
+<p>The Kanban bucket should agree with the status. On one configured board, marking a task done moves the card into the Done bucket automatically. That’s a property of that board’s configuration, not something I assume about every project.</p>
+
+<p>The full PR link in the description matters here, too. In the tracking review, two pull requests couldn’t be matched to their tasks by link. A human might recognise a familiar title, but a routine sweep needs a reliable way to connect the public outcome to the right card.</p>
+
+<p>That’s why the example uses a placeholder for a <em>full</em> pull-request URL. In the actual task, I want a direct route back to the evidence, even after the work is finished.</p>
+
+<h2 id="the-handoff-test">The handoff test</h2>
+
+<p>Before I leave a piece of work, I try reading the task as though I haven’t seen the previous chat.</p>
+
+<p>Can I find the right worktree and identify the commit where the last session stopped? Can I tell whether there’s something to do now or somebody else’s reply to wait for? Can I follow a link to verify what actually happened upstream?</p>
+
+<p>For the importer fix, the answers should be just as clear while it’s waiting for review as they are after it merges.</p>
+
+<p>I don’t need the tracker to tell the whole story of the pull request. The forge already does that. I need it to tell the next session where to begin.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#vikunja">vikunja</a>
+          
+            <a href="/tags#tracking">tracking</a>
+          
+            <a href="/tags#pull-requests">pull-requests</a>
+          
+            <a href="/tags#workflow">workflow</a>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-10-06-a-restricted-key-that-could-still-list-everything/" data-toggle="tooltip" data-placement="top" title="A Restricted Key That Could Still List Everything">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-10-14-moving-from-litellm-to-omniroute-test-the-workload-not-just-the-endpoint/" data-toggle="tooltip" data-placement="top" title="Moving from LiteLLM to OmniRoute: Test the Workload, Not Just the Endpoint">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

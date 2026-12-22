@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>A DAG Edit Is Not Live Until It Is Pushed | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="On a Git-backed Airflow cluster, new runs pick up a merged fix only after the next bundle poll and parse, on a worker that holds the task&apos;s files and credentials. A run already in flight keeps its old code unless its tasks are cleared to the latest version.">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="A DAG Edit Is Not Live Until It Is Pushed | Praveen K Palaniswamy">
+  <meta property="og:description" content="On a Git-backed Airflow cluster, new runs pick up a merged fix only after the next bundle poll and parse, on a worker that holds the task&apos;s files and credentials. A run already in flight keeps its old code unless its tasks are cleared to the latest version.">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/09/16/a-dag-edit-is-not-live-until-it-is-pushed-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-09-16T00:00:00-04:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-09-16-a-dag-edit-is-not-live-until-it-is-pushed/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-09-16-a-dag-edit-is-not-live-until-it-is-pushed/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="A DAG Edit Is Not Live Until It Is Pushed | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="On a Git-backed Airflow cluster, new runs pick up a merged fix only after the next bundle poll and parse, on a worker that holds the task&apos;s files and credentials. A run already in flight keeps its old code unless its tasks are cleared to the latest version.">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/09/16/a-dag-edit-is-not-live-until-it-is-pushed-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>A DAG Edit Is Not Live Until It Is Pushed</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> September 16, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 9 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-09-16-a-dag-edit-is-not-live-until-it-is-pushed/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+        <script src="/assets/js/post-figures.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>A fix can be on the main branch and still fail to rescue the run you are watching. On this self-hosted Airflow cluster, that was the uncomfortable lesson: the run had already been created with an earlier Git bundle, so the merged code was not the code it would execute.</p>
+
+<p>Three boundaries separate a repository edit from effective execution. The Git bundle has to be polled and parsed by the DAG processor, and the DAG has to be unpaused, before the scheduler may act on it. The task has to run on the worker that owns its workspace and connections. The run stays pinned to the bundle version it was created with, unless its tasks are cleared against the latest version. One consequence follows from the graph’s shape: because DAGs are acyclic, each round of human review is its own run. The repository records what someone intended; the effective state lives in what the DAG processor parsed, whether the DAG is paused, which worker received the task, and which bundle the run recorded.</p>
+
+<h2 id="git-holds-a-declaration-not-a-process">Git holds a declaration, not a process</h2>
+
+<p>DAG files arrive through a <code class="language-plaintext highlighter-rouge">GitDagBundle</code> that polls the configuration repository’s <code class="language-plaintext highlighter-rouge">main</code> branch about every 60 seconds. So an edit is not live until it is pushed, and even then “live” means the next poll can pick it up, not that a run has started. A push that lands just after a poll waits for the next tick; a DAG that breaks on import fails at parse time even though the commit is on <code class="language-plaintext highlighter-rouge">main</code>. Local testing is a <code class="language-plaintext highlighter-rouge">DagBag</code> parse; it is never a test of the cluster. The tests that gate these DAGs live in the configuration repository, not beside the code they orchestrate.</p>
+
+<p>New DAGs arrive paused, through <code class="language-plaintext highlighter-rouge">DAGS_ARE_PAUSED_AT_CREATION</code>. That default is healthy: unpause one at a time, after deciding it should run. A DAG file in the repository is a declaration. The DAG processor parses it into a DAG; the pause state decides whether the scheduler may act on it. Pausing is not cosmetic: a new DAG can be loaded, visible, and error-free yet still do nothing until someone unpauses it.</p>
+
+<p>Loading has its own sharp edge. <code class="language-plaintext highlighter-rouge">DagBag</code> imports every file whose text mentions <code class="language-plaintext highlighter-rouge">airflow</code> and also <code class="language-plaintext highlighter-rouge">dag</code> or <code class="language-plaintext highlighter-rouge">asset</code> (case-insensitive) as its own top-level module, not as part of a package. Relative imports fail with “attempted relative import with no known parent package”; imports must be absolute and rooted at the DAGs directory, for example <code class="language-plaintext highlighter-rouge">from omnilib.blog import BOT_EMAIL</code>. The DAG processor uses the default <code class="language-plaintext highlighter-rouge">safe_mode</code>, which skips helper modules without those words, so tests should build a <code class="language-plaintext highlighter-rouge">DagBag</code> with the same setting or they will disagree with production. Unless a test actually builds a <code class="language-plaintext highlighter-rouge">DagBag</code>, the failure surfaces as a DAG import error in the UI, not at test time. A syntax-clean file is not the same as a loaded DAG.</p>
+
+<h2 id="workers-are-not-interchangeable">Workers are not interchangeable</h2>
+
+<p>There are three worker roles here, and they do not share a filesystem or a set of credentials:</p>
+
+<ul>
+  <li><strong>Container worker</strong>: ordinary work and tasks whose connection is declared there.</li>
+  <li><strong>Workstation worker</strong>: a native worker that alone holds <code class="language-plaintext highlighter-rouge">AIRFLOW_WORKSPACE_ROOT</code> and the repository clones. Any task that reads or changes a working tree, or starts a coding agent, must run here.</li>
+  <li><strong>GPU node</strong>: GPU work.</li>
+</ul>
+
+<p>A queue name is not a performance hint. It is a claim about where the prerequisites exist. Connections are per-declaration too. If a forge credential exists only on the container worker, a read must run there even when the rest of the DAG runs on the workstation worker. That is why one logical step can split into a read task on the container worker and a prepare task on the workstation worker. The split is not stylistic: the credential is not present on the workstation worker, and the workspace is not present on the container worker, so a combined task would fail on either host.</p>
+
+<p><img src="/assets/img/blog/2026/09/16/a-dag-edit-is-not-live-until-it-is-pushed-1.png" alt="Diagram: Git main via bundle poll and DAG processor to scheduler and three worker lanes; workspace on workstation." /></p>
+
+<p>A task on the wrong queue usually does not announce “wrong queue.” It fails on a missing directory or a missing connection, which looks exactly like a configuration problem on a host you were not investigating. The same trap applies to helpers: every helper called by a container-queue task must work without a checkout. A branch check that ran <code class="language-plaintext highlighter-rouge">git ls-remote</code> failed on the container worker; asking the forge API worked there. The failure belonged to an earlier routing choice, not to Git. That misdirection is why queue placement belongs in a test rather than in a postmortem.</p>
+
+<p>Same-host tests cannot catch this reliably. A developer machine that happens to hold both the clone and the forge credential will pass whichever queue it is given, even though no production worker has both. The integrity test therefore asserts the queue of every task that needs one. Treat an unqueued task that touches the workspace as a bug, not an implicit default. A workspace task must name the workstation queue itself. A task with no queue goes to the default queue, and nothing moves it later. Read task definitions from <code class="language-plaintext highlighter-rouge">bag.dags['id']</code> in tests rather than <code class="language-plaintext highlighter-rouge">bag.get_dag('id')</code>, which reaches into the metadata database.</p>
+
+<h2 id="a-run-keeps-the-bundle-it-started-with">A run keeps the bundle it started with</h2>
+
+<p>A run executes the bundle version it was created with. Pushing a fix does not heal a run already in flight. That is the gap between “the fix is merged” and “the fix is running,” and it is easy to misread because every artifact you look at says the repository is correct. A run record is therefore part of the evidence: the code that executes is the code attached to that run, not simply whatever is newest in Git. Queued runs have also been observed retaining old bundles after an upgrade, so comparing the run’s Git bundle with the parsed DAG and the remote commit is part of checking what is actually running.</p>
+
+<p><img src="/assets/img/blog/2026/09/16/a-dag-edit-is-not-live-until-it-is-pushed-2.png" alt="Card: declared states pushed and new DAG paused versus running states unpaused and a run pinned to an earlier bundle." /></p>
+
+<p>Recovery depends on what changed. Clearing selected tasks with <code class="language-plaintext highlighter-rouge">run_on_latest_version: true</code> (the <code class="language-plaintext highlighter-rouge">clearTaskInstances</code> option in Airflow 3.4) reruns those tasks against the latest bundle. Clearing is a targeted repair for one case: the graph is unchanged, only a task body changed, and only those tasks need to run again. A fresh run creates a new run with current code; clearing keeps the existing run, its identity, and the rest of its state. If a queued run kept an old bundle after an upgrade, or the graph changed, start a fresh run instead of clearing.</p>
+
+<p>Run identity has a related edge. A hand-triggered run has no logical date, so date macros such as <code class="language-plaintext highlighter-rouge">are undefined for it. Build run IDs from</code> instead.</p>
+
+<h2 id="review-is-one-run-per-round">Review is one run per round</h2>
+
+<p>DAGs have no loop construct. A human review cycle is a loop: draft, review, revise, review again. The resolution is not to simulate that loop inside one run. Each round becomes its own DAG run, started by a person: either they push a revision, or they ask the agent to revise it, which starts the next review. That human action is the loop body. Nothing re-enters without that action, so a runaway agent loop is structurally impossible rather than merely discouraged. Each revision costs a person’s action and leaves a separate run record, rather than iterating inside a single run.</p>
+
+<p>The review DAG itself is deliberately narrow: its model calls are read-only: a review and a local guardian check. It calls no coding agent, generates no image, and writes nothing. That narrowness matters: a review DAG that could call a coding agent or generate an image would have a path to producing a new draft without a person acting. A test greps its source to assert that. A source grep catches a direct addition; an indirect helper or an imported function could evade it, and it does not create a runtime sandbox. Its value is that it turns “review should not generate” into an executable check over the DAG file shipped in the repository.</p>
+
+<h2 id="check-what-runs-not-what-is-declared">Check what runs, not what is declared</h2>
+
+<p>Ask these questions whenever a DAG gains a task or a worker is rebuilt. The declaration can look correct while the executable state drifts.</p>
+
+<ul>
+  <li><strong>Which worker owns the workspace and connections?</strong> List the filesystem and credential each task needs, then assign its queue. Split the task when no single worker has both. Remember that a container-queue helper cannot assume a checkout; if it needs repository state, ask the forge API rather than running Git against a missing working tree.</li>
+  <li><strong>Is queue placement asserted?</strong> If only the default applies, the default is doing the deciding. An integrity test should name the queue of every task that needs one, especially any task touching a checkout. Build that test’s <code class="language-plaintext highlighter-rouge">DagBag</code> with the cluster’s <code class="language-plaintext highlighter-rouge">safe_mode</code> so it parses the same files as production. Then assert the target DAG is present in <code class="language-plaintext highlighter-rouge">bag.dags</code> (or that <code class="language-plaintext highlighter-rouge">bag.import_errors</code> is empty); otherwise a DAG that fails to parse passes by being absent from the bag.</li>
+  <li><strong>Is the run pinned, and how is it recovered?</strong> Compare the run’s bundle with the parsed DAG and the remote commit. Prefer a fresh run when a queued run kept an old bundle after an upgrade or the graph changed. Use clearing with latest-version semantics only for a targeted same-graph rerun. For hand-triggered runs, check that IDs come from the run-id macro.</li>
+  <li><strong>Can the review path write?</strong> A source-grep test is useful evidence for a deliberately read-only shape. Ask what could bypass the grep, such as an indirect helper or an imported function, and do not mistake the test for runtime isolation.</li>
+</ul>
+
+<p>The platform facts here were recorded against Airflow 3.4.0. The repository declares the change; the parsed and unpaused DAG, the worker queue, and the run boundary decide what actually happens.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#airflow">airflow</a>
+          
+            <a href="/tags#git">git</a>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+            <a href="/tags#orchestration">orchestration</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-09-03-from-a-separate-safety-pipeline-to-an-in-process-function/" data-toggle="tooltip" data-placement="top" title="From a Separate Safety Pipeline to an In-Process Function">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-10-06-a-restricted-key-that-could-still-list-everything/" data-toggle="tooltip" data-placement="top" title="A Restricted Key That Could Still List Everything">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

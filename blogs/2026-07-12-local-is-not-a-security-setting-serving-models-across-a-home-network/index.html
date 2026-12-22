@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>Local Is Not a Security Setting: Serving Models Across a Home Network | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="Running a model on your own hardware decides where inference runs. Who can reach it, whether they should be allowed to, and whether it answers before the client gives up are three more problems, each fixed in a different layer.">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="Local Is Not a Security Setting: Serving Models Across a Home Network | Praveen K Palaniswamy">
+  <meta property="og:description" content="Running a model on your own hardware decides where inference runs. Who can reach it, whether they should be allowed to, and whether it answers before the client gives up are three more problems, each fixed in a different layer.">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/07/12/local-is-not-a-security-setting-serving-models-across-a-home-network-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-07-12T00:00:00-04:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-07-12-local-is-not-a-security-setting-serving-models-across-a-home-network/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-07-12-local-is-not-a-security-setting-serving-models-across-a-home-network/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Local Is Not a Security Setting: Serving Models Across a Home Network | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="Running a model on your own hardware decides where inference runs. Who can reach it, whether they should be allowed to, and whether it answers before the client gives up are three more problems, each fixed in a different layer.">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/07/12/local-is-not-a-security-setting-serving-models-across-a-home-network-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>Local Is Not a Security Setting: Serving Models Across a Home Network</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> July 12, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 7 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-07-12-local-is-not-a-security-setting-serving-models-across-a-home-network/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+        <script src="/assets/js/post-figures.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>Running a model on your own hardware settles one thing: where the weights run. It does not settle who can call the model, what network path reaches it, or whether it answers fast enough for the client on the other end. Those are three separate problems. Each is fixed in a different layer, and fixing one tells you nothing about the other two.</p>
+
+<p>This post covers all three, using what my homelab notes recorded: a macOS LaunchAgent that made a model reachable, two hosts with different bottlenecks, and HTTP 504 responses during long local generations.</p>
+
+<h2 id="three-questions-local-does-not-answer">Three questions ‘local’ does not answer</h2>
+
+<p>Once a model goes from ‘runs on my machine’ to ‘other machines call it’, the word ‘local’ starts to sound like it covers more than it does. Split it into three questions:</p>
+
+<ul>
+  <li><strong>Trust: who may call it?</strong> Every device on the network, a few named clients, or only the gateway?</li>
+  <li><strong>Reachability: what network path exists?</strong> Which interfaces the server listens on, and what the host firewall lets through.</li>
+  <li><strong>Performance: is it fast enough for this client?</strong> Cold vs warm requests, prompt processing (prefill) vs token generation, and the deadline the caller enforces.</li>
+</ul>
+
+<p><img src="/assets/img/blog/2026/07/12/local-is-not-a-security-setting-serving-models-across-a-home-network-1.png" alt="Three doors labelled Reachable, Allowed and Fast enough; only Reachable is open, unlocked by a bind address." /></p>
+
+<h2 id="reachability-is-a-bind-address-not-a-policy">Reachability is a bind address, not a policy</h2>
+
+<p>On the Mac (call it host-a), a user LaunchAgent starts the model server and sets <code class="language-plaintext highlighter-rouge">OLLAMA_HOST</code> so the server listens on all interfaces. The runbook lists three goals: start on login, listen on all interfaces, and survive Homebrew and macOS upgrades.</p>
+
+<p>The runbook configures the listener, not the access policy. A wildcard bind lets Ollama listen on all interfaces for that address family. Whether a client can connect still depends on routing, network rules and the host firewall. The bind does not authenticate anyone.</p>
+
+<p>Four details are worth getting right:</p>
+
+<ul>
+  <li><strong>A LaunchAgent starts at login, not at boot.</strong> User agents run inside a user session. If the Mac reboots and nobody logs in, the server is not running. For a headless box, decide whether that is acceptable or whether a system-level LaunchDaemon, which starts at boot, fits better. Test it either way, because the two run in different contexts.</li>
+  <li><strong>Point the plist at the stable symlink, not a versioned Cellar path.</strong> Homebrew installs each version in its own versioned directory and keeps a stable symlink to the current one. A plist that names the versioned path breaks at the next upgrade. One that names the symlink keeps working, and that is what makes the ‘survive upgrades’ goal true.</li>
+  <li><strong>Check the listening socket instead of reading the plist.</strong> The plist shows what you asked for. A socket listing such as <code class="language-plaintext highlighter-rouge">lsof -iTCP -sTCP:LISTEN</code> shows what the process actually bound: the wildcard address or only loopback. Check again after a reboot and login, not only right after you load the agent.</li>
+  <li><strong>The model runs only on the server.</strong> LAN clients do not load weights or need a GPU. They only send HTTP requests. So exposing the server exposes its compute and everything the API allows, not just a read-only endpoint.</li>
+</ul>
+
+<h2 id="trust-test-the-request-that-should-fail">Trust: test the request that should fail</h2>
+
+<p>A successful <code class="language-plaintext highlighter-rouge">curl</code> from my laptop tells me nothing about what a guest device can do. Here’s a policy I’d use for a shared model: only the gateway may connect to Ollama directly. The model host’s firewall allows the gateway to reach the inference port and denies other remote clients. The gateway authenticates callers and checks which models they may use.</p>
+
+<p>To verify that policy, send a small prompt through the gateway as an authorized user. Then repeat it without credentials: the gateway should refuse it. Finally, from a guest device, try the model endpoint directly. That connection should fail before Ollama sees the prompt. If it succeeds, clients can bypass the gateway’s checks.</p>
+
+<h2 id="two-backends-two-bottlenecks">Two backends, two bottlenecks</h2>
+
+<p>Once both hosts were reachable, they needed different tuning, because different things limit them.</p>
+
+<p><strong>host-a: Apple Silicon, MLX backend, unified memory.</strong> Here the settings that mattered were cache slots and parallelism: how many requests can be served at once, and whether a repeated prompt prefix hits the cache or pays for full prefill again. One lesson: the MLX backend silently ignored at least one tuning knob I set. There was no error and no warning; the variable just had no effect. Setting a variable does not prove it applies. Check each one against the backend you are actually running, and measure before and after.</p>
+
+<p><strong>host-b: Jetson, CUDA, GPU board.</strong> Here, memory bandwidth caps token generation. Each generated token means reading the model weights from memory, so one stream cannot go faster than roughly the memory bandwidth divided by the bytes read per token. Parallel slots can raise total throughput across several requests, but they do not lift that per-stream ceiling. A smaller or more heavily quantized model does.</p>
+
+<p>Two measurement rules came out of this:</p>
+
+<ul>
+  <li><strong>Compare cache-hit and cold-prefill runs only at the same prompt size.</strong> Prefill cost grows with prompt length. A warm short prompt against a cold long one measures the prompt, not the cache.</li>
+  <li><strong>Treat every number as perishable.</strong> Backend releases change defaults and change which variables are honoured. I am not quoting tokens-per-second figures here. Anything I measured earlier needs re-measuring on the current release before it is worth repeating, and your hardware will give different numbers anyway.</li>
+</ul>
+
+<h2 id="a-504-doesnt-tell-you-which-timer-expired">A 504 doesn’t tell you which timer expired</h2>
+
+<p>The gateway handled both fast remote calls and slower local generations. My notes put two numbers next to the 504s: a 15-second queue-wait limit (<code class="language-plaintext highlighter-rouge">maxWaitMs=15000</code>) and a local generation that took about 93 seconds. It’s tempting to compare them directly, but they measure different things.</p>
+
+<p>A queue timer measures how long a request waits to start. A request can leave the queue immediately and still spend 93 seconds generating. The numbers alone don’t establish which deadline produced the 504.</p>
+
+<p><img src="/assets/img/blog/2026/07/12/local-is-not-a-security-setting-serving-models-across-a-home-network-2.png" alt="Client, gateway and model host in a row; a red 504 returns from the gateway while the model is still generating." /></p>
+
+<p>The diagram shows one possible sequence. To distinguish it from a queue timeout, I’d trace a single request through the gateway and model logs. When did it enter the queue, reach the backend and return its first token? Which component logged the timeout? If the backend started generating before the failure, I’d check the proxy’s first-byte and idle limits as well as the overall request deadline.</p>
+
+<p>I’d also compare the same prompt directly from the gateway host and through the gateway, keeping the model and streaming mode the same. If slow generations need more time, give them a separate route. Raising a global timeout makes a stalled fast call take longer to fail, too.</p>
+
+<h2 id="checklist-before-other-machines-call-your-model">Checklist: before other machines call your model</h2>
+
+<ol>
+  <li><strong>Confirm what the bind exposes.</strong> Check the listening socket, not the config. Then check what the host firewall actually allows.</li>
+  <li><strong>Decide who may call it.</strong> If the answer is narrower than ‘everything on the network’, put authentication or a restricted proxy in front. A bind address is not access control.</li>
+  <li><strong>Measure cold and warm paths at a fixed prompt size</strong> before you change context-length or KV-cache settings, so you can tell whether a change helped.</li>
+  <li><strong>Check that each tuning knob applies to your backend.</strong> Measure with and without it. A variable that is silently ignored looks exactly like one that works.</li>
+  <li><strong>Size client and gateway deadlines for the slowest expected generation</strong>, or give the slow tier its own route.</li>
+  <li><strong>Test for features before you depend on them.</strong> Support for structured output, tool calling and similar features varies by backend and release. Send a test request to the actual host before you build a client around it.</li>
+</ol>
+
+<p>Putting a model on your own hardware decides where inference runs. Reachability, access control and deadlines are still three settings in three layers, and each needs its own check.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#ollama">ollama</a>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+            <a href="/tags#self-hosting">self-hosting</a>
+          
+            <a href="/tags#networking">networking</a>
+          
+            <a href="/tags#llm-inference">llm-inference</a>
+          
+            <a href="/tags#launchd">launchd</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-05-19-in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice/" data-toggle="tooltip" data-placement="top" title="In Self-Hosted Gitea Actions, a Runner Label Is a Hardware Choice">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-07-22-the-dropdown-is-not-the-model-a-litellm-retrospective/" data-toggle="tooltip" data-placement="top" title="The Dropdown Is Not the Model: A LiteLLM Retrospective">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>
