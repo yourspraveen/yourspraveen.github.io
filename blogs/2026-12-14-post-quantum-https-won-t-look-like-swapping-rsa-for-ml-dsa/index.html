@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>Post-Quantum HTTPS Won&apos;t Look Like Swapping RSA for ML-DSA | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="Replacing five signatures and two public keys with their post-quantum equivalents would put nearly 15 KB of cryptographic material into a conventional TLS handshake. Chrome and Let&apos;s Encrypt are pursuing a different certificate architecture, and their December announcements have brought the transition closer.">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="Post-Quantum HTTPS Won&apos;t Look Like Swapping RSA for ML-DSA | Praveen K Palaniswamy">
+  <meta property="og:description" content="Replacing five signatures and two public keys with their post-quantum equivalents would put nearly 15 KB of cryptographic material into a conventional TLS handshake. Chrome and Let&apos;s Encrypt are pursuing a different certificate architecture, and their December announcements have brought the transition closer.">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/12/14/post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-12-14T00:00:00-05:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-12-14-post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-12-14-post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Post-Quantum HTTPS Won&apos;t Look Like Swapping RSA for ML-DSA | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="Replacing five signatures and two public keys with their post-quantum equivalents would put nearly 15 KB of cryptographic material into a conventional TLS handshake. Chrome and Let&apos;s Encrypt are pursuing a different certificate architecture, and their December announcements have brought the transition closer.">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/12/14/post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>Post-Quantum HTTPS Won't Look Like Swapping RSA for ML-DSA</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> December 14, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 10 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-12-14-post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+        <script src="/assets/js/post-figures.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p><em>Trust After Quantum — Part 1 of 9</em></p>
+
+<p>One of the certificates in my homelab expires on 4 February 2027. It belongs to a service that isn’t reachable from the internet. Its hostname resolves only on my LAN, and there’s no public DNS address record for it.</p>
+
+<p>It’s also a publicly trusted Let’s Encrypt certificate.</p>
+
+<p>Traefik handles renewal using the ACME DNS-01 challenge. It creates a temporary TXT record in Cloudflare, Let’s Encrypt verifies it, and Traefik removes it. Nobody needs to open an inbound port.</p>
+
+<p>It’s a useful reminder that <strong>a private network and a private certificate authority are two different things</strong>. Decisions about which certificate authorities browsers trust reach all the way into my LAN.</p>
+
+<p>Until recently, I would have expected the post-quantum transition to look something like the move from SHA-1 to SHA-256. Update the software, let the certificate authority change the algorithm, and pick up the new certificate at renewal.</p>
+
+<p>There’s a problem with that assumption. The new signatures are enormous by the standards of today’s web.</p>
+
+<h2 id="count-the-bytes">Count the bytes</h2>
+
+<p>ML-DSA is a lattice-based digital signature algorithm standardized by NIST in FIPS 204. It can do the job that RSA and ECDSA signatures do in certificate authentication. The awkward part is how many times a conventional HTTPS connection needs to carry a signature.</p>
+
+<p>Here are the simplified sizes from Let’s Encrypt’s June article, <a href="https://letsencrypt.org/2026/06/03/pq-certs.html">A Post-Quantum Future for Let’s Encrypt</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Algorithm</th>
+      <th style="text-align: right">One signature</th>
+      <th style="text-align: right">One public key</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ECDSA P-256</td>
+      <td style="text-align: right">64 bytes</td>
+      <td style="text-align: right">64 bytes</td>
+    </tr>
+    <tr>
+      <td>RSA-2048</td>
+      <td style="text-align: right">256 bytes</td>
+      <td style="text-align: right">256 bytes</td>
+    </tr>
+    <tr>
+      <td>ML-DSA-44</td>
+      <td style="text-align: right">2,420 bytes</td>
+      <td style="text-align: right">1,312 bytes</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>According to Let’s Encrypt, a typical Web PKI handshake today carries five signatures and two public keys.</p>
+
+<p>Where do five signatures come from if the server only sends two certificates? Here’s one illustrative breakdown:</p>
+
+<ul>
+  <li><strong>Two certificate signatures:</strong> the root CA signs the intermediate certificate, and the intermediate CA signs the server certificate.</li>
+  <li><strong>Two Certificate Transparency signatures:</strong> signed certificate timestamps from two logs provide evidence that the certificate was submitted for logging.</li>
+  <li><strong>One TLS <code class="language-plaintext highlighter-rouge">CertificateVerify</code> signature:</strong> the server proves that it possesses the private key corresponding to its certificate.</li>
+</ul>
+
+<p>The two public keys belong to the server and the intermediate CA. The browser already has the trusted root. The exact composition varies, but this example gives us a useful starting point.</p>
+
+<p>Keep those counts fixed and change only the algorithm:</p>
+
+<ul>
+  <li><strong>ECDSA P-256:</strong> <code class="language-plaintext highlighter-rouge">5 × 64 + 2 × 64 = 448 bytes</code></li>
+  <li><strong>ML-DSA-44:</strong> <code class="language-plaintext highlighter-rouge">5 × 2,420 + 2 × 1,312 = 14,724 bytes</code></li>
+</ul>
+
+<p>That’s almost 33 times as much cryptographic material. The five ML-DSA signatures alone account for 12,100 bytes.</p>
+
+<p><img src="/assets/img/blog/2026/12/14/post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa-1.png" alt="Two bars compare 448 bytes for ECDSA P-256 with 14,724 bytes for ML-DSA-44." /></p>
+
+<p>Neither number is the size of a complete TLS handshake. These are illustrative subtotals for the signatures and public keys, before certificate encoding, metadata and the rest of the protocol. Real certificate chains also use different combinations of algorithms.</p>
+
+<p>The distinction matters because the problem isn’t just a few extra kilobytes on a bandwidth bill. This data has to arrive while the client is establishing a connection.</p>
+
+<p>Let’s Encrypt cites Cloudflare research finding that, at these larger handshake sizes, a meaningful share of connections fail on real-world networks and the remaining connections get slower.</p>
+
+<p>That gives us a different engineering question. Rather than asking how to fit five post-quantum signatures into every handshake, why do we need to send five signatures in the first place?</p>
+
+<h2 id="sign-the-batch-not-every-certificate">Sign the batch, not every certificate</h2>
+
+<p>In the familiar X.509 model, a browser starts with a root it already trusts. The server supplies the certificates the browser needs to establish a chain of trust back to that root.</p>
+
+<p>The browser already knows something important before it connects: which roots to trust.</p>
+
+<p><a href="https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/">Merkle Tree Certificates</a>, or MTCs, extend that idea. Give the browser more information ahead of time so the server has less to send on each connection.</p>
+
+<p>An MTC certificate authority issues certificates in batches. It puts them into a Merkle tree, a structure that lets someone prove that a particular entry belongs to a particular batch without sending the entire batch. The CA signs the batch once.</p>
+
+<p>Browsers keep up to date with signed checkpoints, called <em>landmarks</em>, separately from individual HTTPS connections.</p>
+
+<p>When a browser already has the relevant landmark, the server can provide an inclusion proof showing that its certificate belongs to the batch the CA signed.</p>
+
+<p><img src="/assets/img/blog/2026/12/14/post-quantum-https-won-t-look-like-swapping-rsa-for-ml-dsa-2.png" alt="A browser receives a signed landmark in advance and an inclusion proof from the server during TLS." /></p>
+
+<p>Let’s Encrypt describes the authentication material in that common case as:</p>
+
+<ul>
+  <li>One signature.</li>
+  <li>One public key.</li>
+  <li>One inclusion proof.</li>
+</ul>
+
+<p>The remaining signature is important. The server still has to prove that it possesses the private key corresponding to its public key. What the browser no longer needs to receive in the common case is a conventional certificate chain and separate Certificate Transparency signatures. The landmark and inclusion proof do that work together.</p>
+
+<p>Without a suitable landmark, the browser can’t validate that particular landmark-relative proof using the information it already holds. We can’t assume the same transmission savings in that case.</p>
+
+<p><strong>ML-DSA is still part of the plan.</strong> The architectural change is that the cost of signing a batch can be shared across many certificates, and browsers can receive evidence of that signature outside the connection they’re trying to establish.</p>
+
+<p>How small does that make the handshake? Let’s Encrypt says the common-case MTC authentication path is smaller than today’s Web PKI handshake. There’s an important distinction between that claim and the arithmetic above.</p>
+
+<p>One ML-DSA-44 signature and one public key already total <code class="language-plaintext highlighter-rouge">2,420 + 1,312 = 3,732 bytes</code>, before adding the inclusion proof. That’s considerably more than our 448-byte ECDSA subtotal. Neither subtotal tells us the size of a complete encoded handshake, and we haven’t established the proof size or a like-for-like encoding comparison. There’s no honest third bar to add to that chart from these figures alone.</p>
+
+<p>There is another useful consequence. Certificate Transparency is built into the issuance model: a certificate has to be part of the tree for the browser to verify its inclusion.</p>
+
+<p>I’ll get into how the tree and its proofs work in <a href="/blogs/2026-12-21-how-merkle-tree-certificates-get-rid-of-signatures/">part three</a>. For now, the important change is where the browser gets its evidence of trust.</p>
+
+<h2 id="adding-trust-isnt-the-same-as-removing-it">Adding trust isn’t the same as removing it</h2>
+
+<p>Suppose a CA introduces a new post-quantum root. Older clients don’t recognize it yet, so an established classical root signs it. This is cross-signing, a familiar way to make a new root useful before every client has updated its trust store.</p>
+
+<p>It solves a compatibility problem. It doesn’t, by itself, solve the quantum security problem.</p>
+
+<p>Imagine a browser that accepts two ways of authenticating the same site:</p>
+
+<ol>
+  <li>A new path secured by post-quantum signatures.</li>
+  <li>An older path that depends on classical signatures.</li>
+</ol>
+
+<p>An attacker capable of forging the relevant classical signatures doesn’t have to defeat ML-DSA. They can present a chain the browser is still willing to accept through the older path.</p>
+
+<p>That’s why the date a CA starts issuing post-quantum certificates and the date a browser stops accepting vulnerable authentication paths are different milestones.</p>
+
+<p>The first makes a new kind of authentication possible. The second determines whether an attacker can still bypass post-quantum authentication through an accepted classical path.</p>
+
+<p>That distinction is worth keeping in mind when reading this month’s announcements.</p>
+
+<h2 id="what-changed-in-december">What changed in December</h2>
+
+<p>Back in February 2026, <a href="https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/">Chrome laid out its original plan</a>. It had no immediate plans to add traditional X.509 certificates containing post-quantum cryptography to the Chrome Root Store.</p>
+
+<p>Instead, Chrome proposed a separate, MTC-only quantum-resistant root store. Its roadmap included a feasibility study with Cloudflare, a Certificate Transparency log bootstrap phase in the first quarter of 2027, and root store onboarding in the third quarter.</p>
+
+<p>The December announcements put much earlier dates on the calendar for MTC availability and changes to existing trust policies. Chrome, Microsoft and Let’s Encrypt all cited an NSA advisory issued on 2 December urging an immediate post-quantum transition.</p>
+
+<p>Here’s what each organization announced:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Announced change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Early February 2027</td>
+      <td><a href="https://letsencrypt.org/2026/12/03/crypto-algorithms">Let’s Encrypt</a> aims to make MTCs using ML-DSA generally available.</td>
+    </tr>
+    <tr>
+      <td>23 February 2027</td>
+      <td><a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md">Microsoft’s Trusted Root Program</a> plans to remove trust in ECDSA P-256 root certificates on Windows.</td>
+    </tr>
+    <tr>
+      <td>15 March 2027</td>
+      <td><a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Edge</a> plans to stop trusting site certificates that chain to any CA with an ECDSA P-256 key, root or intermediate, including in apps using WebView2.</td>
+    </tr>
+    <tr>
+      <td>15 March 2027</td>
+      <td><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome</a> intends to stop trusting ECDSA P-256 CA keys in chains leading to roots in the Chrome Root Store.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Correction, 20 December 2026: an earlier version of this table described the Edge change as a P-256 root distrust. Edge’s rule covers every CA certificate in the chain; only the Windows rule of 23 February is limited to roots.</em></p>
+
+<p>Chrome also says it’s working with CAs to make MTCs available very early in 2027. <a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Edge says it’s working toward MTC support</a> in early 2027.</p>
+
+<p>These are announced intentions, not completed deployments. The February roadmap is useful historical context, but I wouldn’t assume its original third-quarter milestone still describes the revised schedule.</p>
+
+<p>There are two easy ways to misread the dates.</p>
+
+<p>First, <strong>a restriction on P-256 CA keys isn’t a blanket ban on P-256 server certificates</strong>. Microsoft’s announcement concerns roots. Chrome’s wording covers CA keys in the specified chains. Looking at the public key of your server certificate alone won’t tell you whether its chain is affected.</p>
+
+<p>Second, retiring those P-256 trust paths doesn’t retire every classical authentication path. It isn’t the finish line for post-quantum HTTPS.</p>
+
+<h2 id="what-id-check-before-the-next-renewal">What I’d check before the next renewal</h2>
+
+<p>That homelab certificate expires around the time Let’s Encrypt is targeting for general MTC availability. The coincidence makes for a useful calendar reminder. It doesn’t mean the certificate must renew as an MTC, or that the existing renewal will fail.</p>
+
+<p>What it does give me is a reason to check three things this month.</p>
+
+<p><strong>If you use a publicly trusted CA, check the whole renewal path.</strong> Identify the CA that issues your certificates, the ACME client that requests them and the software that terminates TLS. Keep the automation current and check the upgrade plans for each component. Let’s Encrypt is asking ACME client developers to support certificate profiles, ML-DSA and landmark-relative certificates. In my setup, that means checking what Traefik and its ACME implementation will support, rather than assuming a CA-side change is enough.</p>
+
+<p><strong>If you operate a private CA, you have a different option.</strong> RFC 9881 defines how to use ML-DSA in X.509 certificates. Chrome’s February plan explicitly accommodated post-quantum X.509 for private PKIs. If you control both the issuing authority and the clients, you can evaluate that approach against your own compatibility and handshake-size constraints.</p>
+
+<p><strong>Check hybrid key exchange separately.</strong> Chrome, Edge and Let’s Encrypt recommend <code class="language-plaintext highlighter-rouge">X25519MLKEM768</code>. Enable it where your TLS stack supports it, and verify what your clients and server actually negotiate. A successful connection to a server configured to accept only that group demonstrates compatibility, not what a client would choose by default.</p>
+
+<p>Hybrid key exchange protects the establishment of shared secrets. Certificate authentication establishes who you’re sharing those secrets with. You can upgrade the first while the second still relies on classical signatures.</p>
+
+<p>That’s the part of this migration I find most interesting. A certificate renewal used to be a reasonable place to look for evidence that an algorithm had changed. With MTCs, some of the most important changes happen before the browser ever connects to your server.</p>
+
+<p><a href="/blogs/2026-12-20-two-p-256-deadlines-windows-drops-p-256-roots-on-february-23-major-browsers-drop/">Part two</a> turns that distinction into a practical checklist for operators responsible for certificate renewal and TLS termination, starting with the two P-256 deadlines.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#post-quantum">post-quantum</a>
+          
+            <a href="/tags#pqc">pqc</a>
+          
+            <a href="/tags#webpki">webpki</a>
+          
+            <a href="/tags#tls">tls</a>
+          
+            <a href="/tags#ml-dsa">ml-dsa</a>
+          
+            <a href="/tags#merkle-tree-certificates">merkle-tree-certificates</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-12-02-a-green-run-is-not-a-finished-job-evidence-and-approval-in-an-agent-loop/" data-toggle="tooltip" data-placement="top" title="A Green Run Is Not a Finished Job: Evidence and Approval in an Agent Loop">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-12-20-two-p-256-deadlines-windows-drops-p-256-roots-on-february-23-major-browsers-drop/" data-toggle="tooltip" data-placement="top" title="Two P-256 Deadlines: Windows Drops P-256 Roots on February 23, Major Browsers Drop P-256 CAs on March 15">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

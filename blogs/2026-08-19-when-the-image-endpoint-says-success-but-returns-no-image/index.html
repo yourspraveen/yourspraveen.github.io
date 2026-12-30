@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>When the Image Endpoint Says Success but Returns No Image | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="Two image-generation routes returned HTTP 200, zero token usage and no picture. A workaround that worked in June failed a later November test, but the rule for deciding whether a request succeeded survived both setups.">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="When the Image Endpoint Says Success but Returns No Image | Praveen K Palaniswamy">
+  <meta property="og:description" content="Two image-generation routes returned HTTP 200, zero token usage and no picture. A workaround that worked in June failed a later November test, but the rule for deciding whether a request succeeded survived both setups.">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/08/19/when-the-image-endpoint-says-success-but-returns-no-image-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-08-19T00:00:00-04:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-08-19-when-the-image-endpoint-says-success-but-returns-no-image/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-08-19-when-the-image-endpoint-says-success-but-returns-no-image/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="When the Image Endpoint Says Success but Returns No Image | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="Two image-generation routes returned HTTP 200, zero token usage and no picture. A workaround that worked in June failed a later November test, but the rule for deciding whether a request succeeded survived both setups.">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/08/19/when-the-image-endpoint-says-success-but-returns-no-image-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>When the Image Endpoint Says Success but Returns No Image</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> August 19, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 7 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-08-19-when-the-image-endpoint-says-success-but-returns-no-image/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+        <script src="/assets/js/post-figures.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>In June 2026, I had an image-generation endpoint that returned HTTP 200 every time I tested it through two different provider routes. Both reported zero token usage. Neither returned a picture.</p>
+
+<p>The interesting part of the response was small enough to fit on one line:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[]}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>That’s an illustrative fragment of the recorded result, not a recovered copy of the original response.</p>
+
+<p>The same image model worked when I called Ollama directly. Put LiteLLM between the client and Ollama, and I got a successful HTTP status with an empty list where the images should have been.</p>
+
+<p>If I’d written a health check that looked only at the status code, both routes would have passed. Anyone waiting for a picture would have reached a different conclusion.</p>
+
+<h2 id="june-one-model-three-routes">June: one model, three routes</h2>
+
+<p>The goal was to generate images locally in OpenWebUI using FLUX.2 [klein] on a Mac Studio. The model tag I recorded at the time was <code class="language-plaintext highlighter-rouge">x/flux2-klein:9b</code>.</p>
+
+<p>Chat already went through LiteLLM. It made sense to try sending image requests through the same gateway rather than give OpenWebUI a second destination to manage.</p>
+
+<p>Here’s what the June tests established:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Image request route</th>
+      <th>Recorded result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Direct to Ollama</td>
+      <td>Image generation worked</td>
+    </tr>
+    <tr>
+      <td>Through LiteLLM with the <code class="language-plaintext highlighter-rouge">ollama/</code> provider prefix</td>
+      <td>HTTP 200, empty <code class="language-plaintext highlighter-rouge">data</code> array, zero token usage</td>
+    </tr>
+    <tr>
+      <td>Through LiteLLM with the <code class="language-plaintext highlighter-rouge">openai/</code> provider prefix</td>
+      <td>HTTP 200, empty <code class="language-plaintext highlighter-rouge">data</code> array, zero token usage</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The two provider prefixes mattered because they gave me two ways to ask the gateway to handle the request. Switching between them made no difference to what came back.</p>
+
+<p>The direct tests also gave me something concrete to look for in the response. Ollama’s native interface returned base64-encoded image data in an <code class="language-plaintext highlighter-rouge">image</code> field. Its OpenAI-compatible interface returned an array of results, each carrying the encoded image in a <code class="language-plaintext highlighter-rouge">b64_json</code> field.</p>
+
+<p>On the compatible interface, an empty array meant there wasn’t even a first result to inspect. The zero usage count was another observation worth recording, but I didn’t need to interpret the model’s accounting to know the request had failed. There was nothing to decode.</p>
+
+<p>That’s as far as the comparison goes. I have the historical model tag, but not the exact June versions of Ollama, LiteLLM and OpenWebUI, or the original request and response pairs. The tests isolated a working route in this setup. They didn’t establish why the other two returned empty results, much less a limitation of every LiteLLM deployment.</p>
+
+<h2 id="give-images-their-own-route">Give images their own route</h2>
+
+<p>I left chat behind LiteLLM and pointed OpenWebUI’s image-generation engine directly at Ollama’s OpenAI-compatible interface.</p>
+
+<p>That was a smaller change than replacing the gateway. Chat was working, and OpenWebUI already had a separate place to send image requests. There was no reason to move both workloads just because one of them needed a different route.</p>
+
+<p>It also mattered how I asked OpenWebUI for an image. In that setup, the image button under an assistant’s reply sent the text to the image engine. The engine was responsible for generating the picture that OpenWebUI would display inline.</p>
+
+<p>Typing “create an image” into a conversation with a text model was a different operation. The model could reply “Image created” without invoking the image engine or returning any image data.</p>
+
+<p>That gives you two quite different places to look when a picture is missing. If all you have is a sentence from the chat model, first establish whether an image request went out at all. If the image engine made a request and got back <code class="language-plaintext highlighter-rouge">data: []</code>, you already have a failure to investigate before you touch the rendering code.</p>
+
+<p>The split was the June workaround. It’s also a good example of why I wouldn’t use an old, working configuration as an installation guide today.</p>
+
+<h2 id="later-update-november-11-2026">Later update: November 11, 2026</h2>
+
+<p>When I went back to test the direct route on November 11, it no longer worked on that Mac Studio.</p>
+
+<p>The host was running Ollama <code class="language-plaintext highlighter-rouge">0.40.16</code>. A native generation request using the FLUX model returned an explicit error:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"error"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image generation models are not currently supported"</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The OpenAI-compatible image endpoint returned HTTP 404.</p>
+
+<p>Text generation on the same host still worked. A chat completion with <code class="language-plaintext highlighter-rouge">gemma4:12b-mlx</code> returned HTTP 200. A check that exercised only chat would have told me the server was answering requests while missing both failures on the image side.</p>
+
+<p>There was another difference between the two rounds of testing. The installed image model was now tagged <code class="language-plaintext highlighter-rouge">x/flux2-klein:latest</code>, rather than the <code class="language-plaintext highlighter-rouge">:9b</code> tag in the June notes.</p>
+
+<p>It’s tempting to pin the change on the model tag or the Ollama version. The tests don’t establish either explanation. I don’t have a controlled comparison that changes one variable at a time, and the November results describe one host. What I could establish was enough to retire the old instructions: neither of the direct image interfaces I’d relied on in June worked there in November.</p>
+
+<p><img src="/assets/img/blog/2026/08/19/when-the-image-endpoint-says-success-but-returns-no-image-1.png" alt="June chat and image routes split; November crosses out direct Ollama images and shows an OmniRoute payload." /></p>
+
+<h2 id="what-the-replacement-test-proved">What the replacement test proved</h2>
+
+<p>By the November re-test, LiteLLM had been retired from this setup. Image generation had moved through OmniRoute.</p>
+
+<p>The recorded test of the replacement gateway returned <strong>HTTP 200 in 8.1 seconds, with a 414 KB <code class="language-plaintext highlighter-rouge">b64_json</code> payload</strong>.</p>
+
+<p>Put that result alongside the June gateway responses. Both say HTTP 200. One gives the client an empty list. The other gives it a substantial block of encoded data in the field where it expects to find an image.</p>
+
+<p>That’s useful evidence that the replacement endpoint returned something the client could try to decode. The payload size isn’t a quality threshold, and it doesn’t prove the bytes form a valid image. A smaller image might be perfectly usable. A larger payload could still be corrupt.</p>
+
+<p>There’s also a limit to what an endpoint test can tell me about OpenWebUI. To verify the complete experience, I’d need to start with the image button, follow the request through the configured engine and confirm that the resulting picture appeared in the conversation. I don’t have a dated end-to-end result for that replacement path.</p>
+
+<h2 id="what-id-check-before-calling-an-image-request-successful">What I’d check before calling an image request successful</h2>
+
+<p>The later design for this blog’s illustration pipeline makes an empty image result a failure. That’s the check that would have caught the June problem immediately.</p>
+
+<p>For a client that needs a usable image, I’d take the validation a few steps further. This is the checklist I’d use, rather than a claim that every step has been implemented and tested in the pipeline.</p>
+
+<ol>
+  <li><strong>Check the HTTP status and the response body for errors.</strong> Reject an unsuccessful status. If the service returns an application error in the body, preserve that reason rather than reporting only that an image was missing.</li>
+  <li><strong>Require a nonempty result.</strong> For an interface that promises a <code class="language-plaintext highlighter-rouge">data</code> array, check that the array exists and contains at least one item before trying to read it. An empty array deserves a clear failure of its own.</li>
+  <li><strong>Check the expected image field.</strong> If you requested inline base64, require a nonempty <code class="language-plaintext highlighter-rouge">b64_json</code> value. If the interface promises a URL or a native <code class="language-plaintext highlighter-rouge">image</code> field instead, validate that representation. An object in the array isn’t enough.</li>
+  <li><strong>Get the actual bytes.</strong> Decode the base64 or retrieve the image from the returned URL. A decoding error or a failed download means the client still doesn’t have an image.</li>
+  <li><strong>Open the result with an image decoder.</strong> Confirm that the bytes can be read as an image before handing them to the renderer or publishing them. A filename, content type or byte count alone can’t establish that.</li>
+  <li><strong>Fail explicitly at the step that went wrong.</strong> Distinguish an empty result from invalid encoding, an unreadable image or a display failure. If you’re testing the UI, finish by checking that the picture actually appears.</li>
+</ol>
+
+<p>The June failure needed only the second check. The most useful message a client could have given me that day was also the simplest: <strong>Expected an image, received zero results.</strong></p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#openwebui">openwebui</a>
+          
+            <a href="/tags#ollama">ollama</a>
+          
+            <a href="/tags#litellm">litellm</a>
+          
+            <a href="/tags#image-generation">image-generation</a>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-08-07-retiring-the-workflow-tool-what-migrating-off-n8n-actually-revealed/" data-toggle="tooltip" data-placement="top" title="Retiring the Workflow Tool: What Migrating Off n8n Actually Revealed">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-08-23-route-local-models-by-what-they-say-they-can-do/" data-toggle="tooltip" data-placement="top" title="Route Local Models by What They Say They Can Do">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

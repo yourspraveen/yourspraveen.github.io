@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>Your Laptop Has Seventeen Trust Stores, and They Disagree | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="On one developer Mac, 221 certificate bundle files collapsed to 17 distinct trusted-CA lists; eight days later, 208 files held 24 lists. They disagree by dozens of roots, and copied lists miss the chain rules browsers start enforcing against P-256 CA keys in 2027.">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="Your Laptop Has Seventeen Trust Stores, and They Disagree | Praveen K Palaniswamy">
+  <meta property="og:description" content="On one developer Mac, 221 certificate bundle files collapsed to 17 distinct trusted-CA lists; eight days later, 208 files held 24 lists. They disagree by dozens of roots, and copied lists miss the chain rules browsers start enforcing against P-256 CA keys in 2027.">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/12/28/your-laptop-has-seventeen-trust-stores-and-they-disagree-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-12-28T00:00:00-05:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-12-28-your-laptop-has-seventeen-trust-stores-and-they-disagree/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-12-28-your-laptop-has-seventeen-trust-stores-and-they-disagree/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="Your Laptop Has Seventeen Trust Stores, and They Disagree | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="On one developer Mac, 221 certificate bundle files collapsed to 17 distinct trusted-CA lists; eight days later, 208 files held 24 lists. They disagree by dozens of roots, and copied lists miss the chain rules browsers start enforcing against P-256 CA keys in 2027.">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/12/28/your-laptop-has-seventeen-trust-stores-and-they-disagree-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>Your Laptop Has Seventeen Trust Stores, and They Disagree</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> December 28, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 7 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-12-28-your-laptop-has-seventeen-trust-stores-and-they-disagree/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+        <script src="/assets/js/post-figures.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p><em>Trust After Quantum — Part 4 of 9</em></p>
+
+<p>“Which certificate authorities does my computer trust?” Most developers picture one list.</p>
+
+<p>On 2026-12-12, one developer Mac held 221 copies of certificate bundles like <code class="language-plaintext highlighter-rouge">cacert.pem</code>. Removing exact duplicates left 17 different lists: the seventeen in the title. Eight days later the same search found 208 copies holding 24 different lists. Nobody chose the new ones; virtualenvs and tools brought their own.</p>
+
+<p>The oldest copy of Python’s certifi on disk was from <strong>2021.05.30</strong>; across the 13 certifi versions present, root counts ranged from 113 to 151, falling through 2026 as Mozilla removed roots. So a laptop is not one trust store. It is many lists, mostly copied, updated on different schedules, and quietly disagreeing. Upgrading the operating system, or reading a browser’s security notice, does not update them all.</p>
+
+<h2 id="the-census-recounted">The census, recounted</h2>
+
+<p>The table shows five reference stores on 2026-12-20, counted the same way as eight days earlier. Three of them aren’t PEM files at all (macOS system roots, Java’s <code class="language-plaintext highlighter-rouge">cacerts</code> and Node’s built-in roots), so they sit beside the 24 lists rather than among them. Of the five, only macOS changed: 151 roots became 148, with two fewer RSA-2048 roots and one fewer P-384 root.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Store (2026-12-20)</th>
+      <th>Roots</th>
+      <th>RSA-2048</th>
+      <th>RSA-4096</th>
+      <th>P-256</th>
+      <th>P-384</th>
+      <th>P-521</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>macOS system roots</td>
+      <td>148</td>
+      <td>37</td>
+      <td>66</td>
+      <td>3</td>
+      <td>41</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Python certifi 2026.11.20</td>
+      <td>113</td>
+      <td>20</td>
+      <td>54</td>
+      <td>3</td>
+      <td>35</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Node.js v26.15.1 built-in</td>
+      <td>118</td>
+      <td>20</td>
+      <td>59</td>
+      <td>3</td>
+      <td>35</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>OpenJDK 27.0.1.1 <code class="language-plaintext highlighter-rouge">cacerts</code></td>
+      <td>106</td>
+      <td>39</td>
+      <td>41</td>
+      <td>2</td>
+      <td>24</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>macOS <code class="language-plaintext highlighter-rouge">/etc/ssl/cert.pem</code></td>
+      <td>123</td>
+      <td>53</td>
+      <td>49</td>
+      <td>4</td>
+      <td>17</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="/assets/img/blog/2026/12/28/your-laptop-has-seventeen-trust-stores-and-they-disagree-1.png" alt="Bar chart of root counts for five trust stores, ranging from 106 to 148." /></p>
+
+<p>Every store still carries P-256 roots: three each in macOS, certifi and Node, two in Java and four in <code class="language-plaintext highlighter-rouge">/etc/ssl</code>. P-256 is the root key type Windows stops trusting on 2027-02-23.</p>
+
+<p>Counts also hide disagreement. Each store was compared with certifi root by root, using certificate fingerprints:</p>
+
+<ul>
+  <li><strong>macOS system roots</strong> have 67 roots certifi lacks, and lack 32 that it has.</li>
+  <li><strong>Java</strong> has 51 extra and lacks 58. Only 55 of Java’s 106 roots are also in certifi.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">/etc/ssl/cert.pem</code></strong> has 65 extra and lacks 55.</li>
+  <li><strong>Node</strong> comes closest, with 5 extra and none missing.</li>
+</ul>
+
+<p>So two lists on the same laptop can overlap heavily, as Node and certifi do, or barely half, as Java and certifi do. Either way, a browser can accept a site that a Python script rejects, or the reverse.</p>
+
+<p><img src="/assets/img/blog/2026/12/28/your-laptop-has-seventeen-trust-stores-and-they-disagree-2.png" alt="Table of roots four trust stores have that certifi lacks, and roots they lack that certifi has." /></p>
+
+<p>(These are comparisons with certifi one store at a time; the census didn’t record which roots all of them share.)</p>
+
+<h2 id="most-lists-descend-from-nss-java-and-apple-keep-their-own">Most lists descend from NSS; Java and Apple keep their own</h2>
+
+<p>Most copied lists descend from Mozilla’s NSS; Java and Apple keep their own. In 2021, Ma et al. found four families of root stores (Microsoft, NSS-like, Apple and Java), with every derivative store they studied, from Linux distributions to Android and Node, tracing back to NSS. Family resemblance, not agreement.</p>
+
+<ul>
+  <li><strong>Python (<code class="language-plaintext highlighter-rouge">requests</code>, <code class="language-plaintext highlighter-rouge">httpx</code>):</strong> certifi, one copy per environment. The <code class="language-plaintext highlighter-rouge">truststore</code> package hands verification to the OS instead.</li>
+  <li><strong>Java:</strong> the JDK’s <code class="language-plaintext highlighter-rouge">cacerts</code>, which changes only when you upgrade that JDK. Java also has a separate distrust mechanism, covered in part 5.</li>
+  <li><strong>Node.js:</strong> roots compiled into the binary. <code class="language-plaintext highlighter-rouge">--use-system-ca</code> adds the OS store’s roots to the built-in ones rather than replacing them; it arrived in v23.8.0 on macOS and Windows and v23.9.0 elsewhere, was backported to v22.15.0 LTS, and works on v26.15.1.</li>
+  <li><strong>curl and OpenSSL:</strong> whatever bundle they were built to read, whether it came from the distro or was vendored.</li>
+  <li><strong>Browsers:</strong> Chrome uses the Chrome Root Store and Firefox uses NSS. Safari and Edge follow their platform’s or their vendor’s root program, which is not the same as reading the OS file.</li>
+</ul>
+
+<p>So updating macOS or Chrome doesn’t touch the certifi file inside an old virtualenv, and upgrading one JDK leaves the others alone.</p>
+
+<h2 id="why-the-lists-drift">Why the lists drift</h2>
+
+<p>Each runtime ships roots on its own schedule. A pinned dependency keeps the certifi it resolved. A virtualenv from 2021 keeps certifi 2021.05.30 for as long as it exists. A tool that vendors its own bundle carries yet another copy, and a container keeps whatever its base image had until someone rebuilds it.</p>
+
+<p>The jump from 17 lists to 24 in eight days is that process in miniature: ordinary work created trust stores nobody chose. The number of copies actually fell, from 221 to 208, and the census doesn’t say why. The distinct lists grew anyway.</p>
+
+<p>Prior work found the same drift beyond laptops. Using 2021 snapshots, Ma et al. found derivative stores “falling behind by almost two years in some instances”, and some, such as Amazon Linux and Android, “always stale”. That describes 2021, not today’s releases. In October 2026, Andrew Nesbitt found at least one root Mozilla had removed in 26 of 29 CA bundles vendored in popular packages. A vendored bundle travels with its package, not with the root program that removed the root.</p>
+
+<h2 id="browsers-2027-rules-cover-every-ca-in-the-chain-not-just-roots">Browsers’ 2027 rules cover every CA in the chain, not just roots</h2>
+
+<p>On 2027-02-23, Windows stops trusting P-256 root certificates; Microsoft says its other products are still being evaluated. On 2027-03-15, Chrome, Edge, Firefox and Safari stop accepting public chains with a P-256 key in any CA certificate, root or intermediate. Edge’s rule also covers apps built on WebView2. Leaf certificates are unaffected. Chrome’s rule covers chains to the Chrome Root Store, so private PKIs are outside it; Apple’s covers CAs in its own root program. <a href="/blogs/2026-12-20-two-p-256-deadlines-windows-drops-p-256-roots-on-february-23-major-browsers-drop/#two-deadlines-two-rules">Part 2</a> covers why these deadlines came now.</p>
+
+<p>The browser rule is about the chain, not just the root, and updating a list of roots doesn’t carry it. One captured chain shows the gap: example.com’s certificate and its issuing intermediate used P-256, while the two CA certificates above them used P-384. The browser rules catch that chain; Windows’ root-only rule doesn’t. It’s not a corner case: CCADB listed 338 P-256 CA certificates on 2026-12-20, 3 roots and 335 intermediates.</p>
+
+<p>On the same day, certifi 2026.11.20, Node v26.15.1 and OpenJDK 27.0.1.1 all accepted that chain, and so did the browsers, since no deadline has passed. None of the three had a rule about P-256 intermediates. OpenJDK is working on one: a proposed <code class="language-plaintext highlighter-rouge">CA</code> option for <code class="language-plaintext highlighter-rouge">jdk.certpath.disabledAlgorithms</code> would let an administrator reject P-256 keys in CA certificates while still accepting P-256 leaves. On 2026-12-21 it was not in any JDK release. Unless they ship one before 2027-03-15, they may keep accepting such chains after browsers stop.</p>
+
+<h2 id="check-your-own-machine">Check your own machine</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>find / <span class="nt">-name</span> cacert.pem 2&gt;/dev/null | <span class="nb">wc</span> <span class="nt">-l</span>
+<span class="c"># only files with that exact name; misses other bundles and Java keystores</span>
+keytool <span class="nt">-list</span> <span class="nt">-cacerts</span> <span class="nt">-storepass</span> changeit | <span class="nb">grep</span> <span class="nt">-c</span> trustedCertEntry
+<span class="c"># roots in your default JDK ("changeit" is Java's documented default, not a secret)</span>
+node <span class="nt">-p</span> <span class="s2">"require('tls').rootCertificates.length"</span>
+<span class="c"># roots compiled into your current Node</span>
+python3 <span class="nt">-c</span> <span class="s2">"import certifi; print(certifi.__version__, certifi.where())"</span>
+<span class="c"># your current interpreter's certifi version and file</span>
+</code></pre></div></div>
+
+<p>Don’t compare their output with the 17 or 24 lists above. The <code class="language-plaintext highlighter-rouge">find</code> scans your whole disk but matches one file name; the other three each report only the JDK, Node or Python you happen to run.</p>
+
+<p>To have fewer accidental stores, use a verifier you can name. In Python, <code class="language-plaintext highlighter-rouge">truststore</code> hands verification to the OS. In Node, <code class="language-plaintext highlighter-rouge">--use-system-ca</code> adds the OS store’s roots, but Node’s built-in list stays in use beside them. Keep JDKs updated so their roots and distrust policies move together, and rebuild container images when the base image’s trust store changes. None of this is a guarantee: the OS store has its own schedule, and older runtimes may not have the switch at all.</p>
+
+<h2 id="what-comes-next">What comes next</h2>
+
+<p>Part 5 takes on the harder half: what “distrusted” actually means, and why that meaning doesn’t survive copying. Root programs can limit a root by purpose or by issue date. A flat PEM file has no field for either, so every copy has to guess: keep a root that should be gone, or drop one that still works for something the copy can’t describe.</p>
+
+<p>The census is exploratory, not peer-reviewed, and anonymized: no usernames, hostnames or private paths. Dates, versions and distrust events come from primary sources checked on 2026-12-20 and 2026-12-21.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul>
+  <li>Ma et al., IMC 2021, doi 10.1145/3487552.3487813, <a href="https://zakird.com/papers/roots.pdf">https://zakird.com/papers/roots.pdf</a></li>
+  <li>Andrew Nesbitt, 2026-10-21, <a href="https://nesbitt.io/2026/10/21/trust-stores-are-dependencies-too.html">https://nesbitt.io/2026/10/21/trust-stores-are-dependencies-too.html</a></li>
+  <li>Microsoft Trusted Root Program, 2026-12-04, <a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md">https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md</a></li>
+  <li>Microsoft Edge and WebView2, 2026-12-04, <a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/</a></li>
+  <li>Chrome, 2026-12-11 update, <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">https://blog.google/security/keeping-https-connections-safe-in-chrome/</a></li>
+  <li>Mozilla dev-security-policy, 2026-12-10, <a href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c</a></li>
+  <li>Apple Root Program Policy, <a href="https://github.com/apple/apple-root-program/blob/cd39a39/policy.md">https://github.com/apple/apple-root-program/blob/cd39a39/policy.md</a></li>
+  <li>OpenJDK JDK-8399383 (CSR, <code class="language-plaintext highlighter-rouge">CA</code> constraint), <a href="https://bugs.openjdk.org/browse/JDK-8399383">https://bugs.openjdk.org/browse/JDK-8399383</a></li>
+  <li>CCADB certificate record exports, downloaded 2026-12-20, <a href="https://ccadb.org/resources">https://ccadb.org/resources</a></li>
+  <li>Node.js v23.8.0, <a href="https://nodejs.org/en/blog/release/v23.8.0">https://nodejs.org/en/blog/release/v23.8.0</a>; v23.9.0, <a href="https://nodejs.org/en/blog/release/v23.9.0">https://nodejs.org/en/blog/release/v23.9.0</a>; v22.15.0, <a href="https://nodejs.org/en/blog/release/v22.15.0">https://nodejs.org/en/blog/release/v22.15.0</a></li>
+</ul>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#tls">tls</a>
+          
+            <a href="/tags#evidence">evidence</a>
+          
+            <a href="/tags#security">security</a>
+          
+            <a href="/tags#post-quantum">post-quantum</a>
+          
+            <a href="/tags#trust-store">trust-store</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-12-21-how-merkle-tree-certificates-get-rid-of-signatures/" data-toggle="tooltip" data-placement="top" title="How Merkle Tree Certificates Get Rid of Signatures">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>

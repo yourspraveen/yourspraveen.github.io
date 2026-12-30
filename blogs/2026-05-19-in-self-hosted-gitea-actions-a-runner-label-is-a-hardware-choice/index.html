@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Preconnect to external domains for faster resource loading -->
+  <link rel="preconnect" href="https://stackpath.bootstrapcdn.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com https://unpkg.com https://cdnjs.cloudflare.com https://koalendar.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data:; connect-src 'self' https://cloudflareinsights.com https://views.yourspraveen.com https://survey-api-365853907280.us-central1.run.app; frame-src https://koalendar.com https://challenges.cloudflare.com;">
+
+  <!-- Dark mode initialization - must be before styles to prevent flash -->
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('no-transitions');
+      var STORAGE_KEY = 'theme-preference';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      window.addEventListener('DOMContentLoaded', function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            d.classList.remove('no-transitions');
+          });
+        });
+      });
+    })();
+  </script>
+
+  
+
+  
+
+  
+
+  <title>In Self-Hosted Gitea Actions, a Runner Label Is a Hardware Choice | Praveen K Palaniswamy</title>
+
+  
+  
+  <meta name="author" content="Praveen K Palaniswamy">
+  
+
+  <meta name="description" content="On a self-hosted runner fleet, runs-on picks a machine, and with it an architecture and a network. A green build-and-push shows only that the steps ran. Whether the job could reach the forge and whether the image runs where you deploy it are separate questions, and each needs its own check.">
+
+  
+
+  
+
+  
+  <link rel="alternate" type="application/rss+xml" title="Praveen K Palaniswamy" href="https://www.yourspraveen.com/feed.xml">
+  
+
+  
+
+  
+
+  
+
+  
+<!-- Cloudflare Web Analytics -->
+<script defer
+    src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "f4fc10f5948041a3a023f32d43ad0e4e"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+
+  
+
+
+  
+    
+      
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+    
+      
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+
+    
+      
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
+    
+      <link rel="stylesheet" href="/assets/css/darkmode.css">
+    
+  
+
+  
+    
+      <link rel="stylesheet" href="/assets/css/ux-improvements.css">
+    
+  
+
+  
+  
+  
+    
+      <link rel="stylesheet" href="/assets/css/post.css">
+    
+  
+
+  
+
+  <!-- Deferred CSS loading for non-critical styles -->
+  <script>
+    // Load CSS asynchronously
+    function loadDeferredCSS(href) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Load deferred styles after page load
+    if (window.addEventListener) {
+      window.addEventListener('load', function() {
+        
+          
+        loadDeferredCSS('/assets/css/bootstrap-social.css');
+          
+        
+        
+        
+      });
+    }
+  </script>
+
+  <!-- Fallback for browsers without JavaScript -->
+  <noscript>
+    
+      
+    <link rel="stylesheet" href="/assets/css/bootstrap-social.css">
+      
+    
+    
+  </noscript>
+
+  
+
+  
+  <meta property="og:site_name" content="Praveen K Palaniswamy">
+  <meta property="og:title" content="In Self-Hosted Gitea Actions, a Runner Label Is a Hardware Choice | Praveen K Palaniswamy">
+  <meta property="og:description" content="On a self-hosted runner fleet, runs-on picks a machine, and with it an architecture and a network. A green build-and-push shows only that the steps ran. Whether the job could reach the forge and whether the image runs where you deploy it are separate questions, and each needs its own check.">
+
+  
+  <meta property="og:image" content="https://www.yourspraveen.com/assets/img/blog/2026/05/19/in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice-1.png">
+  
+
+  
+  <meta property="og:type" content="article">
+  
+  <meta property="og:article:author" content="Praveen K Palaniswamy">
+  
+  <meta property="og:article:published_time" content="2026-05-19T00:00:00-04:00">
+  <meta property="og:url" content="https://www.yourspraveen.com/blogs/2026-05-19-in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice/">
+  <link rel="canonical" href="https://www.yourspraveen.com/blogs/2026-05-19-in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice/">
+  
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+
+  <meta property="twitter:title" content="In Self-Hosted Gitea Actions, a Runner Label Is a Hardware Choice | Praveen K Palaniswamy">
+  <meta property="twitter:description" content="On a self-hosted runner fleet, runs-on picks a machine, and with it an architecture and a network. A green build-and-push shows only that the steps ran. Whether the job could reach the forge and whether the image runs where you deploy it are separate questions, and each needs its own check.">
+
+  
+  <meta name="twitter:image" content="https://www.yourspraveen.com/assets/img/blog/2026/05/19/in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice-1.png">
+  
+
+  
+
+
+  
+  
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png" />
+
+  
+
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  
+
+
+  <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
+
+  
+    <div class="avatar-container-left">
+      <div class="avatar-img-border">
+        <a href="https://www.yourspraveen.com/">
+          <img alt="Navigation bar avatar" class="avatar-img" src="/assets/img/avatar-100.jpeg" />
+        </a>
+      </div>
+    </div>
+  <a class="navbar-brand" href="https://www.yourspraveen.com/">Praveen K Palaniswamy</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="main-navbar">
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/blogs">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/resume">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/survey">Research</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/appointments">Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/achievements">Recognitions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aboutme">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        <li class="nav-item">
+          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+            <span id="nav-search-icon" class="fa fa-search"></span>
+            <span id="nav-search-text">Search</span>
+          </a>
+        </li><!-- Dark Mode Toggle Button -->
+<li class="nav-item">
+  <button
+    id="darkmode-toggle"
+    class="nav-link btn btn-link darkmode-toggle-btn"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode">
+    <span id="darkmode-icon-moon" class="fas fa-moon" aria-hidden="true"></span>
+    <span id="darkmode-icon-sun" class="fas fa-sun" style="display: none;" aria-hidden="true"></span>
+  </button>
+</li>
+
+<style>
+/* Dark mode toggle button styling */
+.darkmode-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  color: var(--navbar-text-col);
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.darkmode-toggle-btn:hover,
+.darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+  text-decoration: none;
+  transform: scale(1.1);
+  outline: none;
+}
+
+.darkmode-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.darkmode-toggle-btn:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icon transitions */
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 1199px) {
+  .darkmode-toggle-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Ensure proper spacing in navbar */
+.navbar-nav .nav-item .darkmode-toggle-btn {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .darkmode-toggle-btn {
+  color: var(--navbar-text-col);
+}
+
+[data-theme="dark"] .darkmode-toggle-btn:hover,
+[data-theme="dark"] .darkmode-toggle-btn:focus {
+  color: var(--hover-col);
+}
+
+/* Animation for icon switch */
+@keyframes iconFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.darkmode-toggle-btn .fa-moon,
+.darkmode-toggle-btn .fa-sun {
+  animation: iconFadeIn 0.3s ease;
+}
+</style>
+
+    </ul>
+  </div>
+
+  
+
+</nav>
+
+
+
+<div id="beautifuljekyll-search-overlay">
+
+  <div id="nav-search-exit" title="Exit search">✕</div>
+  <input type="text" id="nav-search-input" placeholder="Search">
+  <ul id="search-results-container"></ul>
+  
+  <script src="https://unpkg.com/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
+          integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
+          crossorigin="anonymous"></script>
+  <script>
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('nav-search-input'),
+      resultsContainer: document.getElementById('search-results-container'),
+      json: '/assets/data/searchcorpus.json' 
+    });
+  </script>
+</div>
+
+
+
+
+
+  
+
+
+
+<header class="header-section ">
+<div class="intro-header ">
+  
+  <div class="container-md">
+    <div class="row">
+      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
+        <div class="post-heading">
+          <h1>In Self-Hosted Gitea Actions, a Runner Label Is a Hardware Choice</h1>
+          
+          
+          
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>
+
+
+
+</header>
+
+
+<main id="main-content" class=" container-fluid  px-3 px-md-4">
+  <div class="row">
+    <div class=" col-12 col-xxl-10 offset-xxl-1 ">
+
+      <!-- Post Meta Information -->
+      <div class="post-meta-info">
+        <span class="post-date">
+          <i class="far fa-calendar-alt"></i> May 19, 2026
+        </span>
+        
+          
+          
+          <span class="post-reading-time">
+            <i class="far fa-clock"></i> 9 min read
+          </span>
+        
+        <span class="post-views" data-path="/blogs/2026-05-19-in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice/" hidden>
+          <i class="far fa-eye"></i> <span class="post-views-n"></span>
+        </span>
+        <script src="/assets/js/post-views.js" defer></script>
+        <script src="/assets/js/post-figures.js" defer></script>
+      </div>
+
+      
+
+      
+
+      <div class="blog-post">
+        <p>A self-hosted CI tick shows that the steps ran. It does not show that the job could reach what it needed, or that the image it pushed will start on the machine you deploy it to. On a self-hosted runner fleet, the <code class="language-plaintext highlighter-rouge">runs-on</code> label picks the hardware and the network, and each of those outcomes needs its own check.</p>
+
+<h2 id="the-green-tick-that-doesnt-answer-the-question">The green tick that doesn’t answer the question</h2>
+
+<p>Picture the usual run. You push a commit. Checkout passes, the build passes, the push passes, and the workflow goes green. Then you pull the new tag onto an x86 server and the container won’t start, because it was built on an ARM machine and contains only <code class="language-plaintext highlighter-rouge">linux/arm64</code>.</p>
+
+<p>That is a risk, not something I’m reporting from my own fleet. But nothing in the green run rules it out:</p>
+
+<ul>
+  <li>checkout ✓</li>
+  <li>build + push ✓</li>
+  <li>deploy ?</li>
+</ul>
+
+<p>The NAS article, <a href="/blogs/2026-03-10-running-containers-on-a-nas-updates-are-not-backups/">Updates Are Not Backups</a>, made the same point about storage: a running badge does not mean the data is intact. Here the badge is a CI tick, and the question is what it actually proves.</p>
+
+<h2 id="what-a-label-means-on-a-self-hosted-forge">What a label means on a self-hosted forge</h2>
+
+<p>On hosted GitHub Actions, <code class="language-plaintext highlighter-rouge">runs-on: ubuntu-latest</code> gets you a generic amd64 VM from a large pool. Most people who move to Gitea and <code class="language-plaintext highlighter-rouge">act_runner</code> keep that mental model. It no longer holds.</p>
+
+<p>With <code class="language-plaintext highlighter-rouge">act_runner</code>, a label is a string that a specific runner registered with, usually mapped to a container image (<code class="language-plaintext highlighter-rouge">name:docker://image</code>). When a job asks for that label, it goes to one of the machines that registered it. So the job runs on that machine’s CPU architecture, behind that machine’s network setup, with whatever devices that machine has.</p>
+
+<p>Here is a made-up fleet with the same shape as mine:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Label</th>
+      <th>Eligible host(s)</th>
+      <th>Host type</th>
+      <th>Architecture</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">general</code></td>
+      <td><code class="language-plaintext highlighter-rouge">store-01</code></td>
+      <td>x86 storage box / NAS</td>
+      <td>amd64</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">arm-builder</code></td>
+      <td><code class="language-plaintext highlighter-rouge">mac-01</code></td>
+      <td>Apple Silicon desktop</td>
+      <td>arm64</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">gpu-arm</code></td>
+      <td><code class="language-plaintext highlighter-rouge">edge-01</code></td>
+      <td>Jetson-class GPU board</td>
+      <td>arm64</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">heavy-build</code></td>
+      <td><code class="language-plaintext highlighter-rouge">store-01</code>, <code class="language-plaintext highlighter-rouge">mac-01</code></td>
+      <td>either of the above</td>
+      <td>amd64 <strong>or</strong> arm64</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The last row matters most. Labels can overlap, and in my runbook one shared label really is registered on two hosts. A job that asks for <code class="language-plaintext highlighter-rouge">heavy-build</code> can land on either machine, and the run log is the only place that tells you which one. Two runs of the same commit can build for two different architectures and both go green.</p>
+
+<p><img src="/assets/img/blog/2026/05/19/in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice-1.png" alt="A job label selects an x86 or ARM host. The job cannot resolve the forge. The deployment target is x86." /></p>
+
+<p>So “it worked” is really three questions:</p>
+
+<ol>
+  <li>Can the job container reach the forge?</li>
+  <li>What platform did the build produce?</li>
+  <li>Can the deploy target run that platform?</li>
+</ol>
+
+<h2 id="check-1-can-the-job-reach-the-forge">Check 1: can the job reach the forge?</h2>
+
+<p>This is the failure my runbook records. Checkout broke on the NAS runner. Two separate causes happened together, and it helps to keep them apart.</p>
+
+<p><strong>Cause A: the runner’s network is not the job’s network.</strong> The runner registered against the forge by its Docker container name, something like <code class="language-plaintext highlighter-rouge">http://forge:3000</code>. That name resolved for the runner because the runner container had joined the forge’s Docker network. But <code class="language-plaintext highlighter-rouge">act_runner</code> doesn’t run steps inside the runner container. It starts a job container and gives it its own fresh network. That network couldn’t resolve <code class="language-plaintext highlighter-rouge">forge</code>, so every call to the forge failed.</p>
+
+<p><strong>Cause B: the job image had no git.</strong> When <code class="language-plaintext highlighter-rouge">actions/checkout</code> can’t find a usable <code class="language-plaintext highlighter-rouge">git</code>, it falls back to downloading the repository as an archive through the forge API. That fallback hit the same name the job couldn’t resolve, so it failed too.</p>
+
+<p>Fixing DNS alone would only have cleared cause A. Checkout would have worked, but it would still have used the slower archive download, with no real git history in the workspace. Both causes had to be dealt with.</p>
+
+<p>The lesson: a runner that can reach the forge tells you nothing about whether its jobs can.</p>
+
+<h3 id="the-fix-i-didnt-roll-out">The fix I didn’t roll out</h3>
+
+<p>The obvious fix is to pin job containers to the forge’s Docker network (<code class="language-plaintext highlighter-rouge">act_runner</code> has a <code class="language-plaintext highlighter-rouge">container.network</code> setting for this). It was proposed and deliberately not applied. Pinning it would put every CI job, for every repository on that runner, on the same network as the forge and its database. Any workflow, including one from a repo I trust less, would then have a direct network path to the database. That is a real tradeoff, and I decided against it rather than leave a convenience setting in place that would be hard to justify later.</p>
+
+<p>Whatever you choose, the check itself is cheap. Add a first step that runs inside the job and tries to reach the forge by the exact URL the runner uses. If that step fails, checkout will fail too, and the error will be clearer.</p>
+
+<h2 id="the-workaround-and-the-question-it-raised">The workaround, and the question it raised</h2>
+
+<p>The workaround was to move the build onto the ARM runner. That machine reached the forge by a real, resolvable hostname instead of a container name, so the job network could resolve it and checkout worked.</p>
+
+<p>It also meant the image’s architecture now followed from the label. A plain <code class="language-plaintext highlighter-rouge">docker build</code> on that runner produces an image for that runner’s native platform, <code class="language-plaintext highlighter-rouge">linux/arm64</code>. Push it, and the registry holds an image that an x86 host can’t run. The workflow is still green.</p>
+
+<h2 id="check-2-what-platform-did-the-build-produce">Check 2: what platform did the build produce?</h2>
+
+<p>If an image should run on more than one architecture, build for those platforms explicitly:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Set up buildx</span>
+  <span class="na">run</span><span class="pi">:</span> <span class="s">docker buildx create --driver docker-container --use</span>
+
+<span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Build and push multi-arch</span>
+  <span class="na">run</span><span class="pi">:</span> <span class="pi">|</span>
+    <span class="s">docker buildx build \</span>
+      <span class="s">--platform linux/amd64,linux/arm64 \</span>
+      <span class="s">-t example/app:1.0 \</span>
+      <span class="s">--push .</span>
+</code></pre></div></div>
+
+<p>Two details:</p>
+
+<ul>
+  <li><strong>The driver matters.</strong> The default buildx driver builds only for the host’s own platform. You need the <code class="language-plaintext highlighter-rouge">docker-container</code> driver to produce a multi-platform index. Building a non-native platform also needs emulation registered on the runner host, or a native builder node for that platform.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">--platform</code> must be explicit.</strong> Leave it out and you get the runner’s native platform again, which is the exact thing you were trying to avoid.</li>
+</ul>
+
+<p>Then check the result instead of trusting the build command:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker buildx imagetools inspect example/app:1.0
+</code></pre></div></div>
+
+<p>A single-platform image shows one manifest. A multi-platform image shows an index with one entry per platform. Make this a workflow step that fails the run if <code class="language-plaintext highlighter-rouge">linux/amd64</code> (or whatever your targets need) is missing from the list.</p>
+
+<p><img src="/assets/img/blog/2026/05/19/in-self-hosted-gitea-actions-a-runner-label-is-a-hardware-choice-2.png" alt="Two mock manifest cards: one image listing only linux/arm64, and one index listing linux/amd64 and linux/arm64" /></p>
+
+<h2 id="check-3-can-the-target-run-it">Check 3: can the target run it?</h2>
+
+<p>The manifest shows what the image <em>offers</em>. It doesn’t show that the image <em>runs</em> on your deploy host. To check that, run something on the host itself:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker pull example/app:1.0
+docker run <span class="nt">--rm</span> example/app:1.0 <span class="nb">uname</span> <span class="nt">-m</span>
+</code></pre></div></div>
+
+<p>If the container starts and prints the host’s architecture, the platform question is settled for that host. If it fails with an exec format error or a platform mismatch, you’ve found the problem before any real traffic hits it.</p>
+
+<p>One trap, related to the digest caveat in the NAS article: a multi-arch index has its own digest, and each per-platform image inside it has another. The deploy host records the digest of the platform image it actually pulled, not the index digest your CI printed. If you compare digests to confirm “this host runs what CI built”, make sure you compare the same kind of digest.</p>
+
+<h2 id="gpu-labels-verify-inside-the-job">GPU labels: verify inside the job</h2>
+
+<p>A label like <code class="language-plaintext highlighter-rouge">gpu-arm</code> suggests the job gets a GPU. It might not. Giving the runner container access to the GPU doesn’t mean the job containers it starts can see it. Those containers need their own device access, and that depends on how the runner launches them.</p>
+
+<p>So treat GPU access the same way as forge access: make the first job step list the device from inside the job container, and fail the run if it’s missing. Don’t assume the label tells you.</p>
+
+<h2 id="security-aside-socket-mounted-runners-are-privileged">Security aside: socket-mounted runners are privileged</h2>
+
+<p>A runner that mounts the host’s Docker socket so jobs can build images gives those jobs root-equivalent control of that host. Any workflow that runs there can start containers, mount host paths and reach any network the host can reach. Keep untrusted workflows off these runners, especially jobs triggered by pull requests from forks. Give them separate labels that only trusted repos and trusted events can target.</p>
+
+<h2 id="image-handoff-two-tags-not-one">Image handoff: two tags, not one</h2>
+
+<p>When the build passes its checks, push two tags:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker buildx build <span class="se">\</span>
+  <span class="nt">--platform</span> linux/amd64,linux/arm64 <span class="se">\</span>
+  <span class="nt">-t</span> example/app:latest <span class="se">\</span>
+  <span class="nt">-t</span> example/app:<span class="nv">$ </span><span class="se">\</span>
+  <span class="nt">--push</span> <span class="nb">.</span>
+</code></pre></div></div>
+
+<p>The moving tag (<code class="language-plaintext highlighter-rouge">latest</code>, or a branch name) is what deploys follow. The commit tag never changes. When a deploy goes wrong, a rollback needs a fixed tag to point at, and a moving tag stops being that the moment the next build lands.</p>
+
+<h2 id="checklist">Checklist</h2>
+
+<ul>
+  <li><strong>Label audit.</strong> For each label in your workflows, list every host registered with it and that host’s architecture. Mark any label that matches more than one host.</li>
+  <li><strong>Check 1: reachability.</strong> Add a job step, not a runner-level test, that reaches the forge by the URL the runner uses. Make sure the job image has <code class="language-plaintext highlighter-rouge">git</code>, so checkout doesn’t fall back to an archive download.</li>
+  <li><strong>Check 2: platform.</strong> Build with buildx, the <code class="language-plaintext highlighter-rouge">docker-container</code> driver and an explicit <code class="language-plaintext highlighter-rouge">--platform</code> list. Read the manifest back in the workflow and fail if a target platform is missing.</li>
+  <li><strong>Check 3: target.</strong> On the deploy host, pull the image and run a trivial command before you call the deploy done.</li>
+</ul>
+
+<p>If a label carries a GPU, add a job-side device check as well.</p>
+
+<h2 id="what-i-have-verified-and-what-i-havent">What I have verified, and what I haven’t</h2>
+
+<p><strong>Verified, from my runner runbook:</strong></p>
+
+<ul>
+  <li>The NAS checkout failure had two independent causes: the job container couldn’t resolve the forge’s container name, and the job image had no git, which sent checkout to the API archive fallback.</li>
+  <li>Running the build on the ARM runner, which reaches the forge by a real hostname, fixed checkout.</li>
+  <li>Pinning job containers to the forge’s network was considered and deliberately not applied.</li>
+  <li>One shared label in my fleet matches two hosts.</li>
+</ul>
+
+<p><strong>Not verified, or not covered here:</strong></p>
+
+<ul>
+  <li>The label table is synthetic. It shows the shape of the problem, not my fleet’s real inventory.</li>
+  <li>The opening deploy failure is a plausible risk, not an incident I’m reporting.</li>
+  <li>I haven’t shown here that GPU devices are visible inside job containers on a GPU-labelled runner. Treat that as open until a job-side check says otherwise.</li>
+  <li>The multi-arch and target smoke-run steps are the checks I’m recommending. This post doesn’t claim every image I publish has been through them.</li>
+</ul>
+
+<p>The tick means the steps ran. Whether the job reached what it needed, and whether the image runs where you deploy it, are separate questions that need their own checks.</p>
+
+      </div>
+
+      
+        <div class="blog-tags">
+          <span>Tags:</span>
+          
+            <a href="/tags#gitea">gitea</a>
+          
+            <a href="/tags#gitea-actions">gitea-actions</a>
+          
+            <a href="/tags#act-runner">act-runner</a>
+          
+            <a href="/tags#ci">ci</a>
+          
+            <a href="/tags#docker">docker</a>
+          
+            <a href="/tags#buildx">buildx</a>
+          
+            <a href="/tags#multi-arch">multi-arch</a>
+          
+            <a href="/tags#homelab">homelab</a>
+          
+            <a href="/tags#self-hosting">self-hosting</a>
+          
+        </div>
+      
+
+      
+
+      
+
+      <ul class="pagination blog-pager">
+        
+        <li class="page-item previous">
+          <a class="page-link" href="/blogs/2026-03-10-running-containers-on-a-nas-updates-are-not-backups/" data-toggle="tooltip" data-placement="top" title="Running Containers on a NAS: Updates Are Not Backups">
+            <i class="fas fa-arrow-left" alt="Previous Post"></i>
+            <span class="d-none d-sm-inline-block">Previous Post</span>
+          </a>
+        </li>
+        
+        
+        <li class="page-item next">
+          <a class="page-link" href="/blogs/2026-07-12-local-is-not-a-security-setting-serving-models-across-a-home-network/" data-toggle="tooltip" data-placement="top" title="Local Is Not a Security Setting: Serving Models Across a Home Network">
+            <span class="d-none d-sm-inline-block">Next Post</span>
+            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          </a>
+        </li>
+        
+      </ul>
+      
+
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+  <div class="container-fluid beautiful-jekyll-footer">
+    <div class="row align-items-center">
+      <!-- Left Column: Theme Credit -->
+      <div class="col-md-4 text-left footer-left">
+        
+        
+      </div>
+
+      <!-- Center Column: Copyright -->
+      <div class="col-md-4 text-center footer-center">
+        <p class="copyright text-muted mb-0">
+        
+          Praveen K Palaniswamy
+          &nbsp;&bull;&nbsp;
+        
+        2026
+
+        
+
+        
+
+        
+        </p>
+      </div>
+
+      <!-- Right Column: Social Links -->
+      <div class="col-md-4 text-right footer-right">
+        
+<ul class="list-inline text-center footer-links"><li class="list-inline-item">
+    <a href="mailto:Praveen.Palaniswamy@gmail.com" title="Email me">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Email me</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://github.com/yourspraveen" title="GitHub">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">GitHub</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://linkedin.com/in/praveenpalaniswamy" title="LinkedIn">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">LinkedIn</span>
+   </a>
+  </li><li class="list-inline-item">
+    <a href="https://www.instagram.com/yourspraveen" title="Instagram">
+      <span class="fa-stack fa-lg" aria-hidden="true">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+      </span>
+      <span class="sr-only">Instagram</span>
+   </a>
+  </li><li class="list-inline-item">
+   <a href="https://orcid.org/0009-0007-2933-3545" title="ORCID">
+     <span class="fa-stack fa-lg" aria-hidden="true">
+       <i class="fas fa-circle fa-stack-2x"></i>
+       <i class="fab fa-orcid fa-stack-1x fa-inverse"></i>
+     </span>
+     <span class="sr-only">ORCID</span>
+   </a>
+ </li></ul>
+
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous" defer></script>
+
+
+  
+    
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous" defer></script>
+
+
+  
+
+
+
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/beautifuljekyll.js" defer></script>
+    
+  
+    <!-- doing something a bit funky here because I want to be careful not to include JQuery twice! -->
+    
+      <script src="/assets/js/darkmode.js" defer></script>
+    
+  
+
+
+
+  
+    <script src="/assets/dist/bundle.js" defer></script>
+  
+
+
+
+
+
+
+
+</body>
+</html>
